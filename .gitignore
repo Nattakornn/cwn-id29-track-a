@@ -1,0 +1,18 @@
+# ความลับ (หัก 10 คะแนนถ้าหลุดขึ้น repository)
+.env
+.env.*
+!.env.example
+*storage*state*.json
+*.pem
+nginx/*secret*
+# ของที่ห้ามหรือไม่ต้อง commit
+hidden_eval/
+weights/
+*.pt
+*.safetensors
+adapter/
+adapter.tar.gz
+node_modules/
+.next/
+__pycache__/
+.DS_Store
