@@ -1,0 +1,19 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f6f9fb; color: #142f43; font: 16px/1.6 system-ui, sans-serif }
+main { max-width: 1100px; margin: auto; padding: 16px 24px }
+header, nav { flex-wrap: wrap }
+a { color: #0759a5; text-underline-offset: 4px }
+h1 { font-size: 1.55rem; margin: 0 0 16px }
+.panel { padding: 24px; border: 1px solid #d4e1ea; border-radius: 14px; background: white; overflow: auto }
+.login { max-width: 452px; padding-top: 10vh }
+.login img { border-radius: 14px }
+form { display: grid; gap: 16px }
+input, button, select, textarea { font: inherit }
+input:not([type=checkbox]) { display: block; padding: 8px; width: 100%; border: 1px solid #9cb4c4; border-radius: 6px; margin-top: 4px }
+button, .download { padding: 9px 18px; background: #0759a5; color: white; border-radius: 6px; cursor: pointer; border: 0; text-decoration: none }
+button:disabled { opacity: .6 }
+[role=alert], [data-alert=red] { color: #a61b18; font-weight: 600 }
+table { width: 100%; border-collapse: collapse; background: white }
+th, td { border-bottom: 1px solid #e0e9ee; text-align: left; padding: 12px; white-space: nowrap }
+th { background: #ebf3f8 }
+.toolbar { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 24px }

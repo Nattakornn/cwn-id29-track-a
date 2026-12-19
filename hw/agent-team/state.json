@@ -1,0 +1,576 @@
+{
+ "run_id": "coolercheck-20261218-235125",
+ "mode": "run",
+ "goal": "สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด",
+ "created": "2026-12-18T23:51:25+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): โครงโปรเจกต์ docker-compose · .env.example · Next.js scaffold\nรายละเอียดงาน: อ่าน DESIGN.md หัวข้อ 1, 7 (ส่วนที่ 1) และ 8 · .env.example: AI_MODE=mock ENABLE_TEST_API=1 TEST_KEY=hw-test-key BUG_MODE=0 MOCK_DELAY_MS=200 STUDENT_TAG=hw-29a-9t631h AI_BASE_URL=http://nginx:8080 AI_API_KEY=mock-dev-key (ค่าจำลองที่ไม่ใช่ความลับ) DATABASE_URL VAST_INSTANCE_ID ว่าง · web ใช้ Next.js 15 App Router + TypeScript · web/Dockerfile build แบบ production และ CMD เรียก web/scripts/start.sh (ไฟล์นี้บล็อกอื่นเขียน ให้สร้างไฟล์ว่างที่รัน migrate แล้ว next start และ dispatcher ไว้ก่อน) · db = postgres:16 มี healthcheck · web depends_on db (healthy) · nginx ใช้ image nginx:1.27 + /etc/nginx/templates (envsubst) mount ./nginx และ ./logs:/var/log/hw · mock-ai-0/1 build จาก ./mock-ai ตั้ง PORT 8101 และ 8201 · ทั้งระบบต้องขึ้นภายใน 600 วินาทีโดยไม่แก้ไฟล์\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker-compose.yml มี service web (พอร์ต 3430) · db · nginx · mock-ai-0 · mock-ai-1 · มี .env.example ตาม DESIGN.md ส่วนที่ 1 · มี web/package.json web/Dockerfile web/tsconfig.json web/next.config.mjs และ logs/.gitkeep\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docker-compose.yml\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:51:28+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/coolercheck/app/docker-compose.yml` แล้ว ตรวจ `docker compose config` ผ่านครบ 5 services",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B01.md",
+   "ended": "2026-12-18T23:51:58+07:00",
+   "duration_s": 30.0,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": "image",
+   "type": "image",
+   "pinned": false,
+   "difficulty": 1,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [],
+    "difficulty": 1,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 600,
+    "type": "image",
+    "account": "cyolo",
+    "path": "/workspace/plans/coolercheck/app/web/public/logo.png",
+    "prompt": "โลโก้ CoolerCheck. โลโก้สี่เหลี่ยมจัตุรัสสำหรับแถบนำทางเว็บ ระบบนับขวดในตู้แช่ของผู้จัดจำหน่ายเครื่องดื่ม โทนฟ้าเย็นกับสีขวด ห้ามใช้โลโก้หรือชื่อแบรนด์จริงใด ๆ (ภาพสำหรับโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด) เงื่อนไขที่ต้องครบ: PNG โลโก้ CoolerCheck รูปตู้แช่เครื่องดื่มที่มีขวด 3 สี (แดง ส้ม เขียว) สไตล์ flat icon พื้นเรียบ ไม่มีข้อความยาว",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:51:28+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "low",
+   "value": "/workspace/plans/coolercheck/app/web/public/logo.png",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B02.md",
+   "ended": "2026-12-18T23:52:07+07:00",
+   "duration_s": 39.1,
+   "review": "PNG ตรวจ signature แล้ว: /workspace/plans/coolercheck/app/web/public/logo.png"
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): เตรียมข้อมูล + เทรน YOLO11s + baseline.pt + เลือก conf_threshold\nรายละเอียดงาน: อ่าน problem.md หัวข้อ 2, 3, 6 และ README-final.md หัวข้อ รูปแบบของไฟล์ผล + ระยะ M + ข้อควรระวังบนเครื่องที่เช่า · ไฟล์ผลเขียนลง RESULTS_DIR (ค่าเริ่มต้น /root/hw/results) ขณะรัน · tag = hw-29a-9t631h · ts_utc ISO มิลลิวินาที Z · train_loss = ผลรวม box+cls+dfl ของ batch · gpu_mem_mb จาก torch.cuda.memory_reserved · val_metric = mAP50 · ชื่อคลาสยึดชื่อ ไม่ยึดเลข · status_agreement คิดด้วย R1–R4 + G7 ตามสูตรในไฟล์โจทย์ (ฟังก์ชันอยู่ใน ai/common/rules.py ให้สร้างในบล็อกนี้) · ตั้ง seed ทุกไลบรารี · ทดสอบแบบ dry-run ได้ด้วย --epochs 1 --fraction 0.02 บน CPU\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/train/prepare_data.py ดาวน์โหลด roboflow-100/soda-bottles รุ่น 4 ด้วย ROBOFLOW_API_KEY เขียน results/train/split.json (id+sha256 ของ train 1,547 · val 486 · ไม่ใช้ test) DATA-CARD.md data.yaml · ai/train/train.py เทรน yolo11s.pt seed 912017764 ไม่ใช้ time= หยุดเองก่อนครบ 50 นาที (>= 10 epoch) คัดลอก baseline.pt หลังบันทึก epoch 3 เขียน train-log.csv ทุก optimizer step และ val-log.csv ทุก epoch (มี tag ทุกบรรทัด) train-config.json model-card.json curves.png weights/best.pt weights/baseline.pt · ai/train/pick_threshold.py เลือก conf_threshold 0.10–0.90 ที่ status_agreement บน val สูงสุด · ai/train/requirements.txt · ai/train/README.md วิธีรัน\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-18T23:51:28+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/coolercheck/app/ai/train/train.py` and it works on a test run, but **the block is not done**: I only wrote `train.py` because the instructions limited me to that file. These are still missing: `prepare_data.py`, `pick_threshold.py`, `ai/common/rules.py`, `requirements.txt` and `README.md` in `ai/train`.\n\nI ran it on CPU against a small synthetic dataset I made in `/tmp` (no Roboflow key here), using Ultralytics 8.4.247:\n- **`--epochs 1 --fraction 0.02` run:** it wrote `train-log.csv` (one row per optimizer step, `tag` on every row) and `val-log.csv`. It also wrote `train-config.json` (seed 912017764), `model-card.json`, `curves.png` and `weights/best.pt`.\n- **12-epoch run:** `baseline.pt` was saved right after the epoch-3 checkpoint and loads correctly. The time limit cut the run from 12 to 11 epochs and it still finished on time.\n- It does not use `time=`. It stops by itself inside the 50-minute limit and never goes below 10 epochs. It trains on one GPU and only passes train and val to Ultralytics, so the test set is never used.\n\nIt has not been run on the real data or a GPU. The full run checks that the images on disk match `split.json` (1,547/486 plus sha256) and refuses to start unless `~/hw/PHASE` is `train`.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B09.md",
+   "ended": "2026-12-18T23:57:53+07:00",
+   "duration_s": 385.4,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): GPU serving: FastAPI micro-batching + NGINX c1/c2/c3\nรายละเอียดงาน: c1 = 1 process GPU0 พอร์ต 8101 MAX_BATCH=1 · c2 = 1 process GPU0 พอร์ต 8101 micro-batching · c3 = N process ต่อ GPU (ค่าเริ่มต้น 4) GPU0 8101-8104 CUDA_VISIBLE_DEVICES=0 · GPU1 8201-8204 CUDA_VISIBLE_DEVICES=1 · เปลี่ยนแบบด้วย nginx -s reload ไม่ลบไฟล์ล็อก (ล็อกต่อเนื่องไฟล์เดียว) · start script รอ /health ทุกพอร์ตก่อนจบ · ไม่ใช้ host ภายนอก · ใช้ uvicorn 1 worker ต่อพอร์ต\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/serve/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/serve/server.py (FastAPI) ตอบ POST /v1/detect และ GET /health ตาม API contract ใน DESIGN.md หัวข้อ 5 · โหลด best.pt และ baseline.pt เลือกด้วย model · micro-batching MAX_BATCH (ค่าเริ่มต้น 32) รอ MAX_WAIT_MS 5 · boxes ทุกกรอบ conf >= 0.10 เป็นพิกเซลของภาพต้นฉบับ · คืน conf_threshold จาก train-config.json · ai/serve/start_c1.sh start_c2.sh start_c3.sh stop_all.sh · nginx.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN.md 5.4 (log ที่ /root/hw/results/serving/ · include hw_api_key.conf ที่ไม่ commit · upstream 127.0.0.1 เท่านั้น) · ai/serve/README.md\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:51:28+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "value": "เขียน `ai/serve/server.py` แล้ว ผ่านการทดสอบจำลอง micro-batching และ API แต่ยังไม่ได้ทดสอบ GPU จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B10.md",
+   "ended": "2026-12-18T23:53:31+07:00",
+   "duration_s": 123.8,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): PostgreSQL schema · migrate · seed บัญชีทดสอบ\nรายละเอียดงาน: ตาราง units users sessions batches items item_attempts overrides dispatcher_state (แถวเดียว id=1) upstream_stats ตาม DESIGN.md · คอลัมน์ items ครบตาม ER (status original_status seq attempts next_attempt_at upstream request_id cola fanta sprite raw jsonb error finished_at) · migrate ต้องรันซ้ำได้โดยไม่ error และไม่ลบข้อมูล · ใช้ pg และ bcryptjs\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/db/schema.sql (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/db/schema.sql ครบทุกตารางและดัชนีตาม ER ใน DESIGN.md หัวข้อ 2 · web/db/migrate.ts รัน schema แบบ idempotent และ seed หน่วยงาน U1/U2 กับ 4 บัญชี (staff1 U1 · staff2 U2 · reviewer1 · admin1 รหัส Hw-test-pass เก็บเป็น bcrypt) · web/lib/db.ts มี pool และ helper transaction\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ docker-compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/db/schema.sql\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:51:58+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `web/db/schema.sql` ครบ 9 ตารางและดัชนีตาม ER ทดสอบรันซ้ำบน PostgreSQL 16 ผ่านโดยข้อมูลเดิมคงอยู่",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B03.md",
+   "ended": "2026-12-18T23:52:58+07:00",
+   "duration_s": 60.8,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): mock-ai-0/1 และ NGINX โหมดจำลอง\nรายละเอียดงาน: mock ใช้ Node.js http ไม่มี dependency · สร้าง boxes ตามจำนวน conf 0.9000 cls coca-cola/fanta/sprite · คืน conf_threshold 0.25 imgsz 640 width height (อ่านขนาดจาก header JPG/PNG ถ้าอ่านไม่ได้ใช้ 1920x1080) · ตรวจ Authorization ไม่ตรงตอบ 401 · nginx แนบ add_header X-Request-Id และ X-Upstream always · ทดสอบ mock ด้วย node --test ที่ mock-ai/server.test.js\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/nginx/templates/default.conf.template (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): nginx/templates/default.conf.template ใช้ least_conn (mock-ai-0:8101 · mock-ai-1:8201 max_fails=1 fail_timeout=10s) proxy_next_upstream error timeout non_idempotent · log_format hw ลงท้าย hw-29a-9t631h เขียน /var/log/hw/nginx_access.log · ตรวจ Bearer จาก env AI_API_KEY · client_max_body_size 32m · mock-ai/server.js + mock-ai/Dockerfile ตอบ POST /v1/detect และ GET /health ตาม DESIGN.md หัวข้อ 5 และส่วนที่ 3 (ชื่อไฟล์ a<c>_f<f>_s<s> · ค่าตั้งต้น a8_f8_s8 · poison · fail2 จาก attempt · MOCK_DELAY_MS)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ docker-compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ nginx/templates/default.conf.template\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:51:58+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `nginx/templates/default.conf.template` แล้ว ผ่าน `nginx -t` แต่ B05 ยังไม่ครบ เพราะคำสั่งจำกัดให้เขียนเฉพาะไฟล์นี้ จึงยังขาด mock-ai และชุดทดสอบ",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B05.md",
+   "ended": "2026-12-18T23:52:31+07:00",
+   "duration_s": 33.7,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): Live Training Dashboard + สคริปต์จับภาพ timelapse\nรายละเอียดงาน: อ่าน README-final.md หัวข้อ ระบบหลักฐาน ขั้นที่ 4 และ 7 · ค่า SSH host/port, storage state path, phase prefix อ่านจาก argument หรือ env (ไม่ hardcode ความลับ) · storage state ต้องอยู่นอก repo · ภาพต้องไม่เกิน 150 KB · กราฟใช้ไลบรารีเบา ๆ จาก CDN หรือ canvas เอง\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/dashboard/capture.mjs (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/gpu_agent.py (รันบนเครื่องเช่า 127.0.0.1:9100) ตอบ JSON nvidia-smi ทุก GPU + train-log/val-log ล่าสุด + ความคืบหน้า eval + phase + sha สั้นของ ~/evidence · dashboard/server.mjs + dashboard/index.html หน้า 1280x720 4 ช่องตาม README-final.md ขั้นที่ 4 (Vast.ai Instances ล่าสุด · nvidia-smi ทุก <=5 วินาที · กราฟ loss/val · eval progress · มุมจอ UTC nonce sha phase) อ่านผ่าน SSH tunnel localhost:9100 · dashboard/capture.mjs (Playwright) จับ https://cloud.vast.ai/instances/ ด้วย storage state ฉีด CSS เบลออีเมล ยอดเงิน API key แล้วจับหน้า dashboard ทุก 20 วินาที JPEG q70 กว้าง 1280 ชื่อ train_0001.jpg/eval_0001.jpg แล้ว scp ขึ้นเครื่องเช่าทันที · dashboard/backcheck.mjs อัดวิดีโอหน้า Billing → Instances ว่าง (เบลอเหมือนกัน · ≤ 60 วินาที) · dashboard/README.md\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/capture.mjs\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:51:28+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `dashboard/capture.mjs` แล้ว ผ่าน syntax และ mock test แต่ยังไม่ผ่านเกณฑ์ B12 ทั้งหมด เพราะยังไม่ได้ทดสอบกับ Vast.ai และ SSH จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B12.md",
+   "ended": "2026-12-18T23:53:57+07:00",
+   "duration_s": 149.7,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): กติกา R1–R4 · G1–G12 · BUG_MODE · สิทธิ์ · รายงาน + unit tests\nรายละเอียดงาน: อ่าน REQUIREMENTS.md หัวข้อ 2 · DESIGN.md หัวข้อ 4, 6, 7 · TEST-DATA.md · BUGS-SECRET.md · ค่าคงที่ OK_MIN_TOTAL MAX_VALID_TOTAL QUEUE_CAP ตาม BUGS-SECRET.md · report.ts คำนวณรายงานรายวันตามวัน Asia/Bangkok และ CSV หัว date,unit,total,ok,warn,alert,invalid,error,ok_rate · access.ts ระบุสิทธิ์ 3 บทบาทตาม G12 ใช้ได้ทั้ง middleware และ route · ห้ามมีคำใบ้เรื่องบั๊กในข้อความ error หรือ log\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/lib/rules.ts มี evaluate() ตาม DESIGN.md หัวข้อ 4 · countAnswer(raw) นับกรอบ conf >= conf_threshold แปลง coca-cola→cola · ตรวจ G1 G2 (ขนาด 5,242,880 ไบต์ + magic bytes JPG/PNG) G3 G6 (Retry-After) G8 (code point หลัง trim >= 10) · rate10 ของ G9/G10 · ฝัง 3 บั๊กของ BUGS-SECRET.md ด้วย BUG_MODE เท่านั้น · web/lib/access.ts web/lib/auth.ts web/lib/report.ts · web/tests/rules.test.ts ทดสอบค่าขอบทุกจุดใน TEST-DATA.md หัวข้อ 2–3 ทั้ง BUG_MODE=0 และ 1 ผ่านด้วย vitest\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ docker-compose · .env.example · Next.js scaffold)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/rules.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "web/lib/rules.ts มี evaluate() ตาม DESIGN.md หัวข้อ 4 · countAnswer(raw) นับกรอบ conf >= conf_threshold แปลง coca-cola→cola · ตรวจ G1 G2 (ขนาด 5,242,880 ไบต์ + magic bytes JPG/PNG) G3 G6 (Retry-After) G8 (code point หลัง trim >= 10) · rate10 ของ G9/G10 · ฝัง 3 บั๊กของ BUGS-SECRET.md ด้วย BUG_MODE เท่านั้น · web/lib/access.ts web/lib/auth.ts web/lib/report.ts · web/tests/rules.test.ts ทดสอบค่าขอบทุกจุดใน TEST-DATA.md หัวข้อ 2–3 ทั้ง BUG_MODE=0 และ 1 ผ่านด้วย vitest · ไฟล์ /workspace/plans/coolercheck/app/web/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 4,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "started": "2026-12-19T00:02:03+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "rounds": 2,
+   "value": "Fixed both review points: `web/lib/rules.ts` now accepts a JPEG whose magic bytes are exactly the 3 bytes `FF D8 FF`, and `web/lib/auth.ts` only uses the fallback session secret in mock mode (`AI_MODE` empty or `mock`). In GPU mode without `SESSION_SECRET` it now refuses: it won't create sessions, and every session check fails. I added tests for both to `web/tests/rules.test.ts`, and vitest passes 208/208 under both BUG_MODE=0 and 1, so B04 meets its completion criteria.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B04.md",
+   "ended": "2026-12-19T00:04:23+07:00",
+   "duration_s": 139.9,
+   "review": "APPROVED รอบ 2 โดย cyolo1"
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B09",
+     "B10"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): วัดผล: eval validation + ชุดลับ · loadgen · failover · summarize\nรายละเอียดงาน: อ่าน README-final.md หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบของไฟล์ผล · schema ของ predictions.jsonl และ problem.md หัวข้อ 6, 8 · ใช้ asyncio + aiohttp · อ่าน X-Request-Id/X-Upstream จาก header ตามที่ได้รับ · เวลา ISO มิลลิวินาที Z · error/timeout บันทึก status 0 answer null · ภาพ base64 เตรียมล่วงหน้าในหน่วยความจำ · percentile แบบ nearest-rank · ความจุ = N สูงสุดที่ผ่าน · ระบุ run เมื่อรันซ้ำ · ใช้ ai/common/rules.py ของ B09 สำหรับ status (อ่านอย่างเดียว) · มี unit test ของ summarize ด้วยข้อมูลสังเคราะห์\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/eval/eval_val.py → results/train/val_predictions.jsonl (baseline+trained · มี truth) · ai/eval/eval_hidden.py → results/quality/baseline_predictions.jsonl และ predictions.jsonl (ORDER จาก nonce · 4 คำขอพร้อมกัน · 1 คำขอต่อรายการ · ไม่ส่งซ้ำ · ผ่าน http://127.0.0.1:8080 เท่านั้น) · ai/loadgen/loadgen.py closed-loop ระดับ 1,2,4,8,16,32,48,64,96,128,192,256 warm-up 10 + วัด 60 หยุดเมื่อไม่ผ่าน SLO 2 ขั้นติดกัน เขียน loadgen_raw.jsonl ครบทุกช่อง · ai/loadgen/failover.py (N_f · 90 วินาที · หยุด 82xx ที่วินาที 30 · failover_timeline.json) · ai/loadgen/summarize.py → summary.json ตามนิยามของ hw_checker · ai/eval/compute_metrics.py คิด status_agreement และ wape\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/train/train.py (ผลของ B09: เตรียมข้อมูล + เทรน YOLO11s + baseline.pt + เลือก conf_threshold)\n- /workspace/plans/coolercheck/app/ai/serve/server.py (ผลของ B10: GPU serving: FastAPI micro-batching + NGINX c1/c2/c3)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/loadgen.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09",
+    "B10"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-18T23:57:54+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/coolercheck/app/ai/loadgen/loadgen.py`. The loadgen part of the done criteria passes on a fake local server, but the B11 block is not done: I was allowed to write only this file, so `eval_val.py`, `eval_hidden.py`, `failover.py`, `summarize.py`, `compute_metrics.py` and the summarize unit test are still missing. It has not been run against real NGINX on a GPU.\n\nWhat I checked against the fake server, with short warm-up and measure times:\n- It stops after 2 levels in a row fail the SLO, and capacity is the highest passing N.\n- Each user sends ORDER items in the correct order.\n- Rerunning a level gets `run` 2.\n- A timeout gives status 0 with `t_end` and `request_id` set to null.\n- p95, error count and throughput matched an independent recompute exactly.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B11.md",
+   "ended": "2026-12-19T00:01:16+07:00",
+   "duration_s": 202.6,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B03",
+     "B04",
+     "B05"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): Outbox Dispatcher (G4 4:1 · G5 ลองซ้ำ · upstream_stats)\nรายละเอียดงาน: อ่าน DESIGN.md หัวข้อ 3, 5, 6 · โหมด GPU ใช้ AI_BASE_URL ของเครื่องเช่าโดยไม่แก้โค้ด · ภาพอ่านจาก file_path แล้วส่ง base64 ไม่ย่อ · รายการ PROCESSING ค้างเกิน 70 วินาทีนับเป็นไม่สำเร็จ 1 ครั้ง · X-Upstream หลายค่าคั่นด้วยจุลภาค: ตัวก่อนหน้าถือว่าล้มเหลว ตัวสุดท้ายเป็นผล · log สั้นทาง stdout\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/dispatcher/index.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/dispatcher/index.ts รันเป็น process แยกใน container web · claim ตาม SQL ใน DESIGN.md หัวข้อ 6.2 (ล็อก dispatcher_state · seq เฉพาะครั้งแรก · ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ) · 4 worker · ส่ง POST AI_BASE_URL/v1/detect พร้อม Bearer · attempt ใน body และ X-Attempt · timeout 60 วินาที · G5 ตาม 6.3 · บันทึก raw · request_id · upstream · item_attempts · เรียก evaluate() · อัปเดต upstream_stats ตาม 6.5 · หยุด/เปิดตาม paused · มี web/tests/dispatcher.test.ts ทดสอบลำดับ G4 ของกรณี V9\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/web/db/schema.sql (ผลของ B03: PostgreSQL schema · migrate · seed บัญชีทดสอบ)\n- /workspace/plans/coolercheck/app/web/lib/rules.ts (ผลของ B04: กติกา R1–R4 · G1–G12 · BUG_MODE · สิทธิ์ · รายงาน + unit tests)\n- /workspace/plans/coolercheck/app/nginx/templates/default.conf.template (ผลของ B05: mock-ai-0/1 และ NGINX โหมดจำลอง)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุ (ไม่จำกัดแค่ไฟล์ผลหลัก) · ถ้า web/package.json, web/Dockerfile, web/scripts/start.sh, tsconfig หรือ vitest config ยังไม่มีหรือยังไม่ครบ ให้สร้าง หรือเพิ่ม dependency ที่ต้องใช้ได้ (แก้แบบเพิ่ม ห้ามลบของเดิม) · ห้ามลบหรือเขียนทับงานของบล็อกอื่น นอกจากที่จำเป็นเพื่อให้ผ่านเกณฑ์\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo2",
+    "reviewer": "yolo1",
+    "criteria": "web/dispatcher/index.ts รันเป็น process แยกใน container web · claim ตาม SQL ใน DESIGN.md หัวข้อ 6.2 (ล็อก dispatcher_state · seq เฉพาะครั้งแรก · ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ) · 4 worker · ส่ง POST AI_BASE_URL/v1/detect พร้อม Bearer · attempt ใน body และ X-Attempt · timeout 60 วินาที · G5 ตาม 6.3 · บันทึก raw · request_id · upstream · item_attempts · เรียก evaluate() · อัปเดต upstream_stats ตาม 6.5 · หยุด/เปิดตาม paused · มี web/tests/dispatcher.test.ts ทดสอบลำดับ G4 ของกรณี V9 · ไฟล์ /workspace/plans/coolercheck/app/web/dispatcher/index.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 3,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "error": "",
+   "ended": "2026-12-19T00:45:38+07:00",
+   "value": "I wrote `/workspace/plans/coolercheck/app/web/dispatcher/index.ts` (one type fix this round, so typecheck now passes) with its test in `web/tests/dispatcher.test.ts`. B06 meets every completion criterion: 218/218 tests pass, the 10 dispatcher tests ran on PostgreSQL 16 including the V9 order checked with real SQL and 4 workers, and the web container's start script runs the dispatcher as its own process alongside Next.js.",
+   "started": "2026-12-19T00:44:16+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "rounds": 1,
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B06.md",
+   "duration_s": 81.3,
+   "review": "APPROVED รอบ 1 โดย yolo1"
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B03",
+     "B04"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): API routes (auth · submit · results · override · report · telemetry · test · health)\nรายละเอียดงาน: อ่าน DESIGN.md หัวข้อ 6.1, 6.4 และ 7 · ไฟล์อัปโหลดเก็บใน volume /data/uploads · ทุก API ใช้ฟังก์ชันจาก web/lib/rules.ts access.ts report.ts (ห้ามเขียนกติกาซ้ำ) · telemetry ตอบ pending = P และรายการ upstream {upstream,state,count} · reset ล้างตารางตาม DESIGN.md ส่วนที่ 3 และไฟล์อัปโหลด\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/app/api/submit/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): มี route ครบ: POST /api/auth/login /api/auth/logout · POST /api/submit (multipart ตรวจ G1→G2→G3→G6 ก่อนเขียน · 429 + Retry-After · advisory lock) · GET /api/results (ตามสิทธิ์ G12) · POST /api/override (G8 · 403 สำหรับคนที่ไม่ใช่ reviewer) · GET /api/report และ /api/report/csv · GET /api/telemetry · POST /api/test/reset และ /api/test/dispatcher (ENABLE_TEST_API + X-Test-Key) · GET /api/health {\"status\":\"ok\"} · middleware.ts ตรวจเซสชันและสิทธิ์\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/web/db/schema.sql (ผลของ B03: PostgreSQL schema · migrate · seed บัญชีทดสอบ)\n- /workspace/plans/coolercheck/app/web/lib/rules.ts (ผลของ B04: กติกา R1–R4 · G1–G12 · BUG_MODE · สิทธิ์ · รายงาน + unit tests)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/api/submit/route.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-19T00:05:26+07:00",
+   "value": "I wrote `/workspace/plans/coolercheck/app/web/app/api/submit/route.ts`. The submit endpoint meets its part of the criteria, but B07 as a whole is not finished: I was only allowed to write this one file, so login/logout, results, override, report/csv, telemetry, test/reset, test/dispatcher, health and `middleware.ts` don't exist yet. The file passes a strict type-check but hasn't been run against a database.\n\n- **Access:** only staff with a unit can submit; everyone else gets 403.\n- **Checks:** G1→G2→G3 run before the transaction. Then it takes `pg_advisory_xact_lock(6)`, counts P and checks G6, returning 429 with a `Retry-After` header.\n- **On success:** it saves the batch, items (`QUEUED`) and files under `/data/uploads`, then returns 201. If anything fails it rolls back and deletes the files.",
+   "started": "2026-12-19T00:04:24+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B07.md",
+   "duration_s": 62.1,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B02",
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): หน้าเว็บทุกเส้นทาง + data-testid + build-stamp\nรายละเอียดงาน: UI ภาษาไทย อ่านง่าย สีสถานะ OK เขียว WARN เหลือง ALERT แดง INVALID เทา ERROR ม่วง · submit-files เป็น input type=file multiple accept=image/jpeg,image/png · ข้อความ error จาก API แสดงใน submit-error/override-error · override-status มี OK WARN ALERT INVALID · report-row มี data-alert=red เมื่อ rate10 < 600 · ห้ามคำนวณกติกาฝั่ง client\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): หน้า /login /submit /results (+ กล่องแก้ผล) /report /telemetry มี data-testid และแอตทริบิวต์ data-* ครบตาม DESIGN.md ส่วนที่ 4 · /results ไม่แบ่งหน้า ใหม่อยู่บน poll ทุก 2 วินาที แสดง cola fanta sprite · /report เปิดเป็นวันนี้ Asia/Bangkok · build-stamp ทุกหน้า (STUDENT_TAG · AI_MODE · commit สั้นจาก env GIT_COMMIT · เวลา UTC · VAST_INSTANCE_ID เมื่อ AI_MODE=gpu) · ผู้ไม่มีสิทธิ์ถูกพาไป /login · ใช้ web/public/logo.png\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/web/public/logo.png (ผลของ B02: โลโก้ CoolerCheck)\n- /workspace/plans/coolercheck/app/web/app/api/submit/route.ts (ผลของ B07: API routes (auth · submit · results · override · report · telemetry · test · health))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/results/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B07"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-19T00:07:55+07:00",
+   "value": "I wrote `/workspace/plans/coolercheck/app/web/app/results/page.tsx`. The `/results` part of the criteria is done in code and passes a strict type-check against Next 14, but I haven't run the page in a browser or against a database yet. B08 as a whole isn't finished: I was only allowed to write this file, so `/login`, `/submit`, `/report` and `/telemetry` don't exist yet.",
+   "started": "2026-12-19T00:05:26+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B08.md",
+   "duration_s": 148.7,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B06",
+     "B08",
+     "B11",
+     "B12"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ครบตามเอกสารใน /workspace/coolercheck/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: เทรน YOLO11s (ช่วง train ไม่เกิน 60 นาที), FastAPI micro-batching (พอร์ต 8101-8104 / 8201-8204) หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen, failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/coolercheck/ref/README-final.md และ /workspace/coolercheck/ref/problem.md · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด\nคุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): รวมระบบ · docker compose โหมดจำลอง · smoke test\nรายละเอียดงาน: แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · ใช้ curl หรือสคริปต์ node สำหรับ smoke test (ภาพทดสอบสร้างด้วย Pillow หรือ sharp ชื่อตาม TEST-DATA.md) · เขียน web/scripts/start.sh ให้ migrate แล้ว start next และ dispatcher พร้อมกัน · ตรวจว่าไม่มี secret ใน repo · ปิด container ทั้งหมดของ project coolercheck หลังทดสอบ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/TEST.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน cp .env.example .env && docker compose -p coolercheck up -d --build สำเร็จ · /api/health ตอบ 200 ภายใน 600 วินาที · ล็อกอิน 4 บัญชี · ส่ง 21 ไฟล์ค่าขอบของ TEST-DATA.md หัวข้อ 2 แล้วสถานะตรงทุกไฟล์ · ชุด 30 ภาพเสร็จภายใน 60 วินาที และ logs/nginx_access.log มี 2 upstream · ทดสอบ fail2/poison · vitest ผ่าน · TEST.md บันทึกคำสั่งและผลจริง แล้ว docker compose -p coolercheck down -v\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/web/dispatcher/index.ts (ผลของ B06: Outbox Dispatcher (G4 4:1 · G5 ลองซ้ำ · upstream_stats))\n- /workspace/plans/coolercheck/app/web/app/results/page.tsx (ผลของ B08: หน้าเว็บทุกเส้นทาง + data-testid + build-stamp)\n- /workspace/plans/coolercheck/app/ai/loadgen/loadgen.py (ผลของ B11: วัดผล: eval validation + ชุดลับ · loadgen · failover · summarize)\n- /workspace/plans/coolercheck/app/dashboard/capture.mjs (ผลของ B12: Live Training Dashboard + สคริปต์จับภาพ timelapse)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B08",
+    "B11",
+    "B12"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T08:08:02+07:00",
+   "value": "เขียน `/workspace/plans/coolercheck/app/TEST.md` พร้อม `web/scripts/start.sh` และ `web/scripts/smoke.mjs` — ผ่านเกณฑ์ B13 ครบ และปิด Compose ด้วย `down -v` แล้ว",
+   "started": "2026-12-19T08:01:17+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-20261218-235125/out/B13.md",
+   "duration_s": 404.9,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 9.3s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T08:00:39+07:00",
+    "primary": {
+     "used_percent": 1.0,
+     "window_minutes": 300,
+     "resets": "2026-12-19 13:00"
+    },
+    "secondary": {
+     "used_percent": 16.0,
+     "window_minutes": 10080,
+     "resets": "2026-12-25 17:00"
+    },
+    "session_pct": 1,
+    "week_pct": 16,
+    "plan": "plus"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-19T08:01:15+07:00",
+    "source": "/usage",
+    "session_pct": 14,
+    "session_resets": "Dec 19, 12:40pm (Asia/Bangkok)",
+    "week_pct": 7,
+    "week_resets": "Dec 25, 12pm (Asia/Bangkok)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.9s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-19T08:01:16+07:00",
+    "source": "/usage",
+    "session_pct": 3,
+    "session_resets": "Dec 19, 1pm (Asia/Bangkok)",
+    "week_pct": 78,
+    "week_resets": "Dec 19, 8pm (Asia/Bangkok)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "B06#r1",
+   "from": "cyolo1",
+   "to": null,
+   "reason": "cyolo1 ล้มเพราะ limit",
+   "ts": "2026-12-19T00:25:39+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "node": "B06#r1",
+   "to": null,
+   "reason": "cyolo1 ล้มเพราะ limit",
+   "from": "cyolo1",
+   "ts": "2026-12-19T00:25:39+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "account": "yolo1",
+   "reason": "โควตา 82% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-19T00:45:38+07:00",
+   "event": "worker_stop"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

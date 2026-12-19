@@ -1,0 +1,7 @@
+.env
+logs/*.log
+web/node_modules
+web/.next
+web/tsconfig.tsbuildinfo
+test/fixtures/img/
+*.pt
