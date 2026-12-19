@@ -4,7 +4,7 @@ services:
     init: true
     build: ./web
     ports:
-      - "3430:3430"
+      - "${WEB_PORT:-3430}:3430"
     environment:
       PORT: "3430"
       HOSTNAME: 0.0.0.0
