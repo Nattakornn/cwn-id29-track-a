@@ -1,0 +1,60 @@
+{
+ "tag": "hw-29a-9t631h",
+ "t0_utc": "2026-12-19T16:55:39.200Z",
+ "stop_utc": "2026-12-19T16:56:09.207Z",
+ "restart_utc": "2026-12-19T16:57:09.201Z",
+ "stopped_upstreams": [
+  "127.0.0.1:8201",
+  "127.0.0.1:8202",
+  "127.0.0.1:8203",
+  "127.0.0.1:8204"
+ ],
+ "n_users": 96,
+ "run": 1,
+ "c3_capacity": 192,
+ "duration_s": 90,
+ "stop_at_s": 30.007,
+ "windows_s": [
+  30,
+  40,
+  90
+ ],
+ "stop_cmd": "bash /root/hw/app/ai/serve/stop_all.sh --gpu1",
+ "stop_rc": 0,
+ "stop_done_utc": "2026-12-19T16:56:09.913Z",
+ "start_cmd": "bash /root/hw/app/ai/serve/start_c3.sh --gpu1",
+ "restart_rc": 0,
+ "restart_done_utc": "2026-12-19T16:57:15.602Z",
+ "errors": {
+  "errors_0_30": 0,
+  "errors_30_40": 0,
+  "errors_40_90": 0,
+  "requests_0_30": 10349,
+  "requests_30_40": 1981,
+  "requests_40_90": 9134
+ },
+ "pass": true,
+ "nginx_error_lines": [
+  "2026/12/19 16:56:09 [error] 13385#13385: *260675 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8203/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13385#13385: *260675 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8203/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13385#13385: *260675 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13385#13385: *260675 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13387#13387: *260699 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13388#13388: *260728 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13383#13383: *260666 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13387#13387: *260699 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13383#13383: *260666 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13388#13388: *260728 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13385#13385: *260670 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13385#13385: *260670 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8204/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13389#13389: *260735 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8201/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13389#13389: *260735 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8201/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13383#13383: *260665 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8202/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13387#13387: *260705 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8202/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13384#13384: *260647 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8202/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13389#13389: *260738 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8202/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [warn] 13383#13383: *260665 upstream server temporarily disabled while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8202/v1/detect\", host: \"127.0.0.1:8080\"",
+  "2026/12/19 16:56:09 [error] 13385#13385: *260673 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 127.0.0.1, server: , request: \"POST /v1/detect HTTP/1.1\", upstream: \"http://127.0.0.1:8202/v1/detect\", host: \"127.0.0.1:8080\""
+ ],
+ "dry_run": false
+}

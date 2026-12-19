@@ -18,15 +18,15 @@ const { values: args } = parseArgs({ options: {
   once: { type: 'boolean' }, help: { type: 'boolean' }
 }});
 const usage = `node dashboard/capture.mjs --host USER@HOST --port PORT --storage-state PATH --phase train|eval
-  [--dashboard http://127.0.0.1:3431/] [--selector '#vast'] [--tag LABEL] [--once]
-  Environment: SSH_HOST, SSH_PORT, VAST_STORAGE_STATE, PHASE, DASHBOARD_URL, VAST_SELECTOR, STUDENT_TAG`;
+  [--dashboard http://127.0.0.1:9200/] [--selector '#vast'] [--tag LABEL] [--once]
+  Environment: SSH_HOST, SSH_PORT, VAST_STORAGE_STATE, PHASE, DASHBOARD_URL, VAST_SELECTOR, STUDENT_TAG, FRAMES_DIR`;
 const host = args.host ?? env.SSH_HOST;
 const port = args.port ?? env.SSH_PORT;
 const phase = args.phase ?? env.PHASE ?? env.PHASE_PREFIX;
 const state = args['storage-state'] ?? env.VAST_STORAGE_STATE ?? env.STORAGE_STATE;
 const tag = args.tag ?? env.STUDENT_TAG ?? 'hw-29a-9t631h';
 const panel = args.selector ?? env.VAST_SELECTOR ?? 'img#vast, img#vast-image, img[data-vast]';
-const remote = 'evidence/evidence/live/timelapse/frames';
+const remote = env.FRAMES_DIR ?? 'evidence/evidence/live/timelapse/frames';
 const sshOptions = ['-o','BatchMode=yes','-o','ConnectTimeout=5','-o','StrictHostKeyChecking=yes'];
 const ssh = command => run('ssh', [...sshOptions, '-p', port, host, command], { timeout: 9000 });
 const redaction = `
@@ -35,7 +35,8 @@ const redaction = `
   [class*="email" i], [class*="api-key" i], [class*="apikey" i],
   [aria-label*="balance" i], [data-testid*="balance" i], [data-redact-vast] {
     filter: blur(16px) !important; opacity: 0 !important; transition: none !important;
-  }`;
+  }
+  .osano-cm-window, .osano-cm-dialog, [class*="osano-cm"] { display: none !important; }`;
 
 async function instances(page) {
   const label = page.getByText(tag, { exact: false }).first();
@@ -65,16 +66,20 @@ async function instances(page) {
 
 async function frame(dash, vast) {
   const photo = await instances(vast);
+  const published = await dash.request.put(new URL("/vast.jpg", dash.url()).href, { data: photo, headers: {"Content-Type":"image/jpeg"} });
+  if (!published.ok()) throw Error("Cannot publish redacted Vast image");
   const img = dash.locator(panel).first();
   await img.evaluate(async (el, src) => {
     el.removeAttribute('srcset');
     el.src = src;
+    el.hidden = false;
     await el.decode();
   }, 'data:image/jpeg;base64,' + photo.toString('base64'));
   await img.waitFor({ state: 'visible' });
   const current = await dash.evaluate(() => document.querySelector('[data-phase]')?.dataset.phase ||
     document.querySelector('#phase')?.textContent?.trim());
   if (current !== phase) throw Error('Dashboard phase missing or different from requested phase');
+  if (await dash.locator('body[data-ready="false"]').count()) throw Error("Missing evidence SHA, live GPUs or eval total");
   const jpeg = await dash.screenshot({ type: 'jpeg', quality: 70, animations: 'disabled' });
   if (jpeg.length > 150000) throw Error('Dashboard JPEG exceeds 150 KB');
   return jpeg;
@@ -82,10 +87,11 @@ async function frame(dash, vast) {
 
 async function main() {
   if (args.help) return console.log(usage);
-  if (!/^(?:[\w.][\w.-]*@)?[\w][\w.-]*$/.test(host ?? '') ||
+  if (!/^[\w.-]+(?:\/[\w.-]+)*$/.test(remote) || remote.split('/').includes('..') ||
+      !/^(?:[\w.][\w.-]*@)?[\w][\w.-]*$/.test(host ?? '') ||
       !/^\d{1,5}$/.test(port ?? '') || +port < 1 || +port > 65535 ||
       !['train','eval'].includes(phase) || !state || !tag.trim()) throw Error(usage);
-  const url = new URL(args.dashboard ?? env.DASHBOARD_URL ?? 'http://127.0.0.1:3431/');
+  const url = new URL(args.dashboard ?? env.DASHBOARD_URL ?? 'http://127.0.0.1:9200/');
   if (!['localhost','127.0.0.1','[::1]'].includes(url.hostname) || url.protocol !== 'http:')
     throw Error('Dashboard must use local HTTP');
   const app = fileURLToPath(new URL('../', import.meta.url));

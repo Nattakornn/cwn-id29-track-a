@@ -1,0 +1,35 @@
+{
+  "tag": "hw-29a-9t631h",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 924.7,
+  "best_epoch": 24,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "fbb4697ed8a32983e527c52447cc3314080078a1ee601cd313316bb6cfd93cbf",
+      "bytes": 19192346
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "219596da67646d3cbe80f04b528e3c5d67e98d3e54f48cf417374e1a182ff1bd",
+      "bytes": 19217413
+    }
+  ],
+  "epochs": 40,
+  "image_size": 960,
+  "seed": 912017764,
+  "script_seconds": 953.8,
+  "val_mAP50_best": 0.95647,
+  "val_mAP50_baseline_epoch3": 0.94506,
+  "class_names": [
+    "coca-cola",
+    "fanta",
+    "sprite"
+  ],
+  "final_val_best": {
+    "metrics/precision(B)": 0.9455259128902961,
+    "metrics/recall(B)": 0.9293730347103549,
+    "metrics/mAP50(B)": 0.9566598112025816,
+    "metrics/mAP50-95(B)": 0.5597231802892152
+  }
+}

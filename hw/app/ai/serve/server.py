@@ -17,11 +17,6 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-import cv2
-import numpy as np
-from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, StrictStr, conint
-
 LOG = logging.getLogger("uvicorn.error")
 MAX_BYTES = 5 * 1024 * 1024
 MAX_BATCH = int(os.getenv("MAX_BATCH", "32"))
@@ -35,6 +30,25 @@ WEIGHTS_DIR = Path(os.getenv("WEIGHTS_DIR", TRAIN_CONFIG.parent / "weights"))
 CHECKPOINTS = {"trained": "best.pt", "baseline": "baseline.pt"}
 CLASSES = {"coca-cola", "fanta", "sprite"}
 MIN_CONF = 0.10
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Show worker settings without importing ML packages or opening a port")
+    if parser.parse_args().dry_run:
+        print(f"CUDA_VISIBLE_DEVICES={os.getenv('CUDA_VISIBLE_DEVICES', '0')} "
+              f"PORT={int(os.getenv('PORT', '8101'))} workers=1 "
+              f"MAX_BATCH={MAX_BATCH} MAX_WAIT_MS={MAX_WAIT_MS:g} "
+              f"TRAIN_CONFIG={TRAIN_CONFIG} WEIGHTS_DIR={WEIGHTS_DIR}")
+        raise SystemExit(0)
+
+# Keep CLI inspection available on a CPU host before dependency installation.
+import cv2
+import numpy as np
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel, StrictStr, conint
 
 
 class DetectionRequest(BaseModel):

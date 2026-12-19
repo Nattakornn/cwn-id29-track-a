@@ -1,0 +1,45 @@
+{
+ "tag": "hw-29a-9t631h",
+ "val_images": 486,
+ "data_yaml": "/root/hw/data/soda-bottles-4/data.yaml",
+ "dry_run": false,
+ "models": {
+  "baseline": {
+   "M": 486,
+   "status_agreement": 97.3,
+   "wape_cola": 5.9,
+   "wape_fanta": 2.4,
+   "wape_sprite": 7.0,
+   "wape_total": 4.4
+  },
+  "trained": {
+   "M": 486,
+   "status_agreement": 98.1,
+   "wape_cola": 3.3,
+   "wape_fanta": 2.5,
+   "wape_sprite": 3.1,
+   "wape_total": 2.4
+  }
+ },
+ "checks": {
+  "baseline": {
+   "lines": 486,
+   "null_answers": 0,
+   "issues": 0,
+   "issue_examples": []
+  },
+  "trained": {
+   "lines": 486,
+   "null_answers": 0,
+   "issues": 0,
+   "issue_examples": []
+  }
+ },
+ "comparison": {
+  "baseline_status_agreement": 97.3,
+  "trained_status_agreement": 98.1,
+  "delta_status_agreement": 0.8,
+  "trained_ge_80": true,
+  "delta_ge_5": false
+ }
+}

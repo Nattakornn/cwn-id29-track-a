@@ -1,0 +1,396 @@
+{
+ "tag": "hw-29a-9t631h",
+ "slo": {
+  "p95_ms": 1000,
+  "error_rate_pct": 1,
+  "rule": "p95_ms <= 1000 and error_rate_pct < 1"
+ },
+ "c1": {
+  "capacity": 32,
+  "levels": [
+   {
+    "n": 1,
+    "run": 1,
+    "requests": 1056,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 17.6,
+    "p95_ms": 64,
+    "pass": true,
+    "level_start": "2026-12-19T16:17:08.842Z",
+    "sent_total": 1212
+   },
+   {
+    "n": 2,
+    "run": 1,
+    "requests": 1911,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 31.85,
+    "p95_ms": 69,
+    "pass": true,
+    "level_start": "2026-12-19T16:18:18.964Z",
+    "sent_total": 2243
+   },
+   {
+    "n": 4,
+    "run": 1,
+    "requests": 2200,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 36.6667,
+    "p95_ms": 117,
+    "pass": true,
+    "level_start": "2026-12-19T16:19:29.129Z",
+    "sent_total": 2566
+   },
+   {
+    "n": 8,
+    "run": 1,
+    "requests": 2194,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 36.5667,
+    "p95_ms": 231,
+    "pass": true,
+    "level_start": "2026-12-19T16:20:39.356Z",
+    "sent_total": 2573
+   },
+   {
+    "n": 16,
+    "run": 1,
+    "requests": 2203,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 36.7167,
+    "p95_ms": 469,
+    "pass": true,
+    "level_start": "2026-12-19T16:21:49.708Z",
+    "sent_total": 2559
+   },
+   {
+    "n": 32,
+    "run": 1,
+    "requests": 2226,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 37.1,
+    "p95_ms": 930,
+    "pass": true,
+    "level_start": "2026-12-19T16:23:00.256Z",
+    "sent_total": 2620
+   },
+   {
+    "n": 48,
+    "run": 1,
+    "requests": 2202,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 36.7,
+    "p95_ms": 1410,
+    "pass": false,
+    "level_start": "2026-12-19T16:24:11.278Z",
+    "sent_total": 2603
+   },
+   {
+    "n": 64,
+    "run": 1,
+    "requests": 2180,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 36.3333,
+    "p95_ms": 1887,
+    "pass": false,
+    "level_start": "2026-12-19T16:25:22.650Z",
+    "sent_total": 2603
+   }
+  ]
+ },
+ "c2": {
+  "capacity": 64,
+  "levels": [
+   {
+    "n": 1,
+    "run": 1,
+    "requests": 935,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 15.5833,
+    "p95_ms": 71,
+    "pass": true,
+    "level_start": "2026-12-19T16:26:39.763Z",
+    "sent_total": 1068
+   },
+   {
+    "n": 2,
+    "run": 1,
+    "requests": 1730,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 28.8333,
+    "p95_ms": 75,
+    "pass": true,
+    "level_start": "2026-12-19T16:27:49.883Z",
+    "sent_total": 2040
+   },
+   {
+    "n": 4,
+    "run": 1,
+    "requests": 2749,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 45.8167,
+    "p95_ms": 99,
+    "pass": true,
+    "level_start": "2026-12-19T16:29:00.047Z",
+    "sent_total": 3185
+   },
+   {
+    "n": 8,
+    "run": 1,
+    "requests": 4236,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 70.6,
+    "p95_ms": 126,
+    "pass": true,
+    "level_start": "2026-12-19T16:30:10.252Z",
+    "sent_total": 4930
+   },
+   {
+    "n": 16,
+    "run": 1,
+    "requests": 4784,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 79.7333,
+    "p95_ms": 216,
+    "pass": true,
+    "level_start": "2026-12-19T16:31:20.492Z",
+    "sent_total": 5521
+   },
+   {
+    "n": 32,
+    "run": 1,
+    "requests": 4712,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 78.5333,
+    "p95_ms": 430,
+    "pass": true,
+    "level_start": "2026-12-19T16:32:30.854Z",
+    "sent_total": 5441
+   },
+   {
+    "n": 48,
+    "run": 1,
+    "requests": 4754,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 79.2333,
+    "p95_ms": 626,
+    "pass": true,
+    "level_start": "2026-12-19T16:33:41.251Z",
+    "sent_total": 5569
+   },
+   {
+    "n": 64,
+    "run": 1,
+    "requests": 4558,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 75.9667,
+    "p95_ms": 963,
+    "pass": true,
+    "level_start": "2026-12-19T16:34:51.840Z",
+    "sent_total": 5327
+   },
+   {
+    "n": 96,
+    "run": 1,
+    "requests": 4576,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 76.2667,
+    "p95_ms": 1437,
+    "pass": false,
+    "level_start": "2026-12-19T16:36:02.598Z",
+    "sent_total": 5377
+   },
+   {
+    "n": 128,
+    "run": 1,
+    "requests": 4730,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 78.8333,
+    "p95_ms": 1805,
+    "pass": false,
+    "level_start": "2026-12-19T16:37:13.770Z",
+    "sent_total": 5569
+   }
+  ]
+ },
+ "c3": {
+  "capacity": 192,
+  "levels": [
+   {
+    "n": 1,
+    "run": 1,
+    "requests": 810,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 13.5,
+    "p95_ms": 83,
+    "pass": true,
+    "level_start": "2026-12-19T16:38:33.408Z",
+    "sent_total": 820
+   },
+   {
+    "n": 2,
+    "run": 1,
+    "requests": 1684,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 28.0667,
+    "p95_ms": 81,
+    "pass": true,
+    "level_start": "2026-12-19T16:39:43.516Z",
+    "sent_total": 1962
+   },
+   {
+    "n": 4,
+    "run": 1,
+    "requests": 3372,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 56.2,
+    "p95_ms": 80,
+    "pass": true,
+    "level_start": "2026-12-19T16:40:53.652Z",
+    "sent_total": 3938
+   },
+   {
+    "n": 8,
+    "run": 1,
+    "requests": 7150,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 119.1667,
+    "p95_ms": 76,
+    "pass": true,
+    "level_start": "2026-12-19T16:42:03.929Z",
+    "sent_total": 8323
+   },
+   {
+    "n": 16,
+    "run": 1,
+    "requests": 12364,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 206.0667,
+    "p95_ms": 88,
+    "pass": true,
+    "level_start": "2026-12-19T16:43:14.301Z",
+    "sent_total": 14464
+   },
+   {
+    "n": 32,
+    "run": 1,
+    "requests": 17053,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 284.2167,
+    "p95_ms": 134,
+    "pass": true,
+    "level_start": "2026-12-19T16:44:25.067Z",
+    "sent_total": 19873
+   },
+   {
+    "n": 48,
+    "run": 1,
+    "requests": 21850,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 364.1667,
+    "p95_ms": 140,
+    "pass": true,
+    "level_start": "2026-12-19T16:45:36.037Z",
+    "sent_total": 25428
+   },
+   {
+    "n": 64,
+    "run": 1,
+    "requests": 22052,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 367.5333,
+    "p95_ms": 184,
+    "pass": true,
+    "level_start": "2026-12-19T16:46:47.130Z",
+    "sent_total": 25704
+   },
+   {
+    "n": 96,
+    "run": 1,
+    "requests": 21637,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 360.6167,
+    "p95_ms": 293,
+    "pass": true,
+    "level_start": "2026-12-19T16:47:58.243Z",
+    "sent_total": 25186
+   },
+   {
+    "n": 128,
+    "run": 1,
+    "requests": 20495,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 341.5833,
+    "p95_ms": 437,
+    "pass": true,
+    "level_start": "2026-12-19T16:49:09.651Z",
+    "sent_total": 23659
+   },
+   {
+    "n": 192,
+    "run": 1,
+    "requests": 19281,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 321.35,
+    "p95_ms": 731,
+    "pass": true,
+    "level_start": "2026-12-19T16:50:21.242Z",
+    "sent_total": 22544
+   },
+   {
+    "n": 256,
+    "run": 1,
+    "requests": 18070,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 301.1667,
+    "p95_ms": 1204,
+    "pass": false,
+    "level_start": "2026-12-19T16:51:32.752Z",
+    "sent_total": 21355
+   }
+  ]
+ },
+ "failover": {
+  "n_users": 96,
+  "run": 1,
+  "level_start": "2026-12-19T16:55:39.200Z",
+  "errors_0_30": 0,
+  "errors_30_40": 0,
+  "errors_40_90": 0,
+  "requests_0_30": 10349,
+  "requests_30_40": 1981,
+  "requests_40_90": 9134,
+  "pass": true,
+  "stop_utc": "2026-12-19T16:56:09.207Z"
+ }
+}

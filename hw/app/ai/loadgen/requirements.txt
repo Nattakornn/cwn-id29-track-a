@@ -1,0 +1,5 @@
+# CoolerCheck · ai/loadgen (loadgen.py · failover.py) · Ubuntu + Python 3.11
+# install:  python3 -m pip install -r ai/loadgen/requirements.txt
+# summarize.py / test_summarize.py and ai/eval/* are stdlib only.
+aiohttp>=3.9,<4
+uvloop>=0.19; sys_platform != "win32"   # optional, lowers client overhead at N = 256

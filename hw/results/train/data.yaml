@@ -1,0 +1,22 @@
+path: /root/hw/data/soda-bottles-4
+train: /root/hw/data/soda-bottles-4/train/images
+val: /root/hw/data/soda-bottles-4/valid/images
+nc: 3
+names:
+- coca-cola
+- fanta
+- sprite
+roboflow:
+  workspace: roboflow-100
+  project: soda-bottles
+  version: 4
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/roboflow-100/soda-bottles/dataset/4
+coolercheck:
+  tag: hw-29a-9t631h
+  test_split: excluded (problem.md §2)
+  source_names:
+  - coca-cola
+  - fanta
+  - sprite
+  dry_run: false

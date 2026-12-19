@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>CoolerCheck · Live Training Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;background:#09131f;color:#e2eef8;font:16px Arial,sans-serif}
+header,h2,.line{display:flex;align-items:center;justify-content:space-between}
+header{height:60px;padding:0 20px;font:16px monospace}strong{font:700 21px Arial}b,time,.mint{color:#55e1bf}
+main{display:grid;grid-template-columns:640px 1fr;grid-template-rows:360px 268px;gap:10px;padding:0 10px}
+section{position:relative;overflow:hidden;background:#112236;border:1px solid #263b51;border-radius:10px;padding:16px 22px}
+section:first-child{padding:0;display:grid;place-items:center}img{position:absolute;width:100%;height:100%;object-fit:contain}
+h2{margin:0 0 12px;font-size:19px}small,span{font:14px monospace;color:#aec3d8}
+.line{margin:8px 0}article{margin:20px 0 25px}progress{width:100%;height:12px;accent-color:#55e1bf}
+.orange{color:#ffbe71}canvas{width:100%;height:165px}#eval article{margin:15px 0}#eval small{display:block;margin-top:4px}
+</style>
+<header><strong>CoolerCheck / Live training</strong><b id="phase">Offline</b><span id="identity"></span><time></time></header>
+<main>
+<section>Vast.ai · Waiting for capture<img id="vast" hidden alt="Vast.ai Instances"></section>
+<section><h2>GPU activity <span>nvidia-smi</span></h2><div id="gpu"></div></section>
+<section><h2>Loss by step <span id="epoch"></span></h2><canvas width="594" height="165"></canvas><div class="line" id="metrics"></div></section>
+<section><h2>Evaluation <span>Responses by upstream</span></h2><div id="eval"></div></section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+function clock(){ $('time').textContent = new Date().toISOString().slice(0,19).replace('T',' ')+' UTC' }
+clock(); setInterval(clock,250);
+function add(parent,tag,text,cls=''){
+  const el=document.createElement(tag); el.className=cls; el.textContent=text; parent.append(el); return el;
+}
+function line(parent,left,right){
+  const row=add(parent,'div','','line'); add(row,'div',left); add(row,'span',right);
+}
+function bar(parent,value,max){
+  const p=add(parent,'progress',''); p.max=Number(max)||1; p.value=Number(value)||0;
+}
+function plot(train,val){
+  const c=$('canvas').getContext('2d'), t=train.at(-1), v=val.at(-1);
+  const maxStep=Math.max(1,+t?.step||0,+v?.step||0);
+  const sets=[[train,'train_loss','#55e1bf'],[val,'val_loss','#ffbe71']];
+  const peak=Math.max(.01,...sets.flatMap(([rows,key])=>rows.map(r=>Number(r[key])||0)));
+  c.clearRect(0,0,594,165); c.font='13px monospace';
+  for(let i=0;i<=4;i++){
+    c.fillStyle='#aec3d8'; c.fillText((peak*(1-i/4)).toFixed(2),0,14+i*36);
+    c.fillStyle='#31465d'; c.fillRect(45,10+i*36,545,1);
+  }
+  for(const [rows,key,color] of sets){
+    c.strokeStyle=c.fillStyle=color; c.lineWidth=2; c.beginPath();
+    for(const r of rows){
+      if(!Number.isFinite(+r[key])) continue;
+      const x=45+543*r.step/maxStep,y=154-144*r[key]/peak;
+      c.lineTo(x,y); c.fillRect(x-2,y-2,4,4);
+    }
+    c.stroke();
+  }
+  $('#epoch').textContent='Epoch '+(t?.epoch??'—')+' · Step '+(t?.step??'—');
+  const m=$('#metrics'); m.replaceChildren();
+  add(m,'span','Train '+(t?.train_loss??'—'),'mint'); add(m,'span','Val '+(v?.val_loss??'—'),'orange');
+  add(m,'span','mAP50 '+(v?.val_metric??'—'));
+}
+async function refresh(){
+  try {
+    const r=await fetch('/agent'); if(!r.ok) throw Error();
+    const d=await r.json();
+    $('#identity').textContent='nonce '+d.nonce+' · sha '+(d.sha||'—');
+    $('#gpu').replaceChildren(); $('#eval').replaceChildren();
+    if(!d.gpus.length) add($('#gpu'),'span',d.dry_run?'CPU dry run':'nvidia-smi unavailable');
+    for(const g of d.gpus){
+      const a=add($('#gpu'),'article','');
+      line(a,'GPU '+g.index+' · '+g.name,g.util+'% util'); bar(a,g.util,100);
+      line(a,'Memory',g.used+' / '+g.total+' MiB'); bar(a,g.used,g.total);
+    }
+    plot(d.train,d.val);
+    for(const [name,e] of Object.entries(d.evaluation)){
+      const a=add($('#eval'),'article','');
+      line(a,name==='baseline'?'Baseline':'Trained',e.done+' / '+(e.total??'?')+' · errors '+e.errors);
+      bar(a,e.total ? e.done : 0,e.total);
+      add(a,'small',Object.entries(e.upstream).map(([k,n])=>k+' × '+n).join('   ')||'Awaiting responses');
+    }
+    $('#phase').textContent=d.phase||'Unknown';
+    document.body.dataset.ready=String(Boolean(d.sha && d.gpus.length>=2 && !d.dry_run &&
+      (d.phase!=='eval' || d.evaluation.trained.total)));
+  } catch {
+    $('#phase').textContent='Offline'; document.body.dataset.ready='false';
+  }
+}
+async function photo(){
+  const img=$('#vast'); if(img.src.startsWith('data:')) return;
+  const r=await fetch('/vast.jpg'); if(!r.ok) return;
+  const blob=await r.blob(); if(img.src.startsWith('data:')) return;
+  URL.revokeObjectURL(img.src); img.src=URL.createObjectURL(blob); img.hidden=false;
+}
+refresh(); setInterval(refresh,2000); photo(); setInterval(photo,5000);
+</script></html>

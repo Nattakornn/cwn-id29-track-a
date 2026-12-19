@@ -1,0 +1,13 @@
+# CoolerCheck · ai/train (prepare_data.py · train.py · pick_threshold.py) · Ubuntu + Python 3.11
+# install:  python3 -m pip install -r ai/train/requirements.txt
+#
+# torch is NOT pinned here on purpose: use the CUDA build that ships with the rented GPU image
+# (ultralytics only installs torch if none is present). Check: python3 -c "import torch; print(torch.cuda.is_available())"
+
+ultralytics>=8.3.0          # YOLO11 (yolo11s.pt) needs >= 8.3.0 · brings opencv-python, matplotlib, pillow, numpy
+roboflow>=1.1.40            # dataset download (prepare_data.py falls back to the REST API without it)
+PyYAML>=6.0                 # data.yaml
+numpy>=1.23
+matplotlib>=3.7             # train.py curves.png
+pillow>=10.0                # DATA-CARD image sizes
+# cv2 (pick_threshold.py) comes with ultralytics (opencv-python); roboflow adds opencv-python-headless – both are fine
