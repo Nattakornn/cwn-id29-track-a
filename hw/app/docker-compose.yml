@@ -24,6 +24,8 @@ services:
       UPLOAD_DIR: /data/uploads
     volumes:
       - uploads:/data/uploads
+      # build-stamp อ่าน commit จาก .git ของ repository (อ่านอย่างเดียว)
+      - ../../.git:/repo-git:ro
     depends_on:
       db:
         condition: service_healthy

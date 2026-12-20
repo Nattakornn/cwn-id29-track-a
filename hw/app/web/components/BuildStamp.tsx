@@ -1,8 +1,9 @@
 // build-stamp ท้ายหน้า = STUDENT_TAG · AI_MODE · commit สั้น · เวลา UTC ของเซิร์ฟเวอร์ · (โหมด GPU) instance id
+import { shortCommit } from '../lib/git-commit';
 export default function BuildStamp() {
   const tag = process.env.STUDENT_TAG || 'hw-29a-9t631h';
   const mode = (process.env.AI_MODE || 'mock').trim();
-  const commit = (process.env.GIT_COMMIT || 'unknown').trim().slice(0, 7) || 'unknown';
+  const commit = shortCommit('unknown');
   const utc = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const parts = [tag, mode, commit, utc];
   if (mode.toLowerCase() === 'gpu') parts.push(process.env.VAST_INSTANCE_ID || 'unknown-instance');

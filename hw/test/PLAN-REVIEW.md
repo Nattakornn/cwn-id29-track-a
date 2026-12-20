@@ -2,6 +2,7 @@
 
 ผู้ตรวจ = บัญชี **cyolo1** · CLI **codex**  
 ผู้เขียน Test Plan = บัญชี **yolo1** · CLI **claude** (ต่างค่าย)  
+ยืนยันใน [agent-team/runs/coolercheck-d-20261220-003206/ledger.jsonl](../agent-team/runs/coolercheck-d-20261220-003206/ledger.jsonl) บรรทัด 2 (D02 · yolo1 · claude) และบรรทัด 3 (D03 · cyolo1 · codex) ซึ่งเป็น ledger ของ run ระยะ D (ไฟล์ `agent-team/ledger.jsonl` ระดับบนเป็นของ run ระยะ B)  
 ตรวจ [TEST-PLAN.md](TEST-PLAN.md) ฉบับ D02 วันที่ 20 ธันวาคม 2026 โดยเทียบเอกสาร ยังไม่ได้รันชุดทดสอบ ข้อค้นพบเป็นเรื่องแผนและวิธีตรวจ ให้ D04 แก้รายการระดับสูงก่อนเขียนสคริปต์และเติมช่องผลการแก้
 
 ## ผลตรวจตามเกณฑ์

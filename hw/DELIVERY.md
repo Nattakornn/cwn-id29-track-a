@@ -4,7 +4,7 @@
 
 ## 1. สรุปผู้บริหาร
 
-**ส่งมอบได้** ตามเกณฑ์ออกของ [TEST-PLAN.md](test/TEST-PLAN.md) หัวข้อ 7 และ SLO ของโจทย์ มีข้อยกเว้น 1 ข้อด้านคุณภาพโมเดล (ส่วนต่างจาก Baseline ≥ 5 จุด) ซึ่งทำไม่ได้บนชุดข้อมูลนี้ ดูหัวข้อ 4
+**ส่งมอบได้** ผ่านเกณฑ์ออก EC-1 ถึง EC-9 ของ [TEST-PLAN.md](test/TEST-PLAN.md) หัวข้อ 7 ครบ และผ่าน SLO · Failover ของโจทย์ · เกณฑ์คุณภาพ NFR-03 (ส่วนต่างจาก Baseline ≥ 5 จุด) ไม่ใช่เกณฑ์ออกของการทดสอบและไม่ผ่านบน validation ดูหัวข้อ 4 · ผลบนชุดวัดผลลับรอผู้ตรวจแจ้ง
 
 - **เว็บ (โหมดจำลอง):** Playwright 65 Test Case รอบ D06 ผ่าน 63 · ไม่ผ่าน 2 ข้อ (เว็บผิดทั้งคู่) แก้แล้วรันซ้ำผ่าน 2 รอบติดกัน และ regression ทั้งชุด **ผ่าน 65/65** ([TEST-REPORT.md หัวข้อ 9](test/TEST-REPORT.md)) · ทุก User Story ระดับ Must (13 เรื่อง) มี Test Case และผ่านทั้งหมด
 - **BUG-HUNT:** เปิด `BUG_MODE=1` แล้วชุดทดสอบจับบั๊กได้ **3/3** (R1 · R4 · G6) ([BUG-HUNT.md](test/BUG-HUNT.md))
@@ -37,7 +37,7 @@
 | Test Case | สาเหตุ | แก้ | ผลรันซ้ำ |
 |---|---|---|---|
 | TC-G2-1 (สูง) | middleware ของ Next.js อ่าน body ได้ 10 MB ชุดที่ถูกกติกาใหญ่กว่านั้นจึงได้ 400 `FORMAT` | `app/web/next.config.mjs` ตั้ง `experimental.middlewareClientMaxBodySize: '32mb'` เท่ากับ NGINX | ผ่าน 2/2 · [GIF](evidence/gif/TC-G2-1-retest.gif) |
-| TC-BUILD-1 (ปานกลาง) | `GIT_COMMIT` ว่าง build-stamp จึงแสดง `unknown` | เปิดระบบด้วย `GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build` · เพิ่มคำอธิบายใน `app/.env.example` | ผ่าน 2/2 · [GIF](evidence/gif/TC-BUILD-1-retest.gif) |
+| TC-BUILD-1 (ปานกลาง) | `GIT_COMMIT` ว่าง build-stamp จึงแสดง `unknown` | `app/web/lib/git-commit.ts` อ่าน commit จากโฟลเดอร์ `.git` ของ repository ที่ `docker-compose.yml` mount ไว้แบบอ่านอย่างเดียว เปิดด้วย 3 คำสั่งตาม README ก็ได้ commit จริง (ยังตั้ง `GIT_COMMIT` ทับได้) · แก้ครั้งแรกด้วยการตั้ง env ตอนเปิด แล้วเปลี่ยนเป็นวิธีนี้วันที่ 20 ธ.ค. | ผ่าน 2/2 · [GIF](evidence/gif/TC-BUILD-1-retest.gif) · regression รอบ 2 ผ่าน (TEST-REPORT หัวข้อ 9) |
 
 ## 3. ผล Serving และคุณภาพบน GPU
 
@@ -79,9 +79,18 @@
 | คุณภาพ ≥ 80.0 (validation) | ≥ 80.0 | 98.1 | ✅ |
 | คุณภาพ − Baseline ≥ 5.0 (validation) | ≥ 5.0 | +0.8 | ❌ |
 
-**ข้อสรุป: ส่งมอบได้** ระบบเว็บและ Serving ผ่านเกณฑ์ทุกข้อ ข้อที่ไม่ผ่านข้อเดียวคือส่วนต่างจาก Baseline ซึ่งเป็นข้อจำกัดของชุดข้อมูล ไม่ใช่ข้อบกพร่องของระบบ และโมเดลที่เทรนยังดีกว่า Baseline ทั้ง `status_agreement` และ `wape_total` (4.4 → 2.4)
+**ข้อสรุป: ส่งมอบได้ตามเกณฑ์ออก** ระบบเว็บผ่าน EC-1 ถึง EC-9 ครบ และ Serving ผ่าน SLO กับ Failover ข้อที่ไม่ผ่านข้อเดียวคือเกณฑ์คุณภาพ NFR-03 (ส่วนต่างจาก Baseline) ซึ่งไม่ใช่เกณฑ์ออกของการทดสอบ และมาจากข้อจำกัดของชุดข้อมูล (Baseline ได้ 97.3 % เหลือเพดาน 2.7 จุด) โมเดลที่เทรนยังดีกว่า Baseline ทั้ง `status_agreement` (+0.8) และ `wape_total` (4.4 → 2.4)
 
-## 6. หลักฐานและการส่ง
+## 6. การแก้หลังส่งครั้งแรก (20 ธ.ค. 2026)
+
+| เรื่อง | สิ่งที่ทำ | เหตุผล |
+|---|---|---|
+| `results/serving/loadgen_raw.jsonl` · `nginx_error.log` | ใส่ไฟล์ดิบแทน `.gz` | ผู้ตรวจต้องใช้ชื่อไฟล์เดิม และ sha256 ของไฟล์ดิบตรงกับค่าล่าสุดใน `heartbeat.jsonl` (บรรทัดเวลา 16:57:22Z และ 16:57:50Z ช่วง `failover`) |
+| `results/serving/server_81xx.log` · `server_82xx.log` (8 ไฟล์) | เอาออกจาก repository | สำเนาที่คัดลอกกลับมาตรงกับ heartbeat ช่วง `failover` (16:57:50Z และ 16:57:56Z) แต่ตอนปิด process ในช่วง `teardown` server เขียนบรรทัดปิดต่อท้าย heartbeat บรรทัดสุดท้ายจึงเป็นฉบับที่ยาวกว่า และฉบับนั้นไม่ได้คัดลอกกลับก่อนลบเครื่อง ไฟล์เหล่านี้ไม่อยู่ในรายการไฟล์ที่โจทย์กำหนด จึงเอาออกแทนการเก็บฉบับที่ hash ไม่ตรงค่าล่าสุด |
+| build-stamp | อ่าน commit จาก `.git` อัตโนมัติ | ดูตารางในหัวข้อ 2 |
+| `plan/REPORT.md` · `test/PLAN-REVIEW.md` | เพิ่มหัวข้อบล็อกที่คลาดจากแผนมากที่สุด และลิงก์ ledger ของ run ระยะ D | ให้ครบตามเกณฑ์ B3a และ D3 |
+
+## 7. หลักฐานและการส่ง
 
 - weights: Release `hw-final` ของ repository นี้ (`best.pt` · `baseline.pt`) · sha256 ตรงกับ [model-card.json](results/train/model-card.json)
 - branch `evidence-live`: `heartbeat.jsonl` · timelapse · `vast_instance_start.json` · `vast_instance_end.json` · `instances_empty.txt` · `vast_billing.csv` · `vast_backcheck.mp4`

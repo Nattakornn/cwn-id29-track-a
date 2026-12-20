@@ -6,6 +6,7 @@
 // สถานะทุกค่ามาจากฐานข้อมูล (Dispatcher คิดด้วย lib/rules.ts) · หน้านี้ไม่คำนวณกติกาใด
 // สิทธิ์ (G12): staff เห็นเขตตัวเอง · reviewer เห็นทุกเขต · อื่น ๆ → redirect /login
 
+import { shortCommit } from '../../lib/git-commit';
 import type { CSSProperties } from 'react';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -120,7 +121,7 @@ function StatusBadge({ status }: { status: string }) {
 function BuildStamp() {
   const tag = process.env.STUDENT_TAG || 'hw-29a-9t631h';
   const mode = (process.env.AI_MODE || 'mock').trim();
-  const commit = (process.env.GIT_COMMIT || 'unknown').trim().slice(0, 7) || 'unknown';
+  const commit = shortCommit('unknown');
   const utc = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const parts = [tag, mode, commit, utc];
   if (mode.toLowerCase() === 'gpu') parts.push(process.env.VAST_INSTANCE_ID || 'unknown-instance');

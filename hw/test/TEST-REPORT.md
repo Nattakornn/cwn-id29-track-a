@@ -200,3 +200,10 @@
 **สรุปหลังรันซ้ำ:** ผ่านเกณฑ์ออกครบ 9/9 ข้อ (EC-1 ถึง EC-9) จึงส่งมอบได้ในส่วนของการทดสอบโหมดจำลอง
 
 ไฟล์ `test/e2e/test-results/` ที่หัวข้อ 8 อ้างถึงถูกเขียนทับเมื่อรัน regression และไม่ได้ commit เพราะเป็นวิดีโอและ trace ขนาดใหญ่ ข้อความ error ของรอบ D06 อยู่ในหัวข้อ 4 และใน [results.json](evidence/run/results.json)
+
+### 9.1 รันซ้ำรอบ 2 หลังเปลี่ยนวิธีอ่าน commit ของ build-stamp
+
+วันที่ 20 ธันวาคม 2026 `app/web/lib/git-commit.ts` เปลี่ยนให้ build-stamp อ่าน commit จากโฟลเดอร์ `.git` ของ repository ที่ `docker-compose.yml` mount แบบอ่านอย่างเดียว เมื่อไม่ได้ตั้ง `GIT_COMMIT` จึงเปิดด้วย 3 คำสั่งตาม README ได้ commit จริง
+
+- ตรวจด้วย clone ใหม่ของ repository: `cp .env.example .env && docker compose up -d --build` แล้ว `/api/health` ตอบใน 30 วินาที · `build-stamp` แสดง `data-commit` ตรงกับ `git rev-parse --short HEAD` · `tsc --noEmit` ผ่าน
+- **Regression ทั้งชุด:** [ผ่าน 65/65](evidence/retest/regression2.log) · ไม่ผ่าน 0 · flaky 0 · 397.0 วินาที เริ่ม 07:42:55 UTC ([results-regression2.json](evidence/retest/results-regression2.json)) · รอบนี้ใช้ app ในพื้นที่ทดสอบซึ่งตั้ง `GIT_COMMIT` ไว้ใน `.env` จึงยืนยันว่าการเปลี่ยนโค้ดไม่ทำให้ข้ออื่นพัง ส่วนเส้นทางอ่านจาก `.git` ยืนยันด้วย clone ใหม่ข้างต้น
