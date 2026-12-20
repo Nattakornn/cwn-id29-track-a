@@ -1,0 +1,180 @@
+- generic [active] [ref=f30e1]:
+  - main [ref=f30e2]:
+    - generic [ref=f30e3]:
+      - link [ref=f30e4] [cursor=pointer]:
+        - /url: ""
+        - img "CoolerCheck" [ref=f30e5]
+        - strong [ref=f30e6]: CoolerCheck
+      - navigation [ref=f30e7]:
+        - link "ผลตรวจ" [ref=f30e8] [cursor=pointer]:
+          - /url: ""
+        - link "รายงานรายวัน" [ref=f30e9] [cursor=pointer]:
+          - /url: /report
+      - generic [ref=f30e10]:
+        - text: reviewer1 (ผู้ตรวจทาน · ทุกเขต) ·
+        - link "ออกจากระบบ" [ref=f30e11] [cursor=pointer]:
+          - /url: /logout
+    - heading "ผลการตรวจตู้แช่" [level=1] [ref=f30e12]
+    - paragraph [ref=f30e13]: ทั้งหมด 9 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 00:41:22)
+    - generic [ref=f30e14]:
+      - generic [ref=f30e15]: OK · ปกติ
+      - generic [ref=f30e16]: WARN · เฝ้าระวัง
+      - generic [ref=f30e17]: ALERT · แจ้งเตือน
+      - generic [ref=f30e18]: INVALID · ภาพใช้ไม่ได้
+      - generic [ref=f30e19]: ERROR · ประมวลผลไม่สำเร็จ
+    - table [ref=f30e21]:
+      - rowgroup [ref=f30e22]:
+        - row [ref=f30e23]:
+          - columnheader "ไฟล์ภาพ" [ref=f30e24]
+          - columnheader "เขต" [ref=f30e25]
+          - columnheader "สถานะ" [ref=f30e26]
+          - columnheader "cola" [ref=f30e27]
+          - columnheader "fanta" [ref=f30e28]
+          - columnheader "sprite" [ref=f30e29]
+          - columnheader "ลำดับหยิบ" [ref=f30e30]
+          - columnheader "ครั้งที่ส่ง" [ref=f30e31]
+          - columnheader "upstream" [ref=f30e32]
+          - columnheader "เวลารับ (ไทย)" [ref=f30e33]
+          - columnheader "แก้ผล" [ref=f30e34]
+      - rowgroup [ref=f30e35]:
+        - row [ref=f30e187]:
+          - cell "a8_f6_s6.jpg" [ref=f30e188]
+          - cell "U2 เขตใต้" [ref=f30e189]:
+            - text: U2
+            - generic [ref=f30e190]: เขตใต้
+          - cell "OK · ปกติ" [ref=f30e191]
+          - cell "8" [ref=f30e193]
+          - cell "6" [ref=f30e194]
+          - cell "6" [ref=f30e195]
+          - cell "9" [ref=f30e196]
+          - cell "1" [ref=f30e197]
+          - cell "172.20.0.4:8101" [ref=f30e198]
+          - cell "20/12/69 00:40:30" [ref=f30e199]
+          - cell [ref=f30e200]:
+            - button "แก้ผล" [ref=f30e201] [cursor=pointer]
+        - row [ref=f30e202]:
+          - cell "a3_f3_s3.jpg" [ref=f30e203]
+          - cell "U2 เขตใต้" [ref=f30e204]:
+            - text: U2
+            - generic [ref=f30e205]: เขตใต้
+          - cell "ALERT · แจ้งเตือน" [ref=f30e206]
+          - cell "3" [ref=f30e208]
+          - cell "3" [ref=f30e209]
+          - cell "3" [ref=f30e210]
+          - cell "8" [ref=f30e211]
+          - cell "1" [ref=f30e212]
+          - cell "172.20.0.4:8101" [ref=f30e213]
+          - cell "20/12/69 00:40:30" [ref=f30e214]
+          - cell [ref=f30e215]:
+            - button "แก้ผล" [ref=f30e216] [cursor=pointer]
+        - row [ref=f30e217]:
+          - cell "a12_f12_s1.jpg" [ref=f30e218]
+          - cell "U2 เขตใต้" [ref=f30e219]:
+            - text: U2
+            - generic [ref=f30e220]: เขตใต้
+          - cell "WARN · เฝ้าระวัง" [ref=f30e221]
+          - cell "12" [ref=f30e223]
+          - cell "12" [ref=f30e224]
+          - cell "1" [ref=f30e225]
+          - cell "7" [ref=f30e226]
+          - cell "1" [ref=f30e227]
+          - cell "172.20.0.3:8201" [ref=f30e228]
+          - cell "20/12/69 00:40:30" [ref=f30e229]
+          - cell [ref=f30e230]:
+            - button "แก้ผล" [ref=f30e231] [cursor=pointer]
+        - row [ref=f30e232]:
+          - cell "a8_f6_s6_r3.jpg" [ref=f30e233]
+          - cell "U1 เขตเหนือ" [ref=f30e234]:
+            - text: U1
+            - generic [ref=f30e235]: เขตเหนือ
+          - cell "OK · ปกติ" [ref=f30e236]
+          - cell "8" [ref=f30e238]
+          - cell "6" [ref=f30e239]
+          - cell "6" [ref=f30e240]
+          - cell "6" [ref=f30e241]
+          - cell "1" [ref=f30e242]
+          - cell "172.20.0.3:8201" [ref=f30e243]
+          - cell "20/12/69 00:40:26" [ref=f30e244]
+          - cell [ref=f30e245]:
+            - button "แก้ผล" [ref=f30e246] [cursor=pointer]
+        - row [ref=f30e247]:
+          - cell "a8_f6_s6_r2.jpg" [ref=f30e248]
+          - cell "U1 เขตเหนือ" [ref=f30e249]:
+            - text: U1
+            - generic [ref=f30e250]: เขตเหนือ
+          - cell "OK · ปกติ" [ref=f30e251]
+          - cell "8" [ref=f30e253]
+          - cell "6" [ref=f30e254]
+          - cell "6" [ref=f30e255]
+          - cell "5" [ref=f30e256]
+          - cell "1" [ref=f30e257]
+          - cell "172.20.0.4:8101" [ref=f30e258]
+          - cell "20/12/69 00:40:26" [ref=f30e259]
+          - cell [ref=f30e260]:
+            - button "แก้ผล" [ref=f30e261] [cursor=pointer]
+        - row [ref=f30e262]:
+          - cell "a8_f6_s6_r1.jpg" [ref=f30e263]
+          - cell "U1 เขตเหนือ" [ref=f30e264]:
+            - text: U1
+            - generic [ref=f30e265]: เขตเหนือ
+          - 'cell "ALERT · แจ้งเตือน ระบบคิด: OK · แก้แล้ว 1 ครั้ง" [ref=f30e266]':
+            - generic [ref=f30e267]: ALERT · แจ้งเตือน
+            - generic [ref=f30e268]: "ระบบคิด: OK · แก้แล้ว 1 ครั้ง"
+          - cell "8" [ref=f30e269]
+          - cell "6" [ref=f30e270]
+          - cell "6" [ref=f30e271]
+          - cell "4" [ref=f30e272]
+          - cell "1" [ref=f30e273]
+          - cell "172.20.0.4:8101" [ref=f30e274]
+          - cell "20/12/69 00:40:26" [ref=f30e275]
+          - cell [ref=f30e276]:
+            - button "แก้ผล" [ref=f30e277] [cursor=pointer]
+        - row [ref=f30e278]:
+          - cell "a7_f6_s6_r2.jpg" [ref=f30e279]
+          - cell "U1 เขตเหนือ" [ref=f30e280]:
+            - text: U1
+            - generic [ref=f30e281]: เขตเหนือ
+          - cell "WARN · เฝ้าระวัง" [ref=f30e282]
+          - cell "7" [ref=f30e284]
+          - cell "6" [ref=f30e285]
+          - cell "6" [ref=f30e286]
+          - cell "3" [ref=f30e287]
+          - cell "1" [ref=f30e288]
+          - cell "172.20.0.3:8201" [ref=f30e289]
+          - cell "20/12/69 00:40:26" [ref=f30e290]
+          - cell [ref=f30e291]:
+            - button "แก้ผล" [ref=f30e292] [cursor=pointer]
+        - row [ref=f30e293]:
+          - cell "a7_f6_s6_r1.jpg" [ref=f30e294]
+          - cell "U1 เขตเหนือ" [ref=f30e295]:
+            - text: U1
+            - generic [ref=f30e296]: เขตเหนือ
+          - 'cell "OK · ปกติ ระบบคิด: WARN · แก้แล้ว 1 ครั้ง" [ref=f30e297]':
+            - generic [ref=f30e298]: OK · ปกติ
+            - generic [ref=f30e299]: "ระบบคิด: WARN · แก้แล้ว 1 ครั้ง"
+          - cell "7" [ref=f30e300]
+          - cell "6" [ref=f30e301]
+          - cell "6" [ref=f30e302]
+          - cell "2" [ref=f30e303]
+          - cell "1" [ref=f30e304]
+          - cell "172.20.0.3:8201" [ref=f30e305]
+          - cell "20/12/69 00:40:26" [ref=f30e306]
+          - cell [ref=f30e307]:
+            - button "แก้ผล" [ref=f30e308] [cursor=pointer]
+        - row [ref=f30e309]:
+          - cell "a0_f0_s0_r1.jpg" [ref=f30e310]
+          - cell "U1 เขตเหนือ" [ref=f30e311]:
+            - text: U1
+            - generic [ref=f30e312]: เขตเหนือ
+          - cell "INVALID · ภาพใช้ไม่ได้" [ref=f30e313]
+          - cell "0" [ref=f30e315]
+          - cell "0" [ref=f30e316]
+          - cell "0" [ref=f30e317]
+          - cell "1" [ref=f30e318]
+          - cell "1" [ref=f30e319]
+          - cell "172.20.0.4:8101" [ref=f30e320]
+          - cell "20/12/69 00:40:26" [ref=f30e321]
+          - cell [ref=f30e322]:
+            - button "แก้ผล" [ref=f30e323] [cursor=pointer]
+    - generic [ref=f30e172]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:41:22Z
+  - alert [ref=f30e173]

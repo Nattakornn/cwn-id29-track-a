@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# บันทึกคำสั่ง playwright-cli และผลลงไฟล์ LOG
+LOG="${PWLOG:-/workspace/plans/coolercheck/test/evidence/exploration/commands.log}"
+echo "\$ playwright-cli $*" >> "$LOG"
+out=$(cd /workspace/plans/coolercheck/test/evidence/exploration && playwright-cli "$@" 2>&1); rc=$?
+printf '%s\n' "$out" | head -c 4000 >> "$LOG"; echo >> "$LOG"
+printf '%s\n' "$out"
+exit $rc

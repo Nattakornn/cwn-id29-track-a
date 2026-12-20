@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# /tmp/submit <session> <urgent:0|1> files...
+S=$1; URG=$2; shift 2
+/tmp/pw -s=$S goto http://127.0.0.1:3430/submit >/dev/null
+if [ $# -gt 0 ]; then /tmp/pw -s=$S click "[data-testid=submit-files]" >/dev/null; /tmp/pw -s=$S upload "$@" >/dev/null; fi
+[ "$URG" = 1 ] && /tmp/pw -s=$S check "[data-testid=submit-urgent]" >/dev/null
+/tmp/pw -s=$S click "[data-testid=submit-send]" >/dev/null
+sleep 1.5
+/tmp/pw -s=$S eval "() => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')" | sed -n '/### Result/{n;p}'

@@ -1,0 +1,1873 @@
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r11
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-22-407Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-22-657Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/edge/a0_f0_s0.jpg /tmp/d01data/edge/a0_f0_s0_p.jpg /tmp/d01data/edge/a12_f12_s0.jpg /tmp/d01data/edge/a12_f12_s1.jpg /tmp/d01data/edge/a12_f12_s2.jpg /tmp/d01data/edge/a12_f12_s3.jpg /tmp/d01data/edge/a12_f12_s4.jpg /tmp/d01data/edge/a1_f0_s0.jpg /tmp/d01data/edge/a1_f1_s0.jpg /tmp/d01data/edge/a20_f18_s6.jpg /tmp/d01data/edge/a20_f19_s6.jpg /tmp/d01data/edge/a20_f20_s6.jpg /tmp/d01data/edge/a30_f15_s1.jpg /tmp/d01data/edge/a3_f3_s3.jpg /tmp/d01data/edge/a3_f3_s3_p.jpg /tmp/d01data/edge/a4_f3_s3.jpg /tmp/d01data/edge/a5_f3_s3.jpg /tmp/d01data/edge/a7_f6_s6.jpg /tmp/d01data/edge/a8_f6_s6.jpg /tmp/d01data/edge/a9_f6_s6.jpg /tmp/d01data/edge/cooler.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/edge/a0_f0_s0.jpg","/tmp/d01data/edge/a0_f0_s0_p.jpg","/tmp/d01data/edge/a12_f12_s0.jpg","/tmp/d01data/edge/a12_f12_s1.jpg","/tmp/d01data/edge/a12_f12_s2.jpg","/tmp/d01data/edge/a12_f12_s3.jpg","/tmp/d01data/edge/a12_f12_s4.jpg","/tmp/d01data/edge/a1_f0_s0.jpg","/tmp/d01data/edge/a1_f1_s0.jpg","/tmp/d01data/edge/a20_f18_s6.jpg","/tmp/d01data/edge/a20_f19_s6.jpg","/tmp/d01data/edge/a20_f20_s6.jpg","/tmp/d01data/edge/a30_f15_s1.jpg","/tmp/d01data/edge/a3_f3_s3.jpg","/tmp/d01data/edge/a3_f3_s3_p.jpg","/tmp/d01data/edge/a4_f3_s3.jpg","/tmp/d01data/edge/a5_f3_s3.jpg","/tmp/d01data/edge/a7_f6_s6.jpg","/tmp/d01data/edge/a8_f6_s6.jpg","/tmp/d01data/edge/a9_f6_s6.jpg","/tmp/d01data/edge/cooler.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r12
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-23-376Z.yml)
+### Snapshot changes since r11
+```diff
+- - generic [active] [ref=f9e1]:
++ - generic [ref=f9e1]:
+    - main [ref=f9e2]:
+      - generic [ref=f9e11]:
+        - generic [ref=f9e13]:
+          - generic [ref=f9e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f9e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f9e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r13
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-24-215Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r14
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-26-891Z.yml)
+
+$ playwright-cli -s=staff1 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"21 rows\ncooler.jpg U1 urg=false OK orig=OK seq=21 att=1 172.20.0.4:8101 c8b48047 ovr=false\na9_f6_s6.jpg U1 urg=false OK orig=OK seq=20 att=1 172.20.0.4:8101 aa22b8b3 ovr=false\na8_f6_s6.jpg U1 urg=false OK orig=OK seq=19 att=1 172.20.0.3:8201 edae7679 ovr=false\na7_f6_s6.jpg U1 urg=false WARN orig=WARN seq=18 att=1 172.20.0.3:8201 2a87f4e9 ovr=false\na5_f3_s3.jpg U1 urg=false WARN orig=WARN seq=17 att=1 172.20.0.4:8101 f3766c95 ovr=false\na4_f3_s3.jpg U1 urg=false WARN orig=WARN seq=16 att=1 172.20.0.4:8101 34e98a72 ovr=false\na3_f3_s3_p.jpg U1 urg=false ALERT orig=ALERT seq=15 att=1 172.20.0.3:8201 1504a887 ovr=false\na3_f3_s3.jpg U1 urg=false ALERT orig=ALERT seq=14 att=1 172.20.0.3:8201 7f964692 ovr=false\na30_f15_s1.jpg U1 urg=false INVALID orig=INVALID seq=13 att=1 172.20.0.4:8101 301f2d8b ovr=false\na20_f20_s6.jpg U1 urg=false INVALID orig=INVALID seq=12 att=1 172.20.0.4:8101 f23981cd ovr=false\na20_f19_s6.jpg U1 urg=false OK orig=OK seq=11 att=1 172.20.0.3:8201 1d05998c ovr=false\na20_f18_s6.jpg U1 urg=false OK orig=OK seq=10 att=1 172.20.0.4:8101 0fa6e727 ovr=false\na1_f1_s0.jpg U1 urg=false ALERT orig=ALERT seq=9 att=1 172.20.0.3:8201 b65a8e2d ovr=false\na1_f0_s0.jpg U1 urg=false ALERT orig=ALERT seq=8 att=1 172.20.0.4:8101 8b2d0e9c ovr=false\na12_f12_s4.jpg U1 urg=false OK orig=OK seq=7 att=1 172.20.0.3:8201 5fce958c ovr=false\na12_f12_s3.jpg U1 urg=false OK orig=OK seq=6 att=1 172.20.0.4:8101 0fa3c693 ovr=false\na12_f12_s2.jpg U1 urg=false WARN orig=WARN seq=5 att=1 172.20.0.3:8201 7c9a4d57 ovr=false\na12_f12_s1.jpg U1 urg=false WARN orig=WARN seq=4 att=1 172.20.0.4:8101 96eadbab ovr=false\na12_f12_s0.jpg U1 urg=false ALERT orig=ALERT seq=3 att=1 172.20.0.3:8201 57ae55f8 ovr=false\na0_f0_s0_p.jpg U1 urg=false INVALID orig=INVALID seq=2 att=1 172.20.0.3:8201 1fe128f8 ovr=false\na0_f0_s0.jpg U1 urg=false INVALID orig=INVALID seq=1 att=1 172.20.0.4:8101 22b7f9e2 ovr=false"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const r=[...document.querySelectorAll(\'[data-testid=result-row]\')]; return r.length+\' rows\\n\'+r.map(e=>[e.dataset.item,e.dataset.unit,\'urg=\'+e.dataset.urgent,e.dataset.status,\'orig=\'+e.dataset.originalStatus,\'seq=\'+e.dataset.seq,\'att=\'+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||\'\').slice(0,8),\'ovr=\'+!!e.querySelector(\'[data-testid=override-open]\')].join(\' \')).join(\'\\n\') }');
+```
+
+$ playwright-cli -s=staff1 screenshot --full-page --filename=CH2-01-edge-21-results.png
+### Result
+- [Screenshot of full page](./CH2-01-edge-21-results.png)
+### Ran Playwright code
+```js
+// Screenshot full page and save it as ./CH2-01-edge-21-results.png
+await page.screenshot({
+  fullPage: true,
+  path: './CH2-01-edge-21-results.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r14
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-37-438Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+21
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r15
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-38-513Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-38-737Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/b31/a9_f7_s5_x01.jpg /tmp/d01data/b31/a9_f7_s5_x02.jpg /tmp/d01data/b31/a9_f7_s5_x03.jpg /tmp/d01data/b31/a9_f7_s5_x04.jpg /tmp/d01data/b31/a9_f7_s5_x05.jpg /tmp/d01data/b31/a9_f7_s5_x06.jpg /tmp/d01data/b31/a9_f7_s5_x07.jpg /tmp/d01data/b31/a9_f7_s5_x08.jpg /tmp/d01data/b31/a9_f7_s5_x09.jpg /tmp/d01data/b31/a9_f7_s5_x10.jpg /tmp/d01data/b31/a9_f7_s5_x11.jpg /tmp/d01data/b31/a9_f7_s5_x12.jpg /tmp/d01data/b31/a9_f7_s5_x13.jpg /tmp/d01data/b31/a9_f7_s5_x14.jpg /tmp/d01data/b31/a9_f7_s5_x15.jpg /tmp/d01data/b31/a9_f7_s5_x16.jpg /tmp/d01data/b31/a9_f7_s5_x17.jpg /tmp/d01data/b31/a9_f7_s5_x18.jpg /tmp/d01data/b31/a9_f7_s5_x19.jpg /tmp/d01data/b31/a9_f7_s5_x20.jpg /tmp/d01data/b31/a9_f7_s5_x21.jpg /tmp/d01data/b31/a9_f7_s5_x22.jpg /tmp/d01data/b31/a9_f7_s5_x23.jpg /tmp/d01data/b31/a9_f7_s5_x24.jpg /tmp/d01data/b31/a9_f7_s5_x25.jpg /tmp/d01data/b31/a9_f7_s5_x26.jpg /tmp/d01data/b31/a9_f7_s5_x27.jpg /tmp/d01data/b31/a9_f7_s5_x28.jpg /tmp/d01data/b31/a9_f7_s5_x29.jpg /tmp/d01data/b31/a9_f7_s5_x30.jpg /tmp/d01data/b31/a9_f7_s5_x31.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/b31/a9_f7_s5_x01.jpg","/tmp/d01data/b31/a9_f7_s5_x02.jpg","/tmp/d01data/b31/a9_f7_s5_x03.jpg","/tmp/d01data/b31/a9_f7_s5_x04.jpg","/tmp/d01data/b31/a9_f7_s5_x05.jpg","/tmp/d01data/b31/a9_f7_s5_x06.jpg","/tmp/d01data/b31/a9_f7_s5_x07.jpg","/tmp/d01data/b31/a9_f7_s5_x08.jpg","/tmp/d01data/b31/a9_f7_s5_x09.jpg","/tmp/d01data/b31/a9_f7_s5_x10.jpg","/tmp/d01data/b31/a9_f7_s5_x11.jpg","/tmp/d01data/b31/a9_f7_s5_x12.jpg","/tmp/d01data/b31/a9_f7_s5_x13.jpg","/tmp/d01data/b31/a9_f7_s5_x14.jpg","/tmp/d01data/b31/a9_f7_s5_x15.jpg","/tmp/d01data/b31/a9_f7_s5_x16.jpg","/tmp/d01data/b31/a9_f7_s5_x17.jpg","/tmp/d01data/b31/a9_f7_s5_x18.jpg","/tmp/d01data/b31/a9_f7_s5_x19.jpg","/tmp/d01data/b31/a9_f7_s5_x20.jpg","/tmp/d01data/b31/a9_f7_s5_x21.jpg","/tmp/d01data/b31/a9_f7_s5_x22.jpg","/tmp/d01data/b31/a9_f7_s5_x23.jpg","/tmp/d01data/b31/a9_f7_s5_x24.jpg","/tmp/d01data/b31/a9_f7_s5_x25.jpg","/tmp/d01data/b31/a9_f7_s5_x26.jpg","/tmp/d01data/b31/a9_f7_s5_x27.jpg","/tmp/d01data/b31/a9_f7_s5_x28.jpg","/tmp/d01data/b31/a9_f7_s5_x29.jpg","/tmp/d01data/b31/a9_f7_s5_x30.jpg","/tmp/d01data/b31/a9_f7_s5_x31.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r16
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-39-458Z.yml)
+### Snapshot changes since r15
+```diff
+- - generic [active] [ref=f12e1]:
++ - generic [ref=f12e1]:
+    - main [ref=f12e2]:
+      - generic [ref=f12e11]:
+        - generic [ref=f12e13]:
+          - generic [ref=f12e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f12e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f12e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r17
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-40-786Z.yml)
+### Snapshot changes since r16
+```diff
+- - generic [ref=f12e1]:
++ - generic [active] [ref=f12e1]:
+    - main [ref=f12e2]:
+      - generic [ref=f12e11]:
+        - generic [ref=f12e13]:
+          - generic [ref=f12e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f12e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f12e15]
+          ...
++         - alert [ref=f12e21]: เลือกภาพได้ 1–30 ภาพต่อชุด
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-36-38-429Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=เลือกภาพได้ 1–30 ภาพต่อชุด"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH2-02-batch31-rejected.png
+### Result
+- [Screenshot of viewport](./CH2-02-batch31-rejected.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-02-batch31-rejected.png
+await page.screenshot({
+  path: './CH2-02-batch31-rejected.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r15
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-43-693Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+21
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r18
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-44-709Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r19
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-45-989Z.yml)
+### Snapshot changes since r18
+```diff
+  - generic [active] [ref=f13e1]:
+    - main [ref=f13e2]:
+      - generic [ref=f13e11]:
+        - generic [ref=f13e13]:
+          ...
++         - alert [ref=f13e21]: เลือกภาพได้ 1–30 ภาพต่อชุด
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-36-44-609Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=เลือกภาพได้ 1–30 ภาพต่อชุด"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH2-03-batch0-rejected.png
+### Result
+- [Screenshot of viewport](./CH2-03-batch0-rejected.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-03-batch0-rejected.png
+await page.screenshot({
+  path: './CH2-03-batch0-rejected.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r16
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-48-938Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+21
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r20
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-49-978Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-50-272Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/b30/a9_f7_s5_01.jpg /tmp/d01data/b30/a9_f7_s5_02.jpg /tmp/d01data/b30/a9_f7_s5_03.jpg /tmp/d01data/b30/a9_f7_s5_04.jpg /tmp/d01data/b30/a9_f7_s5_05.jpg /tmp/d01data/b30/a9_f7_s5_06.jpg /tmp/d01data/b30/a9_f7_s5_07.jpg /tmp/d01data/b30/a9_f7_s5_08.jpg /tmp/d01data/b30/a9_f7_s5_09.jpg /tmp/d01data/b30/a9_f7_s5_10.jpg /tmp/d01data/b30/a9_f7_s5_11.jpg /tmp/d01data/b30/a9_f7_s5_12.jpg /tmp/d01data/b30/a9_f7_s5_13.jpg /tmp/d01data/b30/a9_f7_s5_14.jpg /tmp/d01data/b30/a9_f7_s5_15.jpg /tmp/d01data/b30/a9_f7_s5_16.jpg /tmp/d01data/b30/a9_f7_s5_17.jpg /tmp/d01data/b30/a9_f7_s5_18.jpg /tmp/d01data/b30/a9_f7_s5_19.jpg /tmp/d01data/b30/a9_f7_s5_20.jpg /tmp/d01data/b30/a9_f7_s5_21.jpg /tmp/d01data/b30/a9_f7_s5_22.jpg /tmp/d01data/b30/a9_f7_s5_23.jpg /tmp/d01data/b30/a9_f7_s5_24.jpg /tmp/d01data/b30/a9_f7_s5_25.jpg /tmp/d01data/b30/a9_f7_s5_26.jpg /tmp/d01data/b30/a9_f7_s5_27.jpg /tmp/d01data/b30/a9_f7_s5_28.jpg /tmp/d01data/b30/a9_f7_s5_29.jpg /tmp/d01data/b30/a9_f7_s5_30.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/b30/a9_f7_s5_01.jpg","/tmp/d01data/b30/a9_f7_s5_02.jpg","/tmp/d01data/b30/a9_f7_s5_03.jpg","/tmp/d01data/b30/a9_f7_s5_04.jpg","/tmp/d01data/b30/a9_f7_s5_05.jpg","/tmp/d01data/b30/a9_f7_s5_06.jpg","/tmp/d01data/b30/a9_f7_s5_07.jpg","/tmp/d01data/b30/a9_f7_s5_08.jpg","/tmp/d01data/b30/a9_f7_s5_09.jpg","/tmp/d01data/b30/a9_f7_s5_10.jpg","/tmp/d01data/b30/a9_f7_s5_11.jpg","/tmp/d01data/b30/a9_f7_s5_12.jpg","/tmp/d01data/b30/a9_f7_s5_13.jpg","/tmp/d01data/b30/a9_f7_s5_14.jpg","/tmp/d01data/b30/a9_f7_s5_15.jpg","/tmp/d01data/b30/a9_f7_s5_16.jpg","/tmp/d01data/b30/a9_f7_s5_17.jpg","/tmp/d01data/b30/a9_f7_s5_18.jpg","/tmp/d01data/b30/a9_f7_s5_19.jpg","/tmp/d01data/b30/a9_f7_s5_20.jpg","/tmp/d01data/b30/a9_f7_s5_21.jpg","/tmp/d01data/b30/a9_f7_s5_22.jpg","/tmp/d01data/b30/a9_f7_s5_23.jpg","/tmp/d01data/b30/a9_f7_s5_24.jpg","/tmp/d01data/b30/a9_f7_s5_25.jpg","/tmp/d01data/b30/a9_f7_s5_26.jpg","/tmp/d01data/b30/a9_f7_s5_27.jpg","/tmp/d01data/b30/a9_f7_s5_28.jpg","/tmp/d01data/b30/a9_f7_s5_29.jpg","/tmp/d01data/b30/a9_f7_s5_30.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r21
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-51-013Z.yml)
+### Snapshot changes since r20
+```diff
+- - generic [active] [ref=f14e1]:
++ - generic [ref=f14e1]:
+    - main [ref=f14e2]:
+      - generic [ref=f14e11]:
+        - generic [ref=f14e13]:
+          - generic [ref=f14e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f14e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f14e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r22
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-51-844Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r17
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-54-542Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+51
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 requests
+### Result
+178. [GET] http://127.0.0.1:3430/results => [200] OK
+179. [GET] http://127.0.0.1:3430/results => [200] OK
+180. [GET] http://127.0.0.1:3430/results => [200] OK
+
+Note: 7 static requests not shown, run with --static option to see them.
+
+$ playwright-cli -s=staff1 requests
+### Result
+178. [GET] http://127.0.0.1:3430/results => [200] OK
+179. [GET] http://127.0.0.1:3430/results => [200] OK
+180. [GET] http://127.0.0.1:3430/results => [200] OK
+181. [GET] http://127.0.0.1:3430/results => [200] OK
+
+Note: 7 static requests not shown, run with --static option to see them.
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r23
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-03-875Z.yml)
+
+$ playwright-cli -s=staff1 eval () => { const f=document.querySelector('form'); return (f?.outerHTML||'').replace(/style="[^"]*"/g,'').slice(0,800) }
+### Result
+"<form enctype=\"multipart/form-data\" method=\"post\"><label>เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ<input data-testid=\"submit-files\" type=\"file\" multiple=\"\" accept=\"image/jpeg,image/png\" name=\"files\"></label><label><input data-testid=\"submit-urgent\" type=\"checkbox\" name=\"urgent\"> ส่งด่วนทั้งชุด (สูงสุด 5 ภาพ)</label><button type=\"submit\" data-testid=\"submit-send\">ส่งภาพตรวจ</button><div role=\"alert\" data-testid=\"submit-error\" hidden=\"\"></div></form>"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const f=document.querySelector(\'form\'); return (f?.outerHTML||\'\').replace(/style="[^"]*"/g,\'\').slice(0,800) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=31;i++) fd.append('files', new File([jpg], 'a9_f7_s5_api31_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"400 retry-after=null {\"error\":\"เลือกภาพได้ 1–30 ภาพต่อชุด\",\"rule\":\"G1\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=31;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_api31_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-37-03-768Z.log#L1
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=0;i++) fd.append('files', new File([jpg], 'x_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"400 retry-after=null {\"error\":\"เลือกภาพได้ 1–30 ภาพต่อชุด\",\"rule\":\"G1\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=0;i++) fd.append(\'files\', new File([jpg], \'x_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-37-03-768Z.log#L2
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=6;i++) fd.append('files', new File([jpg], 'a9_f7_s5_apiu6_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(1) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"400 retry-after=null {\"error\":\"ชุดด่วนมีได้ไม่เกิน 5 รายการ\",\"rule\":\"G3\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=6;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_apiu6_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(1) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 3 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-37-03-768Z.log#L3
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=5;i++) fd.append('files', new File([jpg], 'a9_f7_s5_apiu5_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(1) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":3,\"unit\":\"U1\",\"urgent\":true,\"count\":5,\"receivedAt\":\"2026-12-19T17:37:15.611Z\",\"items\":[{\"id\":52,\"filename\":\"a9_f7_s5_apiu5_001.jpg\",\"urgent\":true,\"st"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=5;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_apiu5_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(1) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=1;i++) fd.append('files', new File([jpg], 'a9_f7_s5_api1_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":4,\"unit\":\"U1\",\"urgent\":false,\"count\":1,\"receivedAt\":\"2026-12-19T17:37:16.913Z\",\"items\":[{\"id\":57,\"filename\":\"a9_f7_s5_api1_001.jpg\",\"urgent\":false,\"s"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=1;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_api1_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r18
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-18-344Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+57
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r24
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-26-462Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-26-789Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/size/a9_f7_s5_5mbp1.jpg /tmp/d01data/size/a9_f7_s5_s1.jpg /tmp/d01data/size/a9_f7_s5_s2.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/size/a9_f7_s5_5mbp1.jpg","/tmp/d01data/size/a9_f7_s5_s1.jpg","/tmp/d01data/size/a9_f7_s5_s2.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r25
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-27-560Z.yml)
+### Snapshot changes since r24
+```diff
+- - generic [active] [ref=f17e1]:
++ - generic [ref=f17e1]:
+    - main [ref=f17e2]:
+      - generic [ref=f17e11]:
+        - generic [ref=f17e13]:
+          - generic [ref=f17e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f17e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f17e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r26
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-28-798Z.yml)
+### Snapshot changes since r25
+```diff
+- - generic [ref=f17e1]:
++ - generic [active] [ref=f17e1]:
+    - main [ref=f17e2]:
+      - generic [ref=f17e11]:
+        - generic [ref=f17e13]:
+          - generic [ref=f17e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f17e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f17e15]
+          ...
++         - alert [ref=f17e21]: "ไฟล์ใหญ่เกิน 5 MB: a9_f7_s5_5mbp1.jpg"
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-37-26-263Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=ไฟล์ใหญ่เกิน 5 MB: a9_f7_s5_5mbp1.jpg"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r19
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-31-523Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+57
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH2-04-5mbp1-rejected.png
+### Result
+- [Screenshot of viewport](./CH2-04-5mbp1-rejected.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-04-5mbp1-rejected.png
+await page.screenshot({
+  path: './CH2-04-5mbp1-rejected.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r27
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-32-905Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-33-188Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/size/a9_f7_s5_5mb.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/size/a9_f7_s5_5mb.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r28
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-33-943Z.yml)
+### Snapshot changes since r27
+```diff
+- - generic [active] [ref=f18e1]:
++ - generic [ref=f18e1]:
+    - main [ref=f18e2]:
+      - generic [ref=f18e11]:
+        - generic [ref=f18e13]:
+          - generic [ref=f18e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f18e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f18e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r29
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-34-833Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r20
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-37-712Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+58
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r30
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-38-877Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-39-186Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/size/a9_f7_s5_5mbm1.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/size/a9_f7_s5_5mbm1.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r31
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-39-977Z.yml)
+### Snapshot changes since r30
+```diff
+- - generic [active] [ref=f20e1]:
++ - generic [ref=f20e1]:
+    - main [ref=f20e2]:
+      - generic [ref=f20e11]:
+        - generic [ref=f20e13]:
+          - generic [ref=f20e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f20e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f20e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r32
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-40-819Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r21
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-45-119Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+59
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r33
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-47-971Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-48-268Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/type/a9_f7_s5.gif
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/type/a9_f7_s5.gif"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r34
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-48-993Z.yml)
+### Snapshot changes since r33
+```diff
+- - generic [active] [ref=f22e1]:
++ - generic [ref=f22e1]:
+    - main [ref=f22e2]:
+      - generic [ref=f22e11]:
+        - generic [ref=f22e13]:
+          - generic [ref=f22e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f22e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f22e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r35
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-50-231Z.yml)
+### Snapshot changes since r34
+```diff
+- - generic [ref=f22e1]:
++ - generic [active] [ref=f22e1]:
+    - main [ref=f22e2]:
+      - generic [ref=f22e11]:
+        - generic [ref=f22e13]:
+          - generic [ref=f22e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f22e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f22e15]
+          ...
++         - alert [ref=f22e21]: "รับเฉพาะภาพ JPG หรือ PNG: a9_f7_s5.gif"
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-37-47-824Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=รับเฉพาะภาพ JPG หรือ PNG: a9_f7_s5.gif"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r22
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-53-121Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+59
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH2-05-gif-rejected.png
+### Result
+- [Screenshot of viewport](./CH2-05-gif-rejected.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-05-gif-rejected.png
+await page.screenshot({
+  path: './CH2-05-gif-rejected.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r36
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-54-405Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-54-618Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/type/a9_f7_s5_fake.jpg /tmp/d01data/size/a9_f7_s5_s1.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/type/a9_f7_s5_fake.jpg","/tmp/d01data/size/a9_f7_s5_s1.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r37
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-55-323Z.yml)
+### Snapshot changes since r36
+```diff
+- - generic [active] [ref=f23e1]:
++ - generic [ref=f23e1]:
+    - main [ref=f23e2]:
+      - generic [ref=f23e11]:
+        - generic [ref=f23e13]:
+          - generic [ref=f23e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f23e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f23e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r38
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-56-638Z.yml)
+### Snapshot changes since r37
+```diff
+- - generic [ref=f23e1]:
++ - generic [active] [ref=f23e1]:
+    - main [ref=f23e2]:
+      - generic [ref=f23e11]:
+        - generic [ref=f23e13]:
+          - generic [ref=f23e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f23e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f23e15]
+          ...
++         - alert [ref=f23e21]: "รับเฉพาะภาพ JPG หรือ PNG: a9_f7_s5_fake.jpg"
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-37-54-350Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=รับเฉพาะภาพ JPG หรือ PNG: a9_f7_s5_fake.jpg"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r23
+- [Snapshot](.playwright-cli/page-2026-12-19T17-37-59-442Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+59
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r39
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-00-558Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-00-799Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/type/a9_f7_s5_gifasjpg.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/type/a9_f7_s5_gifasjpg.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r40
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-01-595Z.yml)
+### Snapshot changes since r39
+```diff
+- - generic [active] [ref=f24e1]:
++ - generic [ref=f24e1]:
+    - main [ref=f24e2]:
+      - generic [ref=f24e11]:
+        - generic [ref=f24e13]:
+          - generic [ref=f24e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f24e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f24e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r41
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-02-844Z.yml)
+### Snapshot changes since r40
+```diff
+- - generic [ref=f24e1]:
++ - generic [active] [ref=f24e1]:
+    - main [ref=f24e2]:
+      - generic [ref=f24e11]:
+        - generic [ref=f24e13]:
+          - generic [ref=f24e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f24e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f24e15]
+          ...
++         - alert [ref=f24e21]: "รับเฉพาะภาพ JPG หรือ PNG: a9_f7_s5_gifasjpg.jpg"
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-38-00-469Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=รับเฉพาะภาพ JPG หรือ PNG: a9_f7_s5_gifasjpg.jpg"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r24
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-05-508Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+59
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r42
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-06-556Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-06-800Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/type/a9_f7_s5_png.png
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/type/a9_f7_s5_png.png"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r43
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-07-502Z.yml)
+### Snapshot changes since r42
+```diff
+- - generic [active] [ref=f25e1]:
++ - generic [ref=f25e1]:
+    - main [ref=f25e2]:
+      - generic [ref=f25e11]:
+        - generic [ref=f25e13]:
+          - generic [ref=f25e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f25e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f25e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r44
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-08-274Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r25
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-10-976Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+60
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r45
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-12-040Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-12-266Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/urgent6/a9_f7_s5_v1.jpg /tmp/d01data/urgent6/a9_f7_s5_v2.jpg /tmp/d01data/urgent6/a9_f7_s5_v3.jpg /tmp/d01data/urgent6/a9_f7_s5_v4.jpg /tmp/d01data/urgent6/a9_f7_s5_v5.jpg /tmp/d01data/urgent6/a9_f7_s5_v6.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/urgent6/a9_f7_s5_v1.jpg","/tmp/d01data/urgent6/a9_f7_s5_v2.jpg","/tmp/d01data/urgent6/a9_f7_s5_v3.jpg","/tmp/d01data/urgent6/a9_f7_s5_v4.jpg","/tmp/d01data/urgent6/a9_f7_s5_v5.jpg","/tmp/d01data/urgent6/a9_f7_s5_v6.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r46
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-12-969Z.yml)
+### Snapshot changes since r45
+```diff
+- - generic [active] [ref=f27e1]:
++ - generic [ref=f27e1]:
+    - main [ref=f27e2]:
+      - generic [ref=f27e11]:
+        - generic [ref=f27e13]:
+          - generic [ref=f27e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f27e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f27e15]
+```
+
+$ playwright-cli -s=staff1 check [data-testid=submit-urgent]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-urgent]').check();
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r47
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-14-385Z.yml)
+### Snapshot changes since r46
+```diff
+- - generic [ref=f27e1]:
++ - generic [active] [ref=f27e1]:
+    - main [ref=f27e2]:
+      - generic [ref=f27e11]:
+        - generic [ref=f27e13]:
+          - generic [ref=f27e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f27e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f27e15]
+          - generic [ref=f27e16]:
+-           - checkbox "ส่งด่วนทั้งชุด (สูงสุด 5 ภาพ)" [ref=f27e17]
++           - checkbox "ส่งด่วนทั้งชุด (สูงสุด 5 ภาพ)" [checked] [ref=f27e17]
+          ...
++         - alert [ref=f27e21]: ชุดด่วนมีได้ไม่เกิน 5 รายการ
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-38-11-972Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=ชุดด่วนมีได้ไม่เกิน 5 รายการ"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r26
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-17-032Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+60
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH2-06-urgent6-rejected.png
+### Result
+- [Screenshot of viewport](./CH2-06-urgent6-rejected.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-06-urgent6-rejected.png
+await page.screenshot({
+  path: './CH2-06-urgent6-rejected.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r48
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-18-285Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-18-514Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/urgent5/a9_f7_s5_u1.jpg /tmp/d01data/urgent5/a9_f7_s5_u2.jpg /tmp/d01data/urgent5/a9_f7_s5_u3.jpg /tmp/d01data/urgent5/a9_f7_s5_u4.jpg /tmp/d01data/urgent5/a9_f7_s5_u5.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/urgent5/a9_f7_s5_u1.jpg","/tmp/d01data/urgent5/a9_f7_s5_u2.jpg","/tmp/d01data/urgent5/a9_f7_s5_u3.jpg","/tmp/d01data/urgent5/a9_f7_s5_u4.jpg","/tmp/d01data/urgent5/a9_f7_s5_u5.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r49
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-19-281Z.yml)
+### Snapshot changes since r48
+```diff
+- - generic [active] [ref=f28e1]:
++ - generic [ref=f28e1]:
+    - main [ref=f28e2]:
+      - generic [ref=f28e11]:
+        - generic [ref=f28e13]:
+          - generic [ref=f28e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f28e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f28e15]
+```
+
+$ playwright-cli -s=staff1 check [data-testid=submit-urgent]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-urgent]').check();
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r50
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-20-311Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r27
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-23-238Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelectorAll('[data-testid=result-row]').length
+### Result
+65
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelectorAll(\'[data-testid=result-row]\').length');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r28
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-31-735Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"65 rows\na9_f7_s5_u5.jpg U1 urg=true OK orig=OK seq=65 att=1 172.20.0.3:8201 e2e5326f ovr=true\na9_f7_s5_u4.jpg U1 urg=true OK orig=OK seq=64 att=1 172.20.0.3:8201 54303a3f ovr=true\na9_f7_s5_u3.jpg U1 urg=true OK orig=OK seq=63 att=1 172.20.0.4:8101 47463d6c ovr=true\na9_f7_s5_u2.jpg U1 urg=true OK orig=OK seq=62 att=1 172.20.0.4:8101 a9922482 ovr=true\na9_f7_s5_u1.jpg U1 urg=true OK orig=OK seq=61 att=1 172.20.0.3:8201 918de35a ovr=true\na9_f7_s5_png.png U1 urg=false OK orig=OK seq=60 att=1 172.20.0.4:8101 bf8b2d95 ovr=true\na9_f7_s5_5mbm1.jpg U1 urg=false OK orig=OK seq=59 att=1 172.20.0.3:8201 4ab19d15 ovr=true\na9_f7_s5_5mb.jpg U1 urg=false OK orig=OK seq=58 att=1 172.20.0.4:8101 ac069dd3 ovr=true\na9_f7_s5_api1_001.jpg U1 urg=false ERROR orig=ERROR seq=57 att=3 172.20.0.3:8201 59a5e61d ovr=true\na9_f7_s5_apiu5_005.jpg U1 urg=true ERROR orig=ERROR seq=56 att=3 172.20.0.3:8201 5db30aee ovr=true\na9_f7_s5_apiu5_004.jpg U1 urg=true ERROR orig=ERROR seq=55 att=3 172.20.0.4:8101 42f123d4 ovr=true\na9_f7_s5_apiu5_003.jpg U1 urg=true ERROR orig=ERROR seq=54 att=3 172.20.0.3:8201 17b85ed7 ovr=true\na9_f7_s5_apiu5_002.jpg U1 urg=true ERROR orig=ERROR seq=53 att=3 172.20.0.3:8201 f6044303 ovr=true\na9_f7_s5_apiu5_001.jpg U1 urg=true ERROR orig=ERROR seq=52 att=3 172.20.0.4:8101 718f33e6 ovr=true\na9_f7_s5_30.jpg U1 urg=false OK orig=OK seq=51 att=1 172.20.0.4:8101 081e47c4 ovr=true\na9_f7_s5_29.jpg U1 urg=false OK orig=OK seq=50 att=1 172.20.0.3:8201 587fb996 ovr=true\na9_f7_s5_28.jpg U1 urg=false OK orig=OK seq=49 att=1 172.20.0.3:8201 473b46a0 ovr=true\na9_f7_s5_27.jpg U1 urg=false OK orig=OK seq=48 att=1 172.20.0.4:8101 06fd7797 ovr=true\na9_f7_s5_26.jpg U1 urg=false OK orig=OK seq=47 att=1 172.20.0.4:8101 a35c838c ovr=true\na9_f7_s5_25.jpg U1 urg=false OK orig=OK seq=46 att=1 172.20.0.3:8201 21293445 ovr=true\na9_f7_s5_24.jpg U1 urg=false OK orig=OK seq=45 att=1 172.20.0.3:8201 debf43e7 ovr=true\na9_f7_s5_23.jpg U1 urg=false OK orig=OK seq=44 att=1 172.20.0.4:8101 56e7db83 ovr=true\na9_f7_s5_22.jpg U1 urg=false OK orig=OK seq=43 att=1 172.20.0.4:8101 1caaef9e ovr=true\na9_f7_s5_21.jpg U1 urg=false OK orig=OK seq=42 att=1 172.20.0.3:8201 69e1b6a5 ovr=true\na9_f7_s5_20.jpg U1 urg=false OK orig=OK seq=41 att=1 172.20.0.3:8201 b093b746 ovr=true\na9_f7_s5_19.jpg U1 urg=false OK orig=OK seq=40 att=1 172.20.0.4:8101 915366b6 ovr=true\na9_f7_s5_18.jpg U1 urg=false OK orig=OK seq=39 att=1 172.20.0.4:8101 787ce33d ovr=true\na9_f7_s5_17.jpg U1 urg=false OK orig=OK seq=38 att=1 172.20.0.3:8201 20a59b6c ovr=true\na9_f7_s5_16.jpg U1 urg=false OK orig=OK seq=37 att=1 172.20.0.3:8201 85e72a9d ovr=true\na9_f7_s5_15.jpg U1 urg=false OK orig=OK seq=36 att=1 172.20.0.4:8101 72499a00 ovr=true\na9_f7_s5_14.jpg U1 urg=false OK orig=OK seq=35 att=1 172.20.0.4:8101 27551808 ovr=true\na9_f7_s5_13.jpg U1 urg=false OK orig=OK seq=34 att=1 172.20.0.3:8201 35bdbf26 ovr=true\na9_f7_s5_12.jpg U1 urg=false OK orig=OK seq=33 att=1 172.20.0.3:8201 46225a06 ovr=true\na9_f7_s5_11.jpg U1 urg=false OK orig=OK seq=32 att=1 172.20.0.4:8101 a3157f02 ovr=true\na9_f7_s5_10.jpg U1 urg=false OK orig=OK seq=31 att=1 172.20.0.4:8101 b23d8623 ovr=true\na9_f7_s5_09.jpg U1 urg=false OK orig=OK seq=30 att=1 172.20.0.3:8201 14ced3ac ovr=true\na9_f7_s5_08.jpg U1 urg=false OK orig=OK seq=29 att=1 172.20.0.3:8201 d58d32db ovr=true\na9_f7_s5_07.jpg U1 urg=false OK orig=OK seq=28 att=1 172.20.0.4:8101 cb25b4b4 ovr=true\na9_f7_s5_06.jpg U1 urg=false OK orig=OK seq=27 att=1 172.20.0.4:8101 771caae5 ovr=true\na9_f7_s5_05.jpg U1 urg=false OK orig=OK seq=26 att=1 172.20.0.3:8201 c737326d ovr=true\na9_f7_s5_04.jpg U1 urg=false OK orig=OK seq=25 att=1 172.20.0.3:8201 44ff6eed ovr=true\na9_f7_s5_03.jpg U1 urg=false OK orig=OK seq=24 att=1 172.20.0.4:8101 b246f200 ovr=true\na9_f7_s5_02.jpg U1 urg=false OK orig=OK seq=23 att=1 172.20.0.4:8101 70a48ff9 ovr=true\na9_f7_s5_01.jpg U1 urg=false OK orig=OK seq=22 att=1 172.20.0.3:8201 78b62861 ovr=true\ncooler.jpg U1 urg=false OK orig=OK 
+$ playwright-cli -s=staff1 eval async () => { const b=new Uint8Array(5242880); b.set([0xFF,0xD8,0xFF,0xE0]); const fd=new FormData(); fd.append('files', new File([b],'a9_f7_s5_api5242880.jpg',{type:'image/jpeg'})); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' '+(await r.text()).slice(0,100) }
+### Result
+"201 {\"batchId\":9,\"unit\":\"U1\",\"urgent\":false,\"count\":1,\"receivedAt\":\"2026-12-19T17:38:34.961Z\",\"items\":[{"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const b=new Uint8Array(5242880); b.set([0xFF,0xD8,0xFF,0xE0]); const fd=new FormData(); fd.append(\'files\', new File([b],\'a9_f7_s5_api5242880.jpg\',{type:\'image/jpeg\'})); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' \'+(await r.text()).slice(0,100) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const b=new Uint8Array(5242881); b.set([0xFF,0xD8,0xFF,0xE0]); const fd=new FormData(); fd.append('files', new File([b],'a9_f7_s5_api5242881.jpg',{type:'image/jpeg'})); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' '+(await r.text()).slice(0,100) }
+### Result
+"400 {\"error\":\"ไฟล์ใหญ่เกิน 5 MB: a9_f7_s5_api5242881.jpg\",\"rule\":\"G2\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const b=new Uint8Array(5242881); b.set([0xFF,0xD8,0xFF,0xE0]); const fd=new FormData(); fd.append(\'files\', new File([b],\'a9_f7_s5_api5242881.jpg\',{type:\'image/jpeg\'})); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' \'+(await r.text()).slice(0,100) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-38-18-216Z.log#L1
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); fd.append('files', new File([new Uint8Array([0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A])],'a9_f7_s5_pngnamejpg.jpg',{type:'image/jpeg'})); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' '+(await r.text()).slice(0,100) }
+### Result
+"201 {\"batchId\":10,\"unit\":\"U1\",\"urgent\":false,\"count\":1,\"receivedAt\":\"2026-12-19T17:38:37.481Z\",\"items\":["
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); fd.append(\'files\', new File([new Uint8Array([0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A])],\'a9_f7_s5_pngnamejpg.jpg\',{type:\'image/jpeg\'})); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' \'+(await r.text()).slice(0,100) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); fd.append('files', new File([new Uint8Array([0xFF,0xD8,0xFF,0xE0])],'a9_f7_s5_txtext.txt',{type:'text/plain'})); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' '+(await r.text()).slice(0,100) }
+### Result
+"201 {\"batchId\":11,\"unit\":\"U1\",\"urgent\":false,\"count\":1,\"receivedAt\":\"2026-12-19T17:38:38.785Z\",\"items\":["
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); fd.append(\'files\', new File([new Uint8Array([0xFF,0xD8,0xFF,0xE0])],\'a9_f7_s5_txtext.txt\',{type:\'text/plain\'})); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' \'+(await r.text()).slice(0,100) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q1_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":1,\"unit\":\"U1\",\"urgent\":false,\"count\":30,\"receivedAt\":\"2026-12-19T17:38:47.187Z\",\"items\":[{\"id\":1,\"filename\":\"a9_f7_s5_q1_001.jpg\",\"urgent\":false,\"sta"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q1_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q2_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":2,\"unit\":\"U1\",\"urgent\":false,\"count\":30,\"receivedAt\":\"2026-12-19T17:38:48.500Z\",\"items\":[{\"id\":31,\"filename\":\"a9_f7_s5_q2_001.jpg\",\"urgent\":false,\"st"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q2_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q3_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":3,\"unit\":\"U1\",\"urgent\":false,\"count\":30,\"receivedAt\":\"2026-12-19T17:38:49.767Z\",\"items\":[{\"id\":61,\"filename\":\"a9_f7_s5_q3_001.jpg\",\"urgent\":false,\"st"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q3_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q4_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":4,\"unit\":\"U1\",\"urgent\":false,\"count\":30,\"receivedAt\":\"2026-12-19T17:38:51.125Z\",\"items\":[{\"id\":91,\"filename\":\"a9_f7_s5_q4_001.jpg\",\"urgent\":false,\"st"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q4_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q5_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":5,\"unit\":\"U1\",\"urgent\":false,\"count\":30,\"receivedAt\":\"2026-12-19T17:38:52.436Z\",\"items\":[{\"id\":121,\"filename\":\"a9_f7_s5_q5_001.jpg\",\"urgent\":false,\"s"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q5_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q6_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":6,\"unit\":\"U1\",\"urgent\":false,\"count\":30,\"receivedAt\":\"2026-12-19T17:38:53.844Z\",\"items\":[{\"id\":151,\"filename\":\"a9_f7_s5_q6_001.jpg\",\"urgent\":false,\"s"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q6_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=staff2 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=19;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q2u_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"201 retry-after=null {\"batchId\":7,\"unit\":\"U2\",\"urgent\":false,\"count\":19,\"receivedAt\":\"2026-12-19T17:38:55.356Z\",\"items\":[{\"id\":181,\"filename\":\"a9_f7_s5_q2u_001.jpg\",\"urgent\":false,\""
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=19;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q2u_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r11
+- [Snapshot](.playwright-cli/page-2026-12-19T17-38-56-731Z.yml)
+
+$ playwright-cli -s=admin1 eval () => document.querySelector('[data-testid=telemetry-pending]').innerText
+### Result
+"199"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector(\'[data-testid=telemetry-pending]\').innerText');
+```
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r3
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-01-132Z.yml)
+
+$ playwright-cli -s=staff2 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-01-365Z.yml)
+
+$ playwright-cli -s=staff2 upload /tmp/d01data/perm/a12_f12_s0_u2only.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/perm/a12_f12_s0_u2only.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r4
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-02-069Z.yml)
+### Snapshot changes since r3
+```diff
+- - generic [active] [ref=f2e1]:
++ - generic [ref=f2e1]:
+    - main [ref=f2e2]:
+      - generic [ref=f2e11]:
+        - generic [ref=f2e13]:
+          - generic [ref=f2e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f2e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f2e15]
+```
+
+$ playwright-cli -s=staff2 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r5
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-02-813Z.yml)
+
+$ playwright-cli -s=staff2 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r51
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-05-330Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-05-564Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/perm/a9_f7_s5_u1only.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/perm/a9_f7_s5_u1only.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r52
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-06-287Z.yml)
+### Snapshot changes since r51
+```diff
+- - generic [active] [ref=f30e1]:
++ - generic [ref=f30e1]:
+    - main [ref=f30e2]:
+      - generic [ref=f30e11]:
+        - generic [ref=f30e13]:
+          - generic [ref=f30e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f30e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f30e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r53
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-07-522Z.yml)
+### Snapshot changes since r52
+```diff
+- - generic [ref=f30e1]:
++ - generic [active] [ref=f30e1]:
+    - main [ref=f30e2]:
+      - generic [ref=f30e11]:
+        - generic [ref=f30e13]:
+          - generic [ref=f30e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f30e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f30e15]
+          ...
++         - alert [ref=f30e21]: คิวเต็ม ลองใหม่ใน 60 วินาที
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-39-05-234Z.log#L1
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/submit | error=คิวเต็ม ลองใหม่ใน 60 วินาที"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH2-07-queue-201-429.png
+### Result
+- [Screenshot of viewport](./CH2-07-queue-201-429.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-07-queue-201-429.png
+await page.screenshot({
+  path: './CH2-07-queue-201-429.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff1 requests
+### Result
+353. [POST] http://127.0.0.1:3430/api/submit => [429] Too Many Requests
+
+Note: 8 static requests not shown, run with --static option to see them.
+
+$ playwright-cli -s=staff1 response-headers 353
+transfer-encoding: chunked
+cache-control: no-store
+retry-after: 60
+connection: keep-alive
+keep-alive: timeout=5
+date: Sat, 19 Dec 2026 17:39:06 GMT
+content-type: application/json; charset=utf-8
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+
+$ playwright-cli -s=staff1 response-body 353
+{"error":"คิวเต็ม ลองใหม่ใน 60 วินาที","rule":"G6","retryAfter":60}
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=9;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q209_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"429 retry-after=120 {\"error\":\"คิวเต็ม ลองใหม่ใน 120 วินาที\",\"rule\":\"G6\",\"retryAfter\":120}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=9;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q209_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-39-05-234Z.log#L2
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=16;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q216_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"429 retry-after=120 {\"error\":\"คิวเต็ม ลองใหม่ใน 120 วินาที\",\"rule\":\"G6\",\"retryAfter\":120}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=16;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q216_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 3 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-39-05-234Z.log#L3
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=17;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q217_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"429 retry-after=180 {\"error\":\"คิวเต็ม ลองใหม่ใน 180 วินาที\",\"rule\":\"G6\",\"retryAfter\":180}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=17;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q217_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-39-05-234Z.log#L4
+
+$ playwright-cli -s=staff1 eval async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append('files', new File([jpg], 'a9_f7_s5_q230_'+String(i).padStart(3,'0')+'.jpg', {type:'image/jpeg'})); if(0) fd.append('urgent','on'); const r=await fetch('/api/submit',{method:'POST',body:fd,headers:{accept:'application/json'}}); return r.status+' retry-after='+r.headers.get('retry-after')+' '+(await r.text()).slice(0,160) }
+### Result
+"429 retry-after=240 {\"error\":\"คิวเต็ม ลองใหม่ใน 240 วินาที\",\"rule\":\"G6\",\"retryAfter\":240}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const jpg=new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10,0x4A,0x46,0x49,0x46,0,1,1,0,0,1,0,1,0,0,0xFF,0xD9]); for(let i=1;i<=30;i++) fd.append(\'files\', new File([jpg], \'a9_f7_s5_q230_\'+String(i).padStart(3,\'0\')+\'.jpg\', {type:\'image/jpeg\'})); if(0) fd.append(\'urgent\',\'on\'); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd,headers:{accept:\'application/json\'}}); return r.status+\' retry-after=\'+r.headers.get(\'retry-after\')+\' \'+(await r.text()).slice(0,160) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+- Console: 5 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-39-05-234Z.log#L5
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r54
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-20-028Z.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-20-295Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/urgent5/a9_f7_s5_u1.jpg /tmp/d01data/urgent5/a9_f7_s5_u2.jpg /tmp/d01data/urgent5/a9_f7_s5_u3.jpg /tmp/d01data/urgent5/a9_f7_s5_u4.jpg /tmp/d01data/urgent5/a9_f7_s5_u5.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/urgent5/a9_f7_s5_u1.jpg","/tmp/d01data/urgent5/a9_f7_s5_u2.jpg","/tmp/d01data/urgent5/a9_f7_s5_u3.jpg","/tmp/d01data/urgent5/a9_f7_s5_u4.jpg","/tmp/d01data/urgent5/a9_f7_s5_u5.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r55
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-21-012Z.yml)
+### Snapshot changes since r54
+```diff
+- - generic [active] [ref=f31e1]:
++ - generic [ref=f31e1]:
+    - main [ref=f31e2]:
+      - generic [ref=f31e11]:
+        - generic [ref=f31e13]:
+          - generic [ref=f31e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f31e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f31e15]
+```
+
+$ playwright-cli -s=staff1 check [data-testid=submit-urgent]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-urgent]').check();
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r56
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-22-033Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r12
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-25-635Z.yml)
+
+$ playwright-cli -s=admin1 eval () => document.querySelector('[data-testid=telemetry-pending]').innerText
+### Result
+"200"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector(\'[data-testid=telemetry-pending]\').innerText');
+```
+
+$ playwright-cli -s=admin1 screenshot --filename=CH2-08-telemetry-pending-200.png
+### Result
+- [Screenshot of viewport](./CH2-08-telemetry-pending-200.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH2-08-telemetry-pending-200.png
+await page.screenshot({
+  path: './CH2-08-telemetry-pending-200.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r13
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-51-805Z.yml)
+
+$ playwright-cli -s=admin1 eval () => document.querySelector('[data-testid=telemetry-pending]').innerText
+### Result
+"80"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector(\'[data-testid=telemetry-pending]\').innerText');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r29
+- [Snapshot](.playwright-cli/page-2026-12-19T17-39-53-106Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"205 rows\na9_f7_s5_u5.jpg U1 urg=true OK orig=OK seq=6 att=1 172.20.0.4:8101 dabc9c46 ovr=true\na9_f7_s5_u4.jpg U1 urg=true OK orig=OK seq=4 att=1 172.20.0.3:8201 05e38ace ovr=true\na9_f7_s5_u3.jpg U1 urg=true OK orig=OK seq=3 att=1 172.20.0.4:8101 b0719744 ovr=true\na9_f7_s5_u2.jpg U1 urg=true OK orig=OK seq=2 att=1 172.20.0.4:8101 6e9c6ac3 ovr=true\na9_f7_s5_u1.jpg U1 urg=true OK orig=OK seq=1 att=1 172.20.0.3:8201 49882209 ovr=true\na12_f12_s0_u2only.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_019.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_018.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_017.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_016.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_015.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_014.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_013.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_012.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_011.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_010.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_009.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_008.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_007.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_006.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_005.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_004.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_003.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_002.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q2u_001.jpg U2 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_030.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_029.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_028.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_027.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_026.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_025.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_024.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_023.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_022.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_021.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_020.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_019.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_018.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_017.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_016.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_015.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_014.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_013.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_012.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_011.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_010.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_009.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_008.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_007.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_006.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_005.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_004.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_003.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_002.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q6_001.jpg U1 urg=false QUEUED orig= seq= att=0   ovr=false\na9_f7_s5_q5_030.jpg U1 urg=

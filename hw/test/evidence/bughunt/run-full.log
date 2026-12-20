@@ -1,0 +1,542 @@
+npm notice run coolercheck-e2e@1.0.0 npx
+npm notice run 'playwright' test --output=/workspace/plans/coolercheck/test/evidence/bughunt/artifacts
+[global-setup] http://127.0.0.1:3430/api/health = ok · fixtures 28 ไฟล์ (ขนาด G2 ตรวจแล้ว)
+
+Running 65 tests using 1 worker
+
+(node:99232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-1 R1 T = 10 ต่ำกว่าเส้น · a3_f3_s3.jpg (T 9 · N 3) → ALERT @g1 (5.1s)
+  ✓   2 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-2 R1 T = 10 เท่ากับเส้น · a4_f3_s3.jpg (T 10 · N 3) → WARN @g1 (5.0s)
+  ✓   3 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-3 R1 T = 10 สูงกว่าเส้น · a5_f3_s3.jpg (T 11 · N 3) → WARN @g1 (5.0s)
+  ✓   4 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-4 R1 T = 20 ต่ำกว่าเส้น · a7_f6_s6.jpg (T 19 · N 6) → WARN @g1 (5.0s)
+  ✘   5 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-5 R1 T = 20 เท่ากับเส้น · a8_f6_s6.jpg (T 20 · N 6) → OK @g1 (13.4s)
+(node:493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-6 R1 T = 20 สูงกว่าเส้น · a9_f6_s6.jpg (T 21 · N 6) → OK @g1 (5.0s)
+  ✓   7 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R2-1 R2 N = 0 · a12_f12_s0.jpg (T 24 · N 0) → ALERT @g1 (4.9s)
+  ✓   8 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-1 R3 N = 1 · a12_f12_s1.jpg (T 25 · N 1) → WARN @g1 (5.1s)
+  ✓   9 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-2 R3 N = 2 ต่ำกว่าเส้น N = 3 · a12_f12_s2.jpg (T 26 · N 2) → WARN @g1 (4.9s)
+  ✓  10 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-3 R3 N = 3 เท่ากับเส้น · a12_f12_s3.jpg (T 27 · N 3) → OK @g1 (5.0s)
+  ✓  11 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-4 R3 N = 4 สูงกว่าเส้น · a12_f12_s4.jpg (T 28 · N 4) → OK @g1 (5.0s)
+  ✓  12 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-1 R4 T = 0 · a0_f0_s0.jpg (T 0 · N 0) → INVALID @g1 (4.9s)
+  ✓  13 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-2 R4 T = 1 · a1_f0_s0.jpg (T 1 · N 0) → ALERT @g1 (5.0s)
+  ✓  14 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-3 R4 T = 2 · a1_f1_s0.jpg (T 2 · N 0) → ALERT @g1 (4.9s)
+  ✓  15 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-4 R4 T = 45 ต่ำกว่าเส้น · a20_f18_s6.jpg (T 44 · N 6) → OK @g1 (4.8s)
+  ✘  16 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-5 R4 T = 45 เท่ากับเส้น · a20_f19_s6.jpg (T 45 · N 6) → OK @g1 (13.4s)
+(node:2107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-6 R4 T = 45 สูงกว่าเส้น · a20_f20_s6.jpg (T 46 · N 6) → INVALID @g1 (5.0s)
+  ✓  18 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-PRI-1 G7 R2 + R4 → INVALID ไม่ใช่ ALERT · a0_f0_s0_p.jpg (T 0 · N 0) → INVALID @g1 (4.8s)
+  ✓  19 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-PRI-2 G7 R3 + R4 → INVALID ไม่ใช่ WARN · a30_f15_s1.jpg (T 46 · N 1) → INVALID @g1 (4.9s)
+  ✓  20 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-MOCK-1 ชื่อไม่ตรงรูปแบบ → a8_f8_s8 และแสดงจำนวน 3 ยี่ห้อ · cooler.jpg (T 24 · N 8) → OK @g1 (4.8s)
+  ✓  21 [chromium] › tests/02-auth-perm.spec.ts:23:3 › กลุ่ม 2 · 4.1 เข้าสู่ระบบและสิทธิ์ › TC-AUTH-1 ล็อกอินครบ 4 บัญชีและออกจากระบบ @g2 (5.7s)
+  ✓  22 [chromium] › tests/02-auth-perm.spec.ts:71:3 › กลุ่ม 2 · 4.1 เข้าสู่ระบบและสิทธิ์ › TC-AUTH-2 รหัสผ่านผิดเข้าไม่ได้ @g2 (2.7s)
+  ✓  23 [chromium] › tests/02-auth-perm.spec.ts:102:3 › กลุ่ม 2 · 4.1 เข้าสู่ระบบและสิทธิ์ › TC-PERM-1 staff2 ไม่เห็นรายการของ U1 · reviewer เห็นทุกเขต @g2 (3.3s)
+  ✓  24 [chromium] › tests/02-auth-perm.spec.ts:138:3 › กลุ่ม 2 · 4.1 เข้าสู่ระบบและสิทธิ์ › TC-PERM-2 admin1 ส่งงานและแก้ผลไม่ได้ @g2 (3.9s)
+  ✓  25 [chromium] › tests/02-auth-perm.spec.ts:180:3 › กลุ่ม 2 · 4.1 เข้าสู่ระบบและสิทธิ์ › TC-PERM-3 ผู้ส่งงานเปิด /telemetry และ /report ไม่ได้ · ผู้ไม่ล็อกอินถูกพาไป /login @g2 (4.0s)
+  ✓  26 [chromium] › tests/02-auth-perm.spec.ts:209:3 › กลุ่ม 2 · 4.1 เข้าสู่ระบบและสิทธิ์ › TC-PERM-4 ปุ่มแก้ผลเห็นเฉพาะผู้ตรวจทาน · staff เรียก API แก้ผลไม่ได้ @g2 (3.4s)
+  ✓  27 [chromium] › tests/03-submit-g1-g3.spec.ts:25:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G1-1 ชุด 1 และ 30 ภาพถูกรับ @g2 (7.7s)
+  ✓  28 [chromium] › tests/03-submit-g1-g3.spec.ts:57:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G1-2 ชุด 31 ภาพ และชุด 0 ภาพถูกปฏิเสธทั้งชุด @g2 (4.5s)
+  ✘  29 [chromium] › tests/03-submit-g1-g3.spec.ts:92:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์ และ PNG ถูกรับ @g2 (490ms)
+(node:6752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 [chromium] › tests/03-submit-g1-g3.spec.ts:110:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G2-2 ไฟล์ 5,242,881 ไบต์ทำให้ปฏิเสธทั้งชุด @g2 (2.6s)
+  ✓  31 [chromium] › tests/03-submit-g1-g3.spec.ts:128:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G2-3 GIF และไฟล์ข้อความนามสกุล .jpg ถูกปฏิเสธทั้งชุด @g2 (3.4s)
+  ✓  32 [chromium] › tests/03-submit-g1-g3.spec.ts:152:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G3-1 ชุดด่วน 4 และ 5 ภาพถูกรับ · data-urgent="true" ทุกแถว @g2 (5.2s)
+  ✓  33 [chromium] › tests/03-submit-g1-g3.spec.ts:174:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G3-2 ชุดด่วน 6 ภาพถูกปฏิเสธทั้งชุด @g2 (2.6s)
+  ✓  34 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:42:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G4-1 ปกติ 10 + ด่วน 5 + ด่วน 5 → ไม่มีด่วนติดกันเกิน 4 ขณะมีปกติรอ @g2 (6.4s)
+  ✓  35 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:83:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G4-2 ไม่มีปกติรอ → ด่วนติดกันได้มากกว่า 4 @g2 (6.0s)
+  ✓  36 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:108:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G5-1 fail2 สำเร็จในครั้งที่ 3 · poison เป็น ERROR · รายการอื่นได้ผลครบ @g2 (7.2s)
+  ✓  37 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:137:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G5-2 ผู้ส่งงานส่งรายการที่เป็น ERROR ใหม่ได้ @g2 (10.5s)
+  ✘  38 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:171:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-1 P + n = 199 และ 200 ถูกรับ · P นับทั้งระบบ @g2 (1.2s)
+(node:10487) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  39 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:190:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-2 P + n = 201 → HTTP 429 + Retry-After: 60 ไม่บันทึก @g2 (389ms)
+(node:10565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  40 [chromium] › tests/04-dispatcher-g4-g6.spec.ts:217:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-3 คิวเต็มแล้วชุดด่วนยังรับ · Retry-After ตามสูตร (P + n = 209 → 120) @g2 (348ms)
+(node:10639) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  41 [chromium] › tests/05-pri-mock.spec.ts:11:3 › กลุ่ม 2 · 4.7 G7 และ MOCK เพิ่มเติม › TC-PRI-3 R1 ALERT ชนะ R3 WARN (N = 3 ไม่เข้า R3 · N = 2 เข้า R3 แต่ยัง ALERT) @g2 (4.6s)
+  ✓  42 [chromium] › tests/05-pri-mock.spec.ts:26:3 › กลุ่ม 2 · 4.7 G7 และ MOCK เพิ่มเติม › TC-MOCK-2 ชื่อไฟล์มีข้อความต่อท้ายยังอ่านจำนวนได้ และแสดงจำนวน 3 ยี่ห้อ @g2 (4.7s)
+  ✓  43 [chromium] › tests/06-override-report.spec.ts:96:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G8-1 เหตุผล 9 ตัวอักษร (รวมกรณีช่องว่างหัวท้าย) ถูกปฏิเสธ @g2 (4.9s)
+  ✓  44 [chromium] › tests/06-override-report.spec.ts:125:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G8-2 เหตุผล 10 · 11 ตัวอักษร และภาษาไทย 12 code point ถูกรับ · สถานะเดิมยังอยู่ @g2 (5.4s)
+  ✓  45 [chromium] › tests/06-override-report.spec.ts:157:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G8-3 ประวัติการแก้เก็บสถานะเดิม ผู้แก้ เวลา เหตุผล แบบเพิ่มอย่างเดียว @g2 (3.1s)
+  ✓  46 [chromium] › tests/06-override-report.spec.ts:187:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G9-1 66.7 ไม่นับ INVALID @g2 (2.9s)
+  ✓  47 [chromium] › tests/06-override-report.spec.ts:199:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G9-2 ปัดครึ่งขึ้น 1 ÷ 16 = 6.25 → 6.3 @g2 (3.8s)
+  ✓  48 [chromium] › tests/06-override-report.spec.ts:212:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G9-3 มีเฉพาะ INVALID/ERROR หรือไม่มีข้อมูล → NA @g2 (6.5s)
+  ✓  49 [chromium] › tests/06-override-report.spec.ts:240:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G9-4 อัตราเปลี่ยนตามการแก้ผล (66.7 → 100.0) @g2 (4.7s)
+  ✓  50 [chromium] › tests/06-override-report.spec.ts:257:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G9-5 วันของรายงานคือวันตามเวลา Asia/Bangkok @g2 (3.2s)
+  ✓  51 [chromium] › tests/06-override-report.spec.ts:289:5 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G10-1 82 ÷ 137 = 59.85 → 59.9 แดง @g2 (10.7s)
+  ✓  52 [chromium] › tests/06-override-report.spec.ts:289:5 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G10-2 3 ÷ 5 = 60.0 ไม่แดง @g2 (2.7s)
+  ✓  53 [chromium] › tests/06-override-report.spec.ts:289:5 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G10-3 83 ÷ 138 = 60.14 → 60.1 ไม่แดง @g2 (10.6s)
+  ✓  54 [chromium] › tests/06-override-report.spec.ts:308:3 › กลุ่ม 2 · 4.8–4.11 แก้ผล รายงาน สีแดง CSV › TC-G11-1 CSV คอลัมน์ถูกลำดับและตัวเลขตรงกับ report-row @g2 (6.3s)
+  ✘  55 [chromium] › tests/07-results-system.spec.ts:39:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-RES-1 300 แถวในหน้าเดียว ไม่แบ่งหน้า ใหม่อยู่บน @g2 (2.6s)
+(node:19463) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  56 [chromium] › tests/07-results-system.spec.ts:74:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-RES-2 หน้า /results อัปเดตเอง และแถวมี data-* ครบ @g2 (5.8s)
+  ✓  57 [chromium] › tests/07-results-system.spec.ts:115:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-PERF-1 ชุด 30 ภาพได้สถานะสุดท้ายครบภายใน 60 วินาที @g2 (5.8s)
+  ✓  58 [chromium] › tests/07-results-system.spec.ts:136:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-TEL-1 telemetry-pending = จำนวนปกติที่ค้าง (ไม่นับด่วน) @g2 (5.4s)
+  ✓  59 [chromium] › tests/07-results-system.spec.ts:159:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-LB-1 30 รายการกระจายไป 2 upstream @g2 (6.5s)
+  ✘  60 [chromium] › tests/07-results-system.spec.ts:189:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUILD-1 build-stamp ทุกหน้ามี 4 ส่วน @g2 (5.1s)
+(node:25715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  61 [chromium] › tests/07-results-system.spec.ts:222:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-HEALTH-1 /api/health ตอบ 200 {"status":"ok"} @g2 (1.8s)
+  ✓  62 [chromium] › tests/07-results-system.spec.ts:235:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-API-1 API ทดสอบต้องมี key · reset ล้างข้อมูลและตั้ง data-seq ใหม่ @g2 (9.3s)
+  ✘  63 [chromium] › tests/07-results-system.spec.ts:292:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUGMODE-1 ค่าเริ่มต้น BUG_MODE=0 และโหมด BUG_MODE=1 ถูกชุดทดสอบจับได้ (ส่วน ก) @g2 (255ms)
+(node:27520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ Container coolercheck-mock-ai-1-1 Stopping 
+ Container coolercheck-mock-ai-1-1 Stopped 
+ Container coolercheck-mock-ai-1-1 Starting 
+ Container coolercheck-mock-ai-1-1 Started 
+  ✓  64 [chromium] › tests/08-failover.spec.ts:19:3 › กลุ่ม 2 · 4.13 Failover (หยุด mock-ai-1) › TC-FO-1 หยุด mock-ai-1 แล้ว 20 รายการไม่มี ERROR @g2 (18.5s)
+ Container coolercheck-mock-ai-1-1 Stopping 
+ Container coolercheck-mock-ai-1-1 Stopped 
+ Container coolercheck-mock-ai-1-1 Starting 
+ Container coolercheck-mock-ai-1-1 Started 
+  ✓  65 [chromium] › tests/08-failover.spec.ts:44:3 › กลุ่ม 2 · 4.13 Failover (หยุด mock-ai-1) › TC-TEL-2 upstream-row เป็น down เมื่อ upstream หยุด และกลับ up เมื่อเปิด @g2 (32.3s)
+
+
+  1) [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-5 R1 T = 20 เท่ากับเส้น · a8_f6_s6.jpg (T 20 · N 6) → OK @g1 › 4. assert row(a8_f6_s6.jpg) 
+
+    Error: data-status
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="result-row"][data-item="a8_f6_s6.jpg"]')
+    Expected: "OK"
+    Received: "WARN"
+    Timeout:  10000ms
+
+    Call log:
+      - data-status locator('[data-testid="result-row"][data-item="a8_f6_s6.jpg"]') with timeout 10000ms
+      - waiting for locator('[data-testid="result-row"][data-item="a8_f6_s6.jpg"]')
+        24 × locator resolved to <tr data-id="1" data-seq="1" data-cola="8" data-unit="U1" data-fanta="6" data-sprite="6" data-attempts="1" data-status="WARN" data-urgent="false" data-testid="result-row" data-item="a8_f6_s6.jpg" data-original-status="WARN" data-upstream="172.20.0.3:8101" data-request-id="ba7f8c0f994edb5c209d593f5939f18a">…</tr>
+           - unexpected value "WARN"
+
+
+      84 |           await expect(r, 'result-row ของไฟล์นี้ต้องมี 1 แถว').toHaveCount(1);
+      85 |           await highlight(page, rowSelector(c.file));
+    > 86 |           await expect(r, 'data-status').toHaveAttribute('data-status', c.status);
+         |                                          ^
+      87 |
+      88 |           const a = await r.evaluate((e) =>
+      89 |             Object.fromEntries([...e.attributes].filter((x) => x.name.startsWith('data-')).map((x) => [x.name, x.value])),
+        at /workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts:86:42
+        at /workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts:82:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-6c6ad-8-f6-s6-jpg-T-20-·-N-6-→-OK-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-6c6ad-8-f6-s6-jpg-T-20-·-N-6-→-OK-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-6c6ad-8-f6-s6-jpg-T-20-·-N-6-→-OK-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-6c6ad-8-f6-s6-jpg-T-20-·-N-6-→-OK-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-6c6ad-8-f6-s6-jpg-T-20-·-N-6-→-OK-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-5 R4 T = 45 เท่ากับเส้น · a20_f19_s6.jpg (T 45 · N 6) → OK @g1 › 4. assert row(a20_f19_s6.jpg) 
+
+    Error: data-status
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="result-row"][data-item="a20_f19_s6.jpg"]')
+    Expected: "OK"
+    Received: "INVALID"
+    Timeout:  10000ms
+
+    Call log:
+      - data-status locator('[data-testid="result-row"][data-item="a20_f19_s6.jpg"]') with timeout 10000ms
+      - waiting for locator('[data-testid="result-row"][data-item="a20_f19_s6.jpg"]')
+        24 × locator resolved to <tr data-id="1" data-seq="1" data-unit="U1" data-cola="20" data-fanta="19" data-sprite="6" data-attempts="1" data-urgent="false" data-status="INVALID" data-testid="result-row" data-item="a20_f19_s6.jpg" data-original-status="INVALID" data-upstream="172.20.0.4:8201" data-request-id="aa5e1b3b678426382c01e1ea8759cf87">…</tr>
+           - unexpected value "INVALID"
+
+
+      84 |           await expect(r, 'result-row ของไฟล์นี้ต้องมี 1 แถว').toHaveCount(1);
+      85 |           await highlight(page, rowSelector(c.file));
+    > 86 |           await expect(r, 'data-status').toHaveAttribute('data-status', c.status);
+         |                                          ^
+      87 |
+      88 |           const a = await r.evaluate((e) =>
+      89 |             Object.fromEntries([...e.attributes].filter((x) => x.name.startsWith('data-')).map((x) => [x.name, x.value])),
+        at /workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts:86:42
+        at /workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts:82:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-f26bc--f19-s6-jpg-T-45-·-N-6-→-OK-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-f26bc--f19-s6-jpg-T-45-·-N-6-→-OK-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-f26bc--f19-s6-jpg-T-45-·-N-6-→-OK-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-f26bc--f19-s6-jpg-T-45-·-N-6-→-OK-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/01-group1-กลุ่ม-1-·-ข้อขั้-f26bc--f19-s6-jpg-T-45-·-N-6-→-OK-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/03-submit-g1-g3.spec.ts:92:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์ และ PNG ถูกรับ @g2 
+
+    Error: POST /api/submit (3 ไฟล์) → 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 400
+
+       at ../lib/group2.ts:71
+
+      69 |   for (const f of files) if (typeof f === 'string' && !path.isAbsolute(f)) img(f); // สร้างภาพก่อนกดส่ง
+      70 |   const resp = await submitUI(page, files, opts);
+    > 71 |   expect(resp.status(), `POST /api/submit (${files.length} ไฟล์) → ${resp.status()}`).toBe(201);
+         |                                                                                       ^
+      72 |   await page.waitForURL('**/results');
+      73 |   await expect(page.locator(tid('submit-error'))).toBeHidden();
+      74 |   return resp;
+        at submitOK (/workspace/plans/coolercheck/test/e2e/lib/group2.ts:71:87)
+        at /workspace/plans/coolercheck/test/e2e/tests/03-submit-g1-g3.spec.ts:102:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/03-submit-g1-g3-กลุ่ม-2-·--067b6-242-880-ไบต์-และ-PNG-ถูกรับ-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/03-submit-g1-g3-กลุ่ม-2-·--067b6-242-880-ไบต์-และ-PNG-ถูกรับ-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts/03-submit-g1-g3-กลุ่ม-2-·--067b6-242-880-ไบต์-และ-PNG-ถูกรับ-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/03-submit-g1-g3-กลุ่ม-2-·--067b6-242-880-ไบต์-และ-PNG-ถูกรับ-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/03-submit-g1-g3-กลุ่ม-2-·--067b6-242-880-ไบต์-และ-PNG-ถูกรับ-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/04-dispatcher-g4-g6.spec.ts:171:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-1 P + n = 199 และ 200 ถูกรับ · P นับทั้งระบบ @g2 
+
+    Error: POST /api/submit (1 ไฟล์) → 429
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at ../lib/group2.ts:71
+
+      69 |   for (const f of files) if (typeof f === 'string' && !path.isAbsolute(f)) img(f); // สร้างภาพก่อนกดส่ง
+      70 |   const resp = await submitUI(page, files, opts);
+    > 71 |   expect(resp.status(), `POST /api/submit (${files.length} ไฟล์) → ${resp.status()}`).toBe(201);
+         |                                                                                       ^
+      72 |   await page.waitForURL('**/results');
+      73 |   await expect(page.locator(tid('submit-error'))).toBeHidden();
+      74 |   return resp;
+        at submitOK (/workspace/plans/coolercheck/test/e2e/lib/group2.ts:71:87)
+        at /workspace/plans/coolercheck/test/e2e/tests/04-dispatcher-g4-g6.spec.ts:181:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--a021f--200-ถูกรับ-·-P-นับทั้งระบบ-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video-staff2-1 (video/webm) ─────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--a021f--200-ถูกรับ-·-P-นับทั้งระบบ-chromium/attachments/video-staff2-1-7bd4f884ded46e7da6ed96c668806597558ca5d0.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--a021f--200-ถูกรับ-·-P-นับทั้งระบบ-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--a021f--200-ถูกรับ-·-P-นับทั้งระบบ-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--a021f--200-ถูกรับ-·-P-นับทั้งระบบ-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/04-dispatcher-g4-g6.spec.ts:190:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-2 P + n = 201 → HTTP 429 + Retry-After: 60 ไม่บันทึก @g2 
+
+    Error: submitAPI 20 ไฟล์ → 429 {"error":"คิวเต็ม ลองใหม่ใน 60 วินาที","rule":"G6","retryAfter":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at ../lib/helpers.ts:147
+
+      145 |   }
+      146 |   const out = { status: r.status(), retryAfter: r.headers()['retry-after'] ?? null, json, text };
+    > 147 |   if (expected !== undefined) expect(out.status, `submitAPI ${files.length} ไฟล์ → ${out.status} ${text.slice(0, 200)}`).toBe(expected);
+          |                                                                                                                          ^
+      148 |   return out;
+      149 | }
+      150 |
+        at submitAPI (/workspace/plans/coolercheck/test/e2e/lib/helpers.ts:147:122)
+        at fillQueue (/workspace/plans/coolercheck/test/e2e/tests/04-dispatcher-g4-g6.spec.ts:31:3)
+        at /workspace/plans/coolercheck/test/e2e/tests/04-dispatcher-g4-g6.spec.ts:194:5
+
+    Error Context: ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--56908-29-Retry-After-60-ไม่บันทึก-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--56908-29-Retry-After-60-ไม่บันทึก-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--56908-29-Retry-After-60-ไม่บันทึก-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests/04-dispatcher-g4-g6.spec.ts:217:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-3 คิวเต็มแล้วชุดด่วนยังรับ · Retry-After ตามสูตร (P + n = 209 → 120) @g2 
+
+    Error: submitAPI 20 ไฟล์ → 429 {"error":"คิวเต็ม ลองใหม่ใน 60 วินาที","rule":"G6","retryAfter":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at ../lib/helpers.ts:147
+
+      145 |   }
+      146 |   const out = { status: r.status(), retryAfter: r.headers()['retry-after'] ?? null, json, text };
+    > 147 |   if (expected !== undefined) expect(out.status, `submitAPI ${files.length} ไฟล์ → ${out.status} ${text.slice(0, 200)}`).toBe(expected);
+          |                                                                                                                          ^
+      148 |   return out;
+      149 | }
+      150 |
+        at submitAPI (/workspace/plans/coolercheck/test/e2e/lib/helpers.ts:147:122)
+        at fillQueue (/workspace/plans/coolercheck/test/e2e/tests/04-dispatcher-g4-g6.spec.ts:31:3)
+        at /workspace/plans/coolercheck/test/e2e/tests/04-dispatcher-g4-g6.spec.ts:221:5
+
+    Error Context: ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--894cb-fter-ตามสูตร-P-n-209-→-120--chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--894cb-fter-ตามสูตร-P-n-209-→-120--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/04-dispatcher-g4-g6-กลุ่ม--894cb-fter-ตามสูตร-P-n-209-→-120--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests/07-results-system.spec.ts:39:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-RES-1 300 แถวในหน้าเดียว ไม่แบ่งหน้า ใหม่อยู่บน @g2 
+
+    Error: submitAPI 30 ไฟล์ → 429 {"error":"คิวเต็ม ลองใหม่ใน 60 วินาที","rule":"G6","retryAfter":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at ../lib/helpers.ts:147
+
+      145 |   }
+      146 |   const out = { status: r.status(), retryAfter: r.headers()['retry-after'] ?? null, json, text };
+    > 147 |   if (expected !== undefined) expect(out.status, `submitAPI ${files.length} ไฟล์ → ${out.status} ${text.slice(0, 200)}`).toBe(expected);
+          |                                                                                                                          ^
+      148 |   return out;
+      149 | }
+      150 |
+        at submitAPI (/workspace/plans/coolercheck/test/e2e/lib/helpers.ts:147:122)
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:47:7
+
+    Error Context: ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--74178-ดียว-ไม่แบ่งหน้า-ใหม่อยู่บน-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--74178-ดียว-ไม่แบ่งหน้า-ใหม่อยู่บน-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--74178-ดียว-ไม่แบ่งหน้า-ใหม่อยู่บน-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › tests/07-results-system.spec.ts:189:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUILD-1 build-stamp ทุกหน้ามี 4 ส่วน @g2 
+
+    Error: /login มี commit แบบสั้น (7–12 hex)
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  "hw-29a-9t631h · mock · unknown · 2026-12-20T01:44:49Z"
+
+      199 |       expect.soft(text, `${url} มี STUDENT_TAG`).toContain('hw-29a-9t631h');
+      200 |       expect.soft(text, `${url} มีโหมด mock`).toContain('mock');
+    > 201 |       expect.soft(text, `${url} มี commit แบบสั้น (7–12 hex)`).toMatch(/\b[0-9a-f]{7,12}\b/);
+          |                                                                ^
+      202 |       const m = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z/.exec(text);
+      203 |       expect.soft(m, `${url} มีเวลา UTC`).not.toBeNull();
+      204 |       if (m) expect.soft(Math.abs(Date.parse(m[0]) - Date.now()), `${url} เวลา UTC ห่างนาฬิกาเครื่องทดสอบ (ms)`).toBeLessThanOrEqual(120_000);
+        at check (/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:201:64)
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:208:5
+
+    Error: /submit มี commit แบบสั้น (7–12 hex)
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  "hw-29a-9t631h · mock · unknown · 2026-12-20T01:44:51Z"
+
+      199 |       expect.soft(text, `${url} มี STUDENT_TAG`).toContain('hw-29a-9t631h');
+      200 |       expect.soft(text, `${url} มีโหมด mock`).toContain('mock');
+    > 201 |       expect.soft(text, `${url} มี commit แบบสั้น (7–12 hex)`).toMatch(/\b[0-9a-f]{7,12}\b/);
+          |                                                                ^
+      202 |       const m = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z/.exec(text);
+      203 |       expect.soft(m, `${url} มีเวลา UTC`).not.toBeNull();
+      204 |       if (m) expect.soft(Math.abs(Date.parse(m[0]) - Date.now()), `${url} เวลา UTC ห่างนาฬิกาเครื่องทดสอบ (ms)`).toBeLessThanOrEqual(120_000);
+        at check (/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:201:64)
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:211:5
+
+    Error: /results มี commit แบบสั้น (7–12 hex)
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  "hw-29a-9t631h · mock · unknown · 2026-12-20T01:44:51Z"
+
+      199 |       expect.soft(text, `${url} มี STUDENT_TAG`).toContain('hw-29a-9t631h');
+      200 |       expect.soft(text, `${url} มีโหมด mock`).toContain('mock');
+    > 201 |       expect.soft(text, `${url} มี commit แบบสั้น (7–12 hex)`).toMatch(/\b[0-9a-f]{7,12}\b/);
+          |                                                                ^
+      202 |       const m = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z/.exec(text);
+      203 |       expect.soft(m, `${url} มีเวลา UTC`).not.toBeNull();
+      204 |       if (m) expect.soft(Math.abs(Date.parse(m[0]) - Date.now()), `${url} เวลา UTC ห่างนาฬิกาเครื่องทดสอบ (ms)`).toBeLessThanOrEqual(120_000);
+        at check (/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:201:64)
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:214:5
+
+    Error: /report มี commit แบบสั้น (7–12 hex)
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  "hw-29a-9t631h · mock · unknown · 2026-12-20T01:44:52Z"
+
+      199 |       expect.soft(text, `${url} มี STUDENT_TAG`).toContain('hw-29a-9t631h');
+      200 |       expect.soft(text, `${url} มีโหมด mock`).toContain('mock');
+    > 201 |       expect.soft(text, `${url} มี commit แบบสั้น (7–12 hex)`).toMatch(/\b[0-9a-f]{7,12}\b/);
+          |                                                                ^
+      202 |       const m = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z/.exec(text);
+      203 |       expect.soft(m, `${url} มีเวลา UTC`).not.toBeNull();
+      204 |       if (m) expect.soft(Math.abs(Date.parse(m[0]) - Date.now()), `${url} เวลา UTC ห่างนาฬิกาเครื่องทดสอบ (ms)`).toBeLessThanOrEqual(120_000);
+        at check (/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:201:64)
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:215:5
+
+    Error: /telemetry มี commit แบบสั้น (7–12 hex)
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  "hw-29a-9t631h · mock · unknown · 2026-12-20T01:44:53Z"
+
+      199 |       expect.soft(text, `${url} มี STUDENT_TAG`).toContain('hw-29a-9t631h');
+      200 |       expect.soft(text, `${url} มีโหมด mock`).toContain('mock');
+    > 201 |       expect.soft(text, `${url} มี commit แบบสั้น (7–12 hex)`).toMatch(/\b[0-9a-f]{7,12}\b/);
+          |                                                                ^
+      202 |       const m = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z/.exec(text);
+      203 |       expect.soft(m, `${url} มีเวลา UTC`).not.toBeNull();
+      204 |       if (m) expect.soft(Math.abs(Date.parse(m[0]) - Date.now()), `${url} เวลา UTC ห่างนาฬิกาเครื่องทดสอบ (ms)`).toBeLessThanOrEqual(120_000);
+        at check (/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:201:64)
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:218:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: video-staff1-1 (video/webm) ─────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/attachments/video-staff1-1-37354dd00b8cae312082a9861c68d869de01a29a.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: video-reviewer1-2 (video/webm) ──────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/attachments/video-reviewer1-2-e9d26915cb645b8fa721c10c3b14fdb0c23ba5dc.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: video-admin1-3 (video/webm) ─────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/attachments/video-admin1-3-b0381de3e7a0fb12870e7c9fec1bc19a8c0465ce.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #8: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/error-context.md
+
+    attachment #10: trace (application/zip) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › tests/07-results-system.spec.ts:292:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUGMODE-1 ค่าเริ่มต้น BUG_MODE=0 และโหมด BUG_MODE=1 ถูกชุดทดสอบจับได้ (ส่วน ก) @g2 
+
+    Error: BUG_MODE ใน container web
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0"
+    Received: "1"
+
+      296 |     note('BUG_MODE', { envExample: exVal, container });
+      297 |     expect(exVal, 'BUG_MODE ใน app/.env.example').toBe('0');
+    > 298 |     expect(container, 'BUG_MODE ใน container web').toBe('0');
+          |                                                    ^
+      299 |
+      300 |     // ผลกลุ่ม 1 ของรอบนี้ด้วยข้อมูลสดหลัง reset ของข้อนี้เอง (22 ไฟล์ค่าขอบ) [D03-01]
+      301 |     const EXPECT: Record<string, string> = {
+        at /workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts:298:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--33759-1-ถูกชุดทดสอบจับได้-ส่วน-ก--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--33759-1-ถูกชุดทดสอบจับได้-ส่วน-ก--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--33759-1-ถูกชุดทดสอบจับได้-ส่วน-ก--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--33759-1-ถูกชุดทดสอบจับได้-ส่วน-ก--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/bughunt/artifacts/07-results-system-กลุ่ม-2--33759-1-ถูกชุดทดสอบจับได้-ส่วน-ก--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9 failed
+    [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-5 R1 T = 20 เท่ากับเส้น · a8_f6_s6.jpg (T 20 · N 6) → OK @g1 
+    [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-5 R4 T = 45 เท่ากับเส้น · a20_f19_s6.jpg (T 45 · N 6) → OK @g1 
+    [chromium] › tests/03-submit-g1-g3.spec.ts:92:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์ และ PNG ถูกรับ @g2 
+    [chromium] › tests/04-dispatcher-g4-g6.spec.ts:171:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-1 P + n = 199 และ 200 ถูกรับ · P นับทั้งระบบ @g2 
+    [chromium] › tests/04-dispatcher-g4-g6.spec.ts:190:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-2 P + n = 201 → HTTP 429 + Retry-After: 60 ไม่บันทึก @g2 
+    [chromium] › tests/04-dispatcher-g4-g6.spec.ts:217:3 › กลุ่ม 2 · 4.4–4.6 Dispatcher G4 · G5 · G6 › TC-G6-3 คิวเต็มแล้วชุดด่วนยังรับ · Retry-After ตามสูตร (P + n = 209 → 120) @g2 
+    [chromium] › tests/07-results-system.spec.ts:39:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-RES-1 300 แถวในหน้าเดียว ไม่แบ่งหน้า ใหม่อยู่บน @g2 
+    [chromium] › tests/07-results-system.spec.ts:189:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUILD-1 build-stamp ทุกหน้ามี 4 ส่วน @g2 
+    [chromium] › tests/07-results-system.spec.ts:292:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUGMODE-1 ค่าเริ่มต้น BUG_MODE=0 และโหมด BUG_MODE=1 ถูกชุดทดสอบจับได้ (ส่วน ก) @g2 
+  56 passed (6.2m)

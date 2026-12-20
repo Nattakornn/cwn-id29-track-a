@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# /tmp/rows <session> : พิมพ์ data-* ของ result-row ทั้งหมด
+S=$1
+/tmp/pw -s=$S goto http://127.0.0.1:3430/results >/dev/null
+sleep ${WAIT:-1}
+/tmp/pw -s=$S eval "() => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }" | sed -n '/### Result/,/### Ran/p' | sed '1d;$d' | sed 's/^"//;s/"$//;s/\\n/\n/g'

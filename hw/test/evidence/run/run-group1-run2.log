@@ -1,0 +1,28 @@
+# run 2 (ตรวจความนิ่ง) · npx playwright test --grep @g1 · 2026-12-19T18:06:00Z
+[global-setup] http://127.0.0.1:3430/api/health = ok · fixtures 28 ไฟล์ (ขนาด G2 ตรวจแล้ว)
+
+Running 20 tests using 1 worker
+
+  ✓   1 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-1 R1 T = 10 ต่ำกว่าเส้น · a3_f3_s3.jpg (T 9 · N 3) → ALERT @g1 (5.0s)
+  ✓   2 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-2 R1 T = 10 เท่ากับเส้น · a4_f3_s3.jpg (T 10 · N 3) → WARN @g1 (4.8s)
+  ✓   3 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-3 R1 T = 10 สูงกว่าเส้น · a5_f3_s3.jpg (T 11 · N 3) → WARN @g1 (4.9s)
+  ✓   4 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-4 R1 T = 20 ต่ำกว่าเส้น · a7_f6_s6.jpg (T 19 · N 6) → WARN @g1 (4.8s)
+  ✓   5 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-5 R1 T = 20 เท่ากับเส้น · a8_f6_s6.jpg (T 20 · N 6) → OK @g1 (4.8s)
+  ✓   6 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R1-6 R1 T = 20 สูงกว่าเส้น · a9_f6_s6.jpg (T 21 · N 6) → OK @g1 (4.8s)
+  ✓   7 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R2-1 R2 N = 0 · a12_f12_s0.jpg (T 24 · N 0) → ALERT @g1 (4.8s)
+  ✓   8 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-1 R3 N = 1 · a12_f12_s1.jpg (T 25 · N 1) → WARN @g1 (4.8s)
+  ✓   9 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-2 R3 N = 2 ต่ำกว่าเส้น N = 3 · a12_f12_s2.jpg (T 26 · N 2) → WARN @g1 (4.9s)
+  ✓  10 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-3 R3 N = 3 เท่ากับเส้น · a12_f12_s3.jpg (T 27 · N 3) → OK @g1 (4.8s)
+  ✓  11 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R3-4 R3 N = 4 สูงกว่าเส้น · a12_f12_s4.jpg (T 28 · N 4) → OK @g1 (4.9s)
+  ✓  12 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-1 R4 T = 0 · a0_f0_s0.jpg (T 0 · N 0) → INVALID @g1 (4.9s)
+  ✓  13 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-2 R4 T = 1 · a1_f0_s0.jpg (T 1 · N 0) → ALERT @g1 (4.8s)
+  ✓  14 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-3 R4 T = 2 · a1_f1_s0.jpg (T 2 · N 0) → ALERT @g1 (4.8s)
+  ✓  15 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-4 R4 T = 45 ต่ำกว่าเส้น · a20_f18_s6.jpg (T 44 · N 6) → OK @g1 (4.8s)
+  ✓  16 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-5 R4 T = 45 เท่ากับเส้น · a20_f19_s6.jpg (T 45 · N 6) → OK @g1 (4.7s)
+  ✓  17 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-R4-6 R4 T = 45 สูงกว่าเส้น · a20_f20_s6.jpg (T 46 · N 6) → INVALID @g1 (4.8s)
+  ✓  18 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-PRI-1 G7 R2 + R4 → INVALID ไม่ใช่ ALERT · a0_f0_s0_p.jpg (T 0 · N 0) → INVALID @g1 (4.8s)
+  ✓  19 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-PRI-2 G7 R3 + R4 → INVALID ไม่ใช่ WARN · a30_f15_s1.jpg (T 46 · N 1) → INVALID @g1 (4.8s)
+  ✓  20 [chromium] › tests/01-group1.spec.ts:61:5 › กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK › TC-MOCK-1 ชื่อไม่ตรงรูปแบบ → a8_f8_s8 และแสดงจำนวน 3 ยี่ห้อ · cooler.jpg (T 24 · N 8) → OK @g1 (4.8s)
+
+  20 passed (1.6m)
+# exit=0

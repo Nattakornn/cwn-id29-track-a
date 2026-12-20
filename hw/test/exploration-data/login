@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# /tmp/login <session> <user> [pass]
+S=$1; U=$2; P=${3:-Hw-test-pass}
+/tmp/pw -s=$S open --browser=chromium http://127.0.0.1:3430/login >/dev/null 2>&1 || /tmp/pw -s=$S goto http://127.0.0.1:3430/login >/dev/null
+/tmp/pw -s=$S fill "[data-testid=login-username]" "$U" >/dev/null
+/tmp/pw -s=$S fill "[data-testid=login-password]" "$P" >/dev/null
+/tmp/pw -s=$S click "[data-testid=login-submit]" >/dev/null
+sleep 1
+/tmp/pw -s=$S eval "() => location.pathname + ' | ' + document.querySelector('[data-testid=build-stamp]')?.innerText" | sed -n '/### Result/{n;p}'

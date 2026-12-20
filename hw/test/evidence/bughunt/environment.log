@@ -1,0 +1,8 @@
+2026-12-20T08:40:40+07:00
+BUG_MODE=1 AI_MODE=mock ENABLE_TEST_API=1 STUDENT_TAG=hw-29a-9t631h
+NAME                      IMAGE                   COMMAND                  SERVICE     CREATED              STATUS                    PORTS
+coolercheck-db-1          postgres:16             "docker-entrypoint.s…"   db          About a minute ago   Up 59 seconds (healthy)   5432/tcp
+coolercheck-mock-ai-0-1   coolercheck-mock-ai-0   "docker-entrypoint.s…"   mock-ai-0   About a minute ago   Up 59 seconds             8101/tcp
+coolercheck-mock-ai-1-1   coolercheck-mock-ai-1   "docker-entrypoint.s…"   mock-ai-1   About a minute ago   Up 59 seconds             8201/tcp
+coolercheck-nginx-1       nginx:1.27              "/docker-entrypoint.…"   nginx       About a minute ago   Up 59 seconds             80/tcp, 8080/tcp
+coolercheck-web-1         coolercheck-web         "docker-entrypoint.s…"   web         About a minute ago   Up 55 seconds             0.0.0.0:3430->3430/tcp, [::]:3430->3430/tcp

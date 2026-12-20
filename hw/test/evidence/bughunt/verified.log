@@ -1,0 +1,16 @@
+../test/e2e/tests/01-group1.spec.ts: OK
+../test/e2e/tests/02-auth-perm.spec.ts: OK
+../test/e2e/tests/03-submit-g1-g3.spec.ts: OK
+../test/e2e/tests/04-dispatcher-g4-g6.spec.ts: OK
+../test/e2e/tests/05-pri-mock.spec.ts: OK
+../test/e2e/tests/06-override-report.spec.ts: OK
+../test/e2e/tests/07-results-system.spec.ts: OK
+../test/e2e/tests/08-failover.spec.ts: OK
+../test/e2e/lib/env.ts: OK
+../test/e2e/lib/fixtures.ts: OK
+../test/e2e/lib/global-setup.ts: OK
+../test/e2e/lib/group2.ts: OK
+../test/e2e/lib/helpers.ts: OK
+../test/e2e/lib/test.ts: OK
+../test/e2e/playwright.config.ts: OK
+../test/evidence/run/results.json: OK

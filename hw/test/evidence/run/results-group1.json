@@ -1,0 +1,1907 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/coolercheck/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "--grep",
+      "@g1"
+    ],
+    "configFile": "/workspace/plans/coolercheck/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/coolercheck/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/coolercheck/test/e2e/lib/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/coolercheck/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/coolercheck/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/coolercheck/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/coolercheck/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/coolercheck/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/coolercheck/test/evidence/run/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-group1.spec.ts",
+      "file": "01-group1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม 1 · ข้อขั้นต่ำ R1–R4 · G7 · MOCK",
+          "file": "01-group1.spec.ts",
+          "line": 55,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R1-1 R1 T = 10 ต่ำกว่าเส้น · a3_f3_s3.jpg (T 9 · N 3) → ALERT",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R1 · V2",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a3_f3_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"2a3759ec11e566d7d394939b5722c506\",\"data-cola\":\"3\",\"data-fanta\":\"3\",\"data-sprite\":\"3\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 255
+                        },
+                        {
+                          "title": "2. submitUI [a3_f3_s3.jpg] → 201",
+                          "duration": 115
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2825
+                        },
+                        {
+                          "title": "4. assert row(a3_f3_s3.jpg)",
+                          "duration": 58
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:15.065Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R1 · V2",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a3_f3_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"2a3759ec11e566d7d394939b5722c506\",\"data-cola\":\"3\",\"data-fanta\":\"3\",\"data-sprite\":\"3\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-ddedc-f3-s3-jpg-T-9-·-N-3-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-58125bdbe7e9937f0a6e",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-2 R1 T = 10 เท่ากับเส้น · a4_f3_s3.jpg (T 10 · N 3) → WARN",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R1 · V2",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a4_f3_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"e9cbf7d850281e04053572f35b979e3c\",\"data-cola\":\"4\",\"data-fanta\":\"3\",\"data-sprite\":\"3\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 309
+                        },
+                        {
+                          "title": "2. submitUI [a4_f3_s3.jpg] → 201",
+                          "duration": 165
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2825
+                        },
+                        {
+                          "title": "4. assert row(a4_f3_s3.jpg)",
+                          "duration": 55
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:20.088Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R1 · V2",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a4_f3_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"e9cbf7d850281e04053572f35b979e3c\",\"data-cola\":\"4\",\"data-fanta\":\"3\",\"data-sprite\":\"3\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-25aa9-f3-s3-jpg-T-10-·-N-3-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-dc6f5061db738715c8b4",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-3 R1 T = 10 สูงกว่าเส้น · a5_f3_s3.jpg (T 11 · N 3) → WARN",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R1 · V2",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a5_f3_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"9d7adb8e42abceabc075d46f4d5b0d12\",\"data-cola\":\"5\",\"data-fanta\":\"3\",\"data-sprite\":\"3\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4926,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 259
+                        },
+                        {
+                          "title": "2. submitUI [a5_f3_s3.jpg] → 201",
+                          "duration": 104
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2814
+                        },
+                        {
+                          "title": "4. assert row(a5_f3_s3.jpg)",
+                          "duration": 76
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:25.153Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R1 · V2",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a5_f3_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"9d7adb8e42abceabc075d46f4d5b0d12\",\"data-cola\":\"5\",\"data-fanta\":\"3\",\"data-sprite\":\"3\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-6df36-f3-s3-jpg-T-11-·-N-3-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-67a4f88b1257aa710cc4",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-4 R1 T = 20 ต่ำกว่าเส้น · a7_f6_s6.jpg (T 19 · N 6) → WARN",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R1 · V2",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a7_f6_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"6249d1aa2e6ec63c1c1995150fbe8992\",\"data-cola\":\"7\",\"data-fanta\":\"6\",\"data-sprite\":\"6\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 199
+                        },
+                        {
+                          "title": "2. submitUI [a7_f6_s6.jpg] → 201",
+                          "duration": 107
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2831
+                        },
+                        {
+                          "title": "4. assert row(a7_f6_s6.jpg)",
+                          "duration": 53
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:30.083Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R1 · V2",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a7_f6_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"6249d1aa2e6ec63c1c1995150fbe8992\",\"data-cola\":\"7\",\"data-fanta\":\"6\",\"data-sprite\":\"6\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-09f3e-f6-s6-jpg-T-19-·-N-6-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-a33490e58c18bdc6c432",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-5 R1 T = 20 เท่ากับเส้น · a8_f6_s6.jpg (T 20 · N 6) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R1 · V2 · V1",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a8_f6_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"be4f0b4af3d0e6595e028ce43773f116\",\"data-cola\":\"8\",\"data-fanta\":\"6\",\"data-sprite\":\"6\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 257
+                        },
+                        {
+                          "title": "2. submitUI [a8_f6_s6.jpg] → 201",
+                          "duration": 127
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2817
+                        },
+                        {
+                          "title": "4. assert row(a8_f6_s6.jpg)",
+                          "duration": 46
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:34.929Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R1 · V2 · V1",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a8_f6_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"be4f0b4af3d0e6595e028ce43773f116\",\"data-cola\":\"8\",\"data-fanta\":\"6\",\"data-sprite\":\"6\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-6c6ad-8-f6-s6-jpg-T-20-·-N-6-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-926b4c9dde2a71835050",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-6 R1 T = 20 สูงกว่าเส้น · a9_f6_s6.jpg (T 21 · N 6) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R1 · V2",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a9_f6_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"f84d75aabe2ca96e4498375e61822437\",\"data-cola\":\"9\",\"data-fanta\":\"6\",\"data-sprite\":\"6\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4893,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 231
+                        },
+                        {
+                          "title": "2. submitUI [a9_f6_s6.jpg] → 201",
+                          "duration": 106
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2818
+                        },
+                        {
+                          "title": "4. assert row(a9_f6_s6.jpg)",
+                          "duration": 61
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:39.849Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R1 · V2",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a9_f6_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"f84d75aabe2ca96e4498375e61822437\",\"data-cola\":\"9\",\"data-fanta\":\"6\",\"data-sprite\":\"6\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-56b4c-9-f6-s6-jpg-T-21-·-N-6-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-aec8eafd072eed5fc50a",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-1 R2 N = 0 · a12_f12_s0.jpg (T 24 · N 0) → ALERT",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R2 · V3",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"6ddaeb5d7bb35eb6b7089142ea1a47e5\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"0\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4880,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 243
+                        },
+                        {
+                          "title": "2. submitUI [a12_f12_s0.jpg] → 201",
+                          "duration": 106
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2821
+                        },
+                        {
+                          "title": "4. assert row(a12_f12_s0.jpg)",
+                          "duration": 46
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:44.747Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R2 · V3",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"6ddaeb5d7bb35eb6b7089142ea1a47e5\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"0\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-2159e-2-s0-jpg-T-24-·-N-0-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-27e203312695ddbf9f80",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-1 R3 N = 1 · a12_f12_s1.jpg (T 25 · N 1) → WARN",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R3 · BR-R2 · V3 · V4",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s1.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"464c17037a41aeb603438f5ba93e9a3f\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"1\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4937,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 251
+                        },
+                        {
+                          "title": "2. submitUI [a12_f12_s1.jpg] → 201",
+                          "duration": 155
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2812
+                        },
+                        {
+                          "title": "4. assert row(a12_f12_s1.jpg)",
+                          "duration": 67
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:49.631Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R3 · BR-R2 · V3 · V4",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s1.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"464c17037a41aeb603438f5ba93e9a3f\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"1\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-95529-12-s1-jpg-T-25-·-N-1-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-e9a2882a837c79ec0c88",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-2 R3 N = 2 ต่ำกว่าเส้น N = 3 · a12_f12_s2.jpg (T 26 · N 2) → WARN",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R3 · V3 · V4",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s2.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"5aecd29f0ce08653b906afd3e5becaa5\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"2\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4880,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 211
+                        },
+                        {
+                          "title": "2. submitUI [a12_f12_s2.jpg] → 201",
+                          "duration": 102
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2834
+                        },
+                        {
+                          "title": "4. assert row(a12_f12_s2.jpg)",
+                          "duration": 66
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:54.571Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R3 · V3 · V4",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s2.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"WARN\",\"data-original-status\":\"WARN\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"5aecd29f0ce08653b906afd3e5becaa5\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"2\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-af234-12-s2-jpg-T-26-·-N-2-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-68c375ef746f48da16fa",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-3 R3 N = 3 เท่ากับเส้น · a12_f12_s3.jpg (T 27 · N 3) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R3 · V4",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"45b338737cab10bc2ee877c49fba1b52\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"3\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4898,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 262
+                        },
+                        {
+                          "title": "2. submitUI [a12_f12_s3.jpg] → 201",
+                          "duration": 104
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2817
+                        },
+                        {
+                          "title": "4. assert row(a12_f12_s3.jpg)",
+                          "duration": 51
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:04:59.454Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R3 · V4",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s3.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"45b338737cab10bc2ee877c49fba1b52\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"3\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-bb416--f12-s3-jpg-T-27-·-N-3-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-58001ab9a1602e72de6a",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-4 R3 N = 4 สูงกว่าเส้น · a12_f12_s4.jpg (T 28 · N 4) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R3 · V4",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s4.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"3bff960350f47bc4253c4cf1c3d68ad9\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"4\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4873,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 204
+                        },
+                        {
+                          "title": "2. submitUI [a12_f12_s4.jpg] → 201",
+                          "duration": 111
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2832
+                        },
+                        {
+                          "title": "4. assert row(a12_f12_s4.jpg)",
+                          "duration": 53
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:04.356Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R3 · V4",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a12_f12_s4.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"3bff960350f47bc4253c4cf1c3d68ad9\",\"data-cola\":\"12\",\"data-fanta\":\"12\",\"data-sprite\":\"4\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-c7b1b--f12-s4-jpg-T-28-·-N-4-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-50a04966afb8efa82560",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-1 R4 T = 0 · a0_f0_s0.jpg (T 0 · N 0) → INVALID",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R4 · BR-G7 · V5",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a0_f0_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"7a836eaa6d9f4a87e0d3ac3e47f14e22\",\"data-cola\":\"0\",\"data-fanta\":\"0\",\"data-sprite\":\"0\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4834,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 213
+                        },
+                        {
+                          "title": "2. submitUI [a0_f0_s0.jpg] → 201",
+                          "duration": 112
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2802
+                        },
+                        {
+                          "title": "4. assert row(a0_f0_s0.jpg)",
+                          "duration": 52
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:09.233Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R4 · BR-G7 · V5",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a0_f0_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"7a836eaa6d9f4a87e0d3ac3e47f14e22\",\"data-cola\":\"0\",\"data-fanta\":\"0\",\"data-sprite\":\"0\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-d4b9d--s0-jpg-T-0-·-N-0-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-3571e933d077c85248ad",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-2 R4 T = 1 · a1_f0_s0.jpg (T 1 · N 0) → ALERT",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R4 · BR-R1 · BR-R2 · V5",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a1_f0_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"06869371f9bf7ec4bf40924838958577\",\"data-cola\":\"1\",\"data-fanta\":\"0\",\"data-sprite\":\"0\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4894,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 229
+                        },
+                        {
+                          "title": "2. submitUI [a1_f0_s0.jpg] → 201",
+                          "duration": 112
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2839
+                        },
+                        {
+                          "title": "4. assert row(a1_f0_s0.jpg)",
+                          "duration": 56
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:14.071Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R4 · BR-R1 · BR-R2 · V5",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a1_f0_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"06869371f9bf7ec4bf40924838958577\",\"data-cola\":\"1\",\"data-fanta\":\"0\",\"data-sprite\":\"0\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-abb6a-f0-s0-jpg-T-1-·-N-0-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-958bcde55d35f32f9e3a",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-3 R4 T = 2 · a1_f1_s0.jpg (T 2 · N 0) → ALERT",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R4 · BR-R1 · BR-R2 · V5",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a1_f1_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"01f4247b9b2b08f6909d6194a5b81fd2\",\"data-cola\":\"1\",\"data-fanta\":\"1\",\"data-sprite\":\"0\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4810,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 191
+                        },
+                        {
+                          "title": "2. submitUI [a1_f1_s0.jpg] → 201",
+                          "duration": 93
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2838
+                        },
+                        {
+                          "title": "4. assert row(a1_f1_s0.jpg)",
+                          "duration": 52
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:18.970Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R4 · BR-R1 · BR-R2 · V5",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a1_f1_s0.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"ALERT\",\"data-original-status\":\"ALERT\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"01f4247b9b2b08f6909d6194a5b81fd2\",\"data-cola\":\"1\",\"data-fanta\":\"1\",\"data-sprite\":\"0\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-29af8-f1-s0-jpg-T-2-·-N-0-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-7564446a5e3cec290349",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-4 R4 T = 45 ต่ำกว่าเส้น · a20_f18_s6.jpg (T 44 · N 6) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R4 · V5",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a20_f18_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"8ab37bb2e454ccd7fba3551c0e2becb7\",\"data-cola\":\"20\",\"data-fanta\":\"18\",\"data-sprite\":\"6\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4794,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 194
+                        },
+                        {
+                          "title": "2. submitUI [a20_f18_s6.jpg] → 201",
+                          "duration": 96
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2807
+                        },
+                        {
+                          "title": "4. assert row(a20_f18_s6.jpg)",
+                          "duration": 52
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:23.783Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R4 · V5",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a20_f18_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"8ab37bb2e454ccd7fba3551c0e2becb7\",\"data-cola\":\"20\",\"data-fanta\":\"18\",\"data-sprite\":\"6\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-9edfe--f18-s6-jpg-T-44-·-N-6-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-8a64c92b65695f0ae25f",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-5 R4 T = 45 เท่ากับเส้น · a20_f19_s6.jpg (T 45 · N 6) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R4 · V5",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a20_f19_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"6cf06067e6329ba107dd5432711a136c\",\"data-cola\":\"20\",\"data-fanta\":\"19\",\"data-sprite\":\"6\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4820,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 197
+                        },
+                        {
+                          "title": "2. submitUI [a20_f19_s6.jpg] → 201",
+                          "duration": 109
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2811
+                        },
+                        {
+                          "title": "4. assert row(a20_f19_s6.jpg)",
+                          "duration": 44
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:28.580Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R4 · V5",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a20_f19_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"6cf06067e6329ba107dd5432711a136c\",\"data-cola\":\"20\",\"data-fanta\":\"19\",\"data-sprite\":\"6\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-f26bc--f19-s6-jpg-T-45-·-N-6-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-83fab5bd48213297778d",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-6 R4 T = 45 สูงกว่าเส้น · a20_f20_s6.jpg (T 46 · N 6) → INVALID",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-R4 · V5",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a20_f20_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"df07722383b8f3f666dac1e2e5c4496e\",\"data-cola\":\"20\",\"data-fanta\":\"20\",\"data-sprite\":\"6\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4814,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 213
+                        },
+                        {
+                          "title": "2. submitUI [a20_f20_s6.jpg] → 201",
+                          "duration": 101
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2810
+                        },
+                        {
+                          "title": "4. assert row(a20_f20_s6.jpg)",
+                          "duration": 46
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:33.403Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-R4 · V5",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a20_f20_s6.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"df07722383b8f3f666dac1e2e5c4496e\",\"data-cola\":\"20\",\"data-fanta\":\"20\",\"data-sprite\":\"6\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-70ea9-s6-jpg-T-46-·-N-6-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-99c529eca6e50878af0e",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-1 G7 R2 + R4 → INVALID ไม่ใช่ ALERT · a0_f0_s0_p.jpg (T 0 · N 0) → INVALID",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-G7 · V6",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a0_f0_s0_p.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"7e4f652e0f0150adcfb31c37a98d7e21\",\"data-cola\":\"0\",\"data-fanta\":\"0\",\"data-sprite\":\"0\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4776,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 194
+                        },
+                        {
+                          "title": "2. submitUI [a0_f0_s0_p.jpg] → 201",
+                          "duration": 96
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2801
+                        },
+                        {
+                          "title": "4. assert row(a0_f0_s0_p.jpg)",
+                          "duration": 38
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:38.220Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-G7 · V6",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a0_f0_s0_p.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"7e4f652e0f0150adcfb31c37a98d7e21\",\"data-cola\":\"0\",\"data-fanta\":\"0\",\"data-sprite\":\"0\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-39af8-0-p-jpg-T-0-·-N-0-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-f46a2ff75dfa8f82c0b6",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-2 G7 R3 + R4 → INVALID ไม่ใช่ WARN · a30_f15_s1.jpg (T 46 · N 1) → INVALID",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-06 · BR-G7 · V6",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a30_f15_s1.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"4754b197b23bc13c14cf3f8e146cabd5\",\"data-cola\":\"30\",\"data-fanta\":\"15\",\"data-sprite\":\"1\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4829,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 213
+                        },
+                        {
+                          "title": "2. submitUI [a30_f15_s1.jpg] → 201",
+                          "duration": 91
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2821
+                        },
+                        {
+                          "title": "4. assert row(a30_f15_s1.jpg)",
+                          "duration": 54
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:42.999Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-06 · BR-G7 · V6",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"a30_f15_s1.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"INVALID\",\"data-original-status\":\"INVALID\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.4:8101\",\"data-request-id\":\"4754b197b23bc13c14cf3f8e146cabd5\",\"data-cola\":\"30\",\"data-fanta\":\"15\",\"data-sprite\":\"1\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-23ad6-s1-jpg-T-46-·-N-1-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-b6f02681c4a77ffbf8a8",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-1 ชื่อไม่ตรงรูปแบบ → a8_f8_s8 และแสดงจำนวน 3 ยี่ห้อ · cooler.jpg (T 24 · N 8) → OK",
+              "ok": true,
+              "tags": [
+                "g1"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-14 · FR-06 · BR-R1",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                        "line": 61,
+                        "column": 5
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"cooler.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"5fc0d12754a8d822e1662c63f41520e0\",\"data-cola\":\"8\",\"data-fanta\":\"8\",\"data-sprite\":\"8\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4833,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. login staff1",
+                          "duration": 183
+                        },
+                        {
+                          "title": "2. submitUI [cooler.jpg] → 201",
+                          "duration": 89
+                        },
+                        {
+                          "title": "3. /results → waitFinal (≤ 60 วินาที)",
+                          "duration": 2828
+                        },
+                        {
+                          "title": "4. assert row(cooler.jpg)",
+                          "duration": 81
+                        }
+                      ],
+                      "startTime": "2026-12-19T18:05:47.832Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-14 · FR-06 · BR-R1",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/01-group1.spec.ts",
+                            "line": 61,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "row",
+                          "description": "{\"data-testid\":\"result-row\",\"data-id\":\"1\",\"data-item\":\"cooler.jpg\",\"data-unit\":\"U1\",\"data-urgent\":\"false\",\"data-status\":\"OK\",\"data-original-status\":\"OK\",\"data-seq\":\"1\",\"data-attempts\":\"1\",\"data-upstream\":\"172.20.0.3:8201\",\"data-request-id\":\"5fc0d12754a8d822e1662c63f41520e0\",\"data-cola\":\"8\",\"data-fanta\":\"8\",\"data-sprite\":\"8\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/01-group1-กลุ่ม-1-·-ข้อขั้-0b10e--cooler-jpg-T-24-·-N-8-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81ff43ffc11fa8e718b5-289d1e69bf553fb8a752",
+              "file": "01-group1.spec.ts",
+              "line": 61,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T18:04:13.779Z",
+    "duration": 98954.368,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

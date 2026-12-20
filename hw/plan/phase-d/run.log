@@ -1,0 +1,89 @@
+▶ run coolercheck-d-20261220-003206 · run directory /workspace/.agent-team/coolercheck-d-20261220-003206
+· บัญชีที่อนุญาต: cyolo1, yolo1, yolo2
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo1=พร้อม@00:31:39, yolo1=พร้อม@00:31:38, yolo2=พร้อม@00:31:37
+· แผน: D01→yolo1, D02→yolo1, D03→cyolo1, D04→yolo1, D05→yolo1, D06→yolo2, D07→yolo1, D08→cyolo1
+▶ D01 → yolo1 (opus/high)
+✔ D01 ← yolo1 940.3s in=144 out=54733 
+▶ D02 → yolo1 (opus/high)
+✔ D02 ← yolo1 363.0s in=32 out=46217 
+▶ D03 → cyolo1 (gpt-6.3-astra/medium)
+✔ D03 ← cyolo1 103.2s in=355550 out=3637 
+▶ D04 → yolo1 (sonnet/medium)
+⏸ yolo1 หยุดรับงานใหม่: โควตา 80% ≥ เกณฑ์ 80%
+↪ ย้ายงาน D05: yolo1 → yolo2 (บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%)
+↪ ย้ายงาน D07: yolo1 → yolo2 (บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%)
+✔ D04 ← yolo1 101.5s in=14 out=16663 
+▶ D05 → yolo2 (opus/xhigh)
+⏸ yolo2 หยุดรับงานใหม่: โควตา 89% ≥ เกณฑ์ 80%
+↪ ย้ายงาน D06: yolo2 → None (บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%)
+↪ ย้ายงาน D07: yolo2 → None (บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%)
+✔ D05 ← yolo2 700.3s in=80 out=53692 
+✘ D06: ไม่มีบัญชีที่พร้อมสำหรับ yolo (kind=None)
+⛔ D07 ถูกบล็อกเพราะ D06
+⛔ D08 ถูกบล็อกเพราะ D07
+
+## สรุป run coolercheck-d-20261220-003206
+run directory: /workspace/.agent-team/coolercheck-d-20261220-003206
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| D01 | yolo1 | opus/high | 940.3 | 144 | 54733 | ok |
+| D02 | yolo1 | opus/high | 363.0 | 32 | 46217 | ok |
+| D03 | cyolo1 | gpt-6.3-astra/medium | 103.3 | 355550 | 3637 | ok |
+| D04 | yolo1 | sonnet/medium | 101.5 | 14 | 16663 | ok |
+| D05 | yolo2 | opus/xhigh | 700.3 | 80 | 53692 | ok |
+| D06 | - | - | 0 | 0 | 0 | failed: ไม่มีบัญชีที่พร้อมสำหรับ yolo (kind=None) |
+| D07 | - | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ D06 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| D08 | cyolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ D07 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| D05 | yolo1 | yolo2 | บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80% | 00:57:20 |
+| D07 | yolo1 | yolo2 | บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80% | 00:57:20 |
+| D06 | yolo2 |  | บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80% | 01:09:01 |
+| D07 | yolo2 |  | บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80% | 01:09:01 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 29% · week 26% (ข้อมูล 2026-12-20 00:28) |
+| yolo1 | session 92% · week 16% (ข้อมูล 2026-12-20 01:03) |
+| yolo2 | session 89% · week 12% (ข้อมูล 2026-12-20 01:09) |
+▶ resume coolercheck-d-20261220-003206: รันใหม่เฉพาะ D06, D07, D08 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo1, yolo1, yolo2
+▶ D06 → yolo2 (opus/xhigh)
+✔ D06 ← yolo2 2007.2s in=144 out=114387 
+▶ D07 → yolo1 (opus/high)
+✔ D07 ← yolo1 300.1s in=70 out=26340 
+▶ D08 → cyolo1 (gpt-6.3-astra/high)
+✔ D08 ← cyolo1 466.1s in=1284325 out=7372 
+
+## สรุป run coolercheck-d-20261220-003206
+run directory: /workspace/.agent-team/coolercheck-d-20261220-003206
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| D01 | yolo1 | opus/high | 940.3 | 144 | 54733 | ok |
+| D02 | yolo1 | opus/high | 363.0 | 32 | 46217 | ok |
+| D03 | cyolo1 | gpt-6.3-astra/medium | 103.3 | 355550 | 3637 | ok |
+| D04 | yolo1 | sonnet/medium | 101.5 | 14 | 16663 | ok |
+| D05 | yolo2 | opus/xhigh | 700.3 | 80 | 53692 | ok |
+| D06 | yolo2 | opus/xhigh | 2007.2 | 144 | 114387 | ok |
+| D07 | yolo1 | opus/high | 300.2 | 70 | 26340 | ok |
+| D08 | cyolo1 | gpt-6.3-astra/high | 466.1 | 1284325 | 7372 | ok |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| D05 | yolo1 | yolo2 | บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80% | 00:57:20 |
+| D07 | yolo1 | yolo2 | บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80% | 00:57:20 |
+| D06 | yolo2 |  | บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80% | 01:09:01 |
+| D07 | yolo2 |  | บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80% | 01:09:01 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 0% · week 0% (ข้อมูล 2026-12-20 08:00) |
+| yolo1 | session 16% · week 18% (ข้อมูล 2026-12-20 08:46) |
+| yolo2 | session 75% · week 21% (ข้อมูล 2026-12-20 08:43) |

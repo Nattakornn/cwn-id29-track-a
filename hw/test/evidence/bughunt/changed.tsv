@@ -1,0 +1,8 @@
+TC	group	BUG_MODE=0	BUG_MODE=1	spec	first_error_mode_1
+TC-R1-5	g1	passed	failed	01-group1.spec.ts	"Error: data-status expect(locator).toHaveAttribute(expected) failed Locator: locator('[data-testid=""result-row""][data-item=""a8_f6_s6.jpg""]') Expected: ""OK"" Received: ""WARN"" Timeout: 10000ms"
+TC-R4-5	g1	passed	failed	01-group1.spec.ts	"Error: data-status expect(locator).toHaveAttribute(expected) failed Locator: locator('[data-testid=""result-row""][data-item=""a20_f19_s6.jpg""]') Expected: ""OK"" Received: ""INVALID"" Timeout: 10000ms"
+TC-G6-1	g2	passed	failed	04-dispatcher-g4-g6.spec.ts	Error: POST /api/submit (1 ไฟล์) → 429 expect(received).toBe(expected) // Object.is equality Expected: 201 Received: 429
+TC-G6-2	g2	passed	failed	04-dispatcher-g4-g6.spec.ts	"Error: submitAPI 20 ไฟล์ → 429 {""error"":""คิวเต็ม ลองใหม่ใน 60 วินาที"",""rule"":""G6"",""retryAfter"":60} expect(received).toBe(expected) // Object.is equality Expected: 201 Received: 429"
+TC-G6-3	g2	passed	failed	04-dispatcher-g4-g6.spec.ts	"Error: submitAPI 20 ไฟล์ → 429 {""error"":""คิวเต็ม ลองใหม่ใน 60 วินาที"",""rule"":""G6"",""retryAfter"":60} expect(received).toBe(expected) // Object.is equality Expected: 201 Received: 429"
+TC-RES-1	g2	passed	failed	07-results-system.spec.ts	"Error: submitAPI 30 ไฟล์ → 429 {""error"":""คิวเต็ม ลองใหม่ใน 60 วินาที"",""rule"":""G6"",""retryAfter"":60} expect(received).toBe(expected) // Object.is equality Expected: 201 Received: 429"
+TC-BUGMODE-1	g2	passed	failed	07-results-system.spec.ts	"Error: BUG_MODE ใน container web expect(received).toBe(expected) // Object.is equality Expected: ""0"" Received: ""1"""

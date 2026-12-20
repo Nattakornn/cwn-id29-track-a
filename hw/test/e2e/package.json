@@ -1,0 +1,17 @@
+{
+  "name": "coolercheck-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CoolerCheck · ระยะ D · Playwright E2E (โหมดจำลอง) · hw-29a-9t631h",
+  "scripts": {
+    "test": "playwright test",
+    "test:g1": "playwright test --grep @g1",
+    "test:g2": "playwright test --grep @g2",
+    "fixtures": "node --experimental-strip-types lib/make-fixtures.ts",
+    "report": "playwright show-report ../evidence/run/html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.10.0"
+  }
+}

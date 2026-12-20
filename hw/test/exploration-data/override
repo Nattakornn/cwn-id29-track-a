@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# /tmp/override <session> <item filename> <status> <reason>
+S=$1; IT=$2; ST=$3; R=$4
+/tmp/pw -s=$S goto http://127.0.0.1:3430/results >/dev/null
+/tmp/pw -s=$S click "[data-testid=result-row][data-item='$IT'] [data-testid=override-open]" >/dev/null
+/tmp/pw -s=$S select "[data-testid=override-status]" "$ST" >/dev/null
+/tmp/pw -s=$S fill "[data-testid=override-reason]" "$R" >/dev/null
+/tmp/pw -s=$S click "[data-testid=override-submit]" >/dev/null
+sleep 1
+/tmp/pw -s=$S eval "() => { const e=document.querySelector('[data-testid=override-error]'); const d=document.querySelector('dialog[open],[role=dialog]'); const r=document.querySelector(\"[data-testid=result-row][data-item='$IT']\"); return 'dialogOpen='+!!d+' error='+(e&&e.offsetParent!==null?e.innerText:(e?.innerText||''))+' | row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }" | sed -n '/### Result/{n;p}'

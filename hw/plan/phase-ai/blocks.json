@@ -1,0 +1,56 @@
+{
+ "name": "coolercheck-ai",
+ "goal": "เติมสคริปต์ฝั่ง AI ที่ยังขาดของ CoolerCheck (แทร็ก A · hw-29a-9t631h · nonce 9t631h0a49mu · SEED 912017764) ในโฟลเดอร์ app เดิม ให้รันระยะ M · C บนเครื่องเช่า 2 GPU ได้ครบ",
+ "blocks": [
+  {
+   "id": "F1",
+   "title": "เติม ai/train: prepare_data · rules.py · pick_threshold · requirements · README",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 3,
+   "timeout": 1800,
+   "output": "ai/train/prepare_data.py",
+   "done": "ai/train/prepare_data.py ดาวน์โหลด roboflow-100/soda-bottles รุ่น 4 (ROBOFLOW_API_KEY จาก env) ใช้ train 1,547 · val 486 ไม่ใช้ test เขียน RESULTS_DIR/train/split.json (id+sha256) · DATA-CARD.md (จำนวน+การกระจายคลาส+สัญญาอนุญาต) · data.yaml ที่ train.py อ่านได้ (ดู find_data_yaml/load_dataset/check_split ใน train.py ให้ตรง) · ai/common/__init__.py + ai/common/rules.py (count_answer ตาม conf_threshold · cola รวม coca-cola · evaluate R1–R4+G7 ตรงกับ web/lib/rules.ts ทุกค่าขอบใน TEST-DATA.md · status_agreement ตาม problem.md) + ai/common/test_rules.py ผ่าน · ai/train/pick_threshold.py เลือก conf_threshold 0.10–0.90 ทีละ 0.05 ที่ status_agreement บน val สูงสุด แล้วเขียนค่าลง train-config.json · ai/train/requirements.txt (ultralytics roboflow ฯลฯ) · ai/train/README.md ลำดับคำสั่ง setup→train→pick_threshold",
+   "detail": "อ่าน /workspace/coolercheck/ref/problem.md หัวข้อ 2,3,5,6 · /workspace/coolercheck/ref/docs/TEST-DATA.md · web/lib/rules.ts · ai/train/train.py (ห้ามแก้ logic เทรน) · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง"
+  },
+  {
+   "id": "F2",
+   "title": "เติม ai/serve: start_c1/2/3 · stop_all · nginx.conf · nginx_c1/c2 · README",
+   "size": "M",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "timeout": 1800,
+   "output": "ai/serve/start_c3.sh",
+   "done": "ai/serve/start_c1.sh (1 process GPU0 :8101 MAX_BATCH=1) start_c2.sh (1 process GPU0 :8101 micro-batching) start_c3.sh (4 process ต่อ GPU: GPU0 8101-8104 · GPU1 8201-8204) stop_all.sh · ทุก start รอ /health ทุกพอร์ต · nginx.conf (c3) nginx_c1.conf nginx_c2.conf ตาม /workspace/coolercheck/ref/docs/DESIGN.md 5.4 (log_format hw · access/error log ที่ /root/hw/results/serving/ · include /etc/nginx/hw_api_key.conf ที่ไม่ commit · upstream 127.0.0.1 · max_fails=1 fail_timeout=30s · proxy_next_upstream error timeout) · switch_config.sh <c1|c2|c3> คัดลอก conf แล้ว nginx -s reload ไม่ลบล็อก · ai/serve/make_api_key_conf.sh สร้าง hw_api_key.conf จาก env AI_API_KEY · ai/serve/requirements.txt · ai/serve/README.md",
+   "detail": "อ่าน ai/serve/server.py (env ที่ใช้ · พอร์ต · MAX_BATCH) และ /workspace/coolercheck/ref/README-final.md การวัด Serving + รูปแบบล็อก NGINX · uvicorn 1 worker ต่อพอร์ต · log ของ server ลง /root/hw/results/serving/server_<port>.log · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง"
+  },
+  {
+   "id": "F3",
+   "title": "เติม ai/eval + failover + summarize",
+   "size": "L",
+   "depends_on": [
+    "F1"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "timeout": 2400,
+   "output": "ai/eval/eval_hidden.py",
+   "done": "ai/eval/eval_val.py → RESULTS_DIR/train/val_predictions.jsonl (baseline+trained · มี truth) · ai/eval/eval_hidden.py → RESULTS_DIR/quality/baseline_predictions.jsonl และ predictions.jsonl ตาม schema ใน README-final (ORDER จาก nonce · 4 คำขอพร้อมกัน · 1 คำขอต่อรายการ · ผ่าน http://127.0.0.1:8080 เท่านั้น · บันทึก request_id/upstream จาก header) · ai/eval/compute_metrics.py คิด status_agreement และ wape จาก predictions + manifest/เฉลย · ai/loadgen/failover.py (N_f · 90 วินาที · หยุดพอร์ต 82xx ที่วินาที 30 · failover_timeline.json) · ai/loadgen/summarize.py → RESULTS_DIR/serving/summary.json ตามนิยาม hw_checker (ใช้ level_stats ของ loadgen.py ได้) · ai/loadgen/test_summarize.py ผ่าน",
+   "detail": "อ่าน /workspace/coolercheck/ref/README-final.md การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบของไฟล์ผล · schema ของ predictions.jsonl · ai/loadgen/loadgen.py (ใช้ compute_order/prepare_bodies ซ้ำ) · ai/common/rules.py ของ F1 · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง"
+  },
+  {
+   "id": "F4",
+   "title": "เติม gpu_agent + dashboard server/หน้า + backcheck",
+   "size": "M",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "timeout": 1800,
+   "output": "dashboard/server.mjs",
+   "done": "ai/gpu_agent.py (127.0.0.1:9100 · JSON: nvidia-smi ทุก GPU · train-log/val-log ล่าสุด · ความคืบหน้า eval จากไฟล์ predictions · phase จาก ~/hw/PHASE · sha สั้นของ ~/evidence) · dashboard/server.mjs (พอร์ต 9200 ส่ง index.html + proxy /agent ไป localhost:9100 ผ่าน SSH tunnel + เสิร์ฟภาพ Vast ล่าสุด) · dashboard/index.html 1280x720 4 ช่องตาม README-final ขั้นที่ 4 (มุมจอ UTC nonce sha phase) · dashboard/backcheck.mjs (Playwright · storage state จาก --state · เบลออีเมล ยอดเงิน API key · Billing → Instances ≤ 60 วินาที · มุมจอ UTC + nonce · mp4 1280x720) · dashboard/package.json · dashboard/README.md ลำดับคำสั่ง (ssh -L 9100 · node server.mjs · node capture.mjs ...) · ปรับ capture.mjs เท่าที่จำเป็นให้เข้ากัน",
+   "detail": "อ่าน dashboard/capture.mjs ก่อน (ห้ามเขียนใหม่ทั้งไฟล์) · /workspace/coolercheck/ref/README-final.md ระบบหลักฐาน ขั้นที่ 4 และ 7 · ค่าลับ/พาธทั้งหมดรับจาก argument หรือ env · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง"
+  }
+ ]
+}

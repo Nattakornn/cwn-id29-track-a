@@ -1,0 +1,7 @@
+results.json run {'startTime': '2026-12-20T01:25:39.272Z', 'duration': 377398.752, 'expected': 63, 'skipped': 0, 'unexpected': 2, 'flaky': 0}
+results.json bughunt {'startTime': '2026-12-20T01:39:47.717Z', 'duration': 370321.60400000005, 'expected': 56, 'skipped': 0, 'unexpected': 9, 'flaky': 0}
+g1 passed failed 2
+g1 passed passed 18
+g2 failed failed 2
+g2 passed failed 5
+g2 passed passed 38

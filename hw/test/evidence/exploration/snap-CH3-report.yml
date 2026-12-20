@@ -1,0 +1,53 @@
+- generic [active] [ref=f31e1]:
+  - main [ref=f31e2]:
+    - generic [ref=f31e3]:
+      - strong [ref=f31e5]: CoolerCheck
+      - navigation [ref=f31e6]:
+        - link "ผลตรวจ" [ref=f31e7] [cursor=pointer]:
+          - /url: /results
+        - link "รายงานรายวัน" [ref=f31e8] [cursor=pointer]:
+          - /url: ""
+        - generic [ref=f31e9]: reviewer1 · ผู้ตรวจทาน
+        - link "ออกจากระบบ" [ref=f31e10] [cursor=pointer]:
+          - /url: /logout
+    - generic [ref=f31e11]:
+      - heading "รายงานรายวัน" [level=1] [ref=f31e12]
+      - generic [ref=f31e13]:
+        - generic [ref=f31e14]:
+          - text: วันที่รับภาพ (เวลาไทย)
+          - textbox "วันที่รับภาพ (เวลาไทย)" [ref=f31e15]: 2026-12-20
+        - link "ดาวน์โหลด CSV" [ref=f31e16] [cursor=pointer]:
+          - /url: /api/report/csv?date=2026-12-20
+      - table [ref=f31e17]:
+        - rowgroup [ref=f31e18]:
+          - row [ref=f31e19]:
+            - columnheader "เขต" [ref=f31e20]
+            - columnheader "ทั้งหมด" [ref=f31e21]
+            - columnheader "OK" [ref=f31e22]
+            - columnheader "WARN" [ref=f31e23]
+            - columnheader "ALERT" [ref=f31e24]
+            - columnheader "INVALID" [ref=f31e25]
+            - columnheader "ERROR" [ref=f31e26]
+            - columnheader "อัตราปกติ (%)" [ref=f31e27]
+        - rowgroup [ref=f31e28]:
+          - row [ref=f31e29]:
+            - cell "U1" [ref=f31e30]
+            - cell "6" [ref=f31e31]
+            - cell "3" [ref=f31e32]
+            - cell "1" [ref=f31e33]
+            - cell "1" [ref=f31e34]
+            - cell "1" [ref=f31e35]
+            - cell "0" [ref=f31e36]
+            - cell "60.0" [ref=f31e37]
+          - row [ref=f31e38]:
+            - cell "U2" [ref=f31e39]
+            - cell "16" [ref=f31e40]
+            - cell "1" [ref=f31e41]
+            - cell "14" [ref=f31e42]
+            - cell "1" [ref=f31e43]
+            - cell "0" [ref=f31e44]
+            - cell "0" [ref=f31e45]
+            - cell "6.3" [ref=f31e46]
+      - paragraph [ref=f31e47]: อัตราปกติคิดจาก OK, WARN และ ALERT เท่านั้น แถวสีแดงมีอัตราปกติต่ำกว่า 60%
+    - generic [ref=f31e48]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:41:52Z
+  - alert [ref=f31e49]

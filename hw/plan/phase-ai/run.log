@@ -1,0 +1,29 @@
+▶ run coolercheck-ai-20261219-214436 · run directory /workspace/.agent-team/coolercheck-ai-20261219-214436
+· บัญชีที่อนุญาต: yolo1, yolo2, cyolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: yolo1=พร้อม@21:44:17, yolo2=พร้อม@21:44:17, cyolo1=พร้อม@21:44:20
+· แผน: F1→yolo2, F2→cyolo1, F4→cyolo1, F3→yolo1
+▶ F2 → cyolo1 (gpt-6.3-astra/high)
+▶ F4 → cyolo1 (gpt-6.3-astra/medium)
+▶ F1 → yolo2 (opus/high)
+✔ F4 ← cyolo1 236.8s in=445712 out=8880 
+✔ F2 ← cyolo1 297.9s in=1096950 out=10323 
+✔ F1 ← yolo2 547.8s in=76 out=60882 
+▶ F3 → yolo1 (opus/high)
+✔ F3 ← yolo1 672.3s in=82 out=77755 
+
+## สรุป run coolercheck-ai-20261219-214436
+run directory: /workspace/.agent-team/coolercheck-ai-20261219-214436
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| F1 | yolo2 | opus/high | 547.8 | 76 | 60882 | ok |
+| F2 | cyolo1 | gpt-6.3-astra/high | 297.9 | 1096950 | 10323 | ok |
+| F4 | cyolo1 | gpt-6.3-astra/medium | 236.8 | 445712 | 8880 | ok |
+| F3 | yolo1 | opus/high | 672.3 | 82 | 77755 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 1% · week 16% (ข้อมูล 2026-12-19 08:00) |
+| yolo1 | session 22% · week 10% (ข้อมูล 2026-12-19 22:05) |
+| yolo2 | session 32% · week 4% (ข้อมูล 2026-12-19 21:53) |

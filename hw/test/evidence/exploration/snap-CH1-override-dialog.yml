@@ -1,0 +1,91 @@
+- generic [ref=f7e1]:
+  - main [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - link [ref=f7e4] [cursor=pointer]:
+        - /url: ""
+        - img "CoolerCheck" [ref=f7e5]
+        - strong [ref=f7e6]: CoolerCheck
+      - navigation [ref=f7e7]:
+        - link "ผลตรวจ" [ref=f7e8] [cursor=pointer]:
+          - /url: ""
+        - link "รายงานรายวัน" [ref=f7e9] [cursor=pointer]:
+          - /url: /report
+      - generic [ref=f7e10]:
+        - text: reviewer1 (ผู้ตรวจทาน · ทุกเขต) ·
+        - link "ออกจากระบบ" [ref=f7e11] [cursor=pointer]:
+          - /url: /logout
+    - heading "ผลการตรวจตู้แช่" [level=1] [ref=f7e12]
+    - paragraph [ref=f7e13]: ทั้งหมด 2 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 00:35:33)
+    - generic [ref=f7e14]:
+      - generic [ref=f7e15]: OK · ปกติ
+      - generic [ref=f7e16]: WARN · เฝ้าระวัง
+      - generic [ref=f7e17]: ALERT · แจ้งเตือน
+      - generic [ref=f7e18]: INVALID · ภาพใช้ไม่ได้
+      - generic [ref=f7e19]: ERROR · ประมวลผลไม่สำเร็จ
+    - table [ref=f7e21]:
+      - rowgroup [ref=f7e22]:
+        - row [ref=f7e23]:
+          - columnheader "ไฟล์ภาพ" [ref=f7e24]
+          - columnheader "เขต" [ref=f7e25]
+          - columnheader "สถานะ" [ref=f7e26]
+          - columnheader "cola" [ref=f7e27]
+          - columnheader "fanta" [ref=f7e28]
+          - columnheader "sprite" [ref=f7e29]
+          - columnheader "ลำดับหยิบ" [ref=f7e30]
+          - columnheader "ครั้งที่ส่ง" [ref=f7e31]
+          - columnheader "upstream" [ref=f7e32]
+          - columnheader "เวลารับ (ไทย)" [ref=f7e33]
+          - columnheader "แก้ผล" [ref=f7e34]
+      - rowgroup [ref=f7e35]:
+        - row [ref=f7e36]:
+          - cell "a12_f12_s0_u2only.jpg" [ref=f7e37]
+          - cell "U2 เขตใต้" [ref=f7e38]:
+            - text: U2
+            - generic [ref=f7e39]: เขตใต้
+          - cell "ALERT · แจ้งเตือน" [ref=f7e40]
+          - cell "12" [ref=f7e42]
+          - cell "12" [ref=f7e43]
+          - cell "0" [ref=f7e44]
+          - cell "2" [ref=f7e45]
+          - cell "1" [ref=f7e46]
+          - cell "172.20.0.3:8201" [ref=f7e47]
+          - cell "20/12/69 00:34:43" [ref=f7e48]
+          - cell [ref=f7e49]:
+            - button "แก้ผล" [ref=f7e50] [cursor=pointer]
+        - row [ref=f7e51]:
+          - cell "a9_f7_s5_u1only.jpg" [ref=f7e52]
+          - cell "U1 เขตเหนือ" [ref=f7e53]:
+            - text: U1
+            - generic [ref=f7e54]: เขตเหนือ
+          - cell "OK · ปกติ" [ref=f7e55]
+          - cell "9" [ref=f7e57]
+          - cell "7" [ref=f7e58]
+          - cell "5" [ref=f7e59]
+          - cell "1" [ref=f7e60]
+          - cell "1" [ref=f7e61]
+          - cell "172.20.0.4:8101" [ref=f7e62]
+          - cell "20/12/69 00:34:33" [ref=f7e63]
+          - cell [ref=f7e64]:
+            - button "แก้ผล" [ref=f7e65] [cursor=pointer]
+    - dialog "แก้ผลการตรวจ" [ref=f7e68]:
+      - generic [ref=f7e69]:
+        - heading "แก้ผลการตรวจ" [level=2] [ref=f7e70]
+        - paragraph [ref=f7e71]:
+          - text: ไฟล์
+          - code [ref=f7e72]: a12_f12_s0_u2only.jpg
+          - text: · สถานะปัจจุบัน
+          - strong [ref=f7e73]: ALERT
+        - generic [ref=f7e74]: สถานะใหม่
+        - combobox "สถานะใหม่" [ref=f7e75]:
+          - option "OK · ปกติ"
+          - option "WARN · เฝ้าระวัง"
+          - option "ALERT · แจ้งเตือน" [selected]
+          - option "INVALID · ภาพใช้ไม่ได้"
+        - generic [ref=f7e76]: เหตุผล
+        - textbox "เหตุผล" [active] [ref=f7e77]:
+          - /placeholder: ระบุเหตุผลในการแก้ผล
+        - generic [ref=f7e78]:
+          - button "ยกเลิก" [ref=f7e79] [cursor=pointer]
+          - button "บันทึกการแก้ผล" [ref=f7e80] [cursor=pointer]
+    - generic [ref=f7e66]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:35:33Z
+  - alert [ref=f7e67]

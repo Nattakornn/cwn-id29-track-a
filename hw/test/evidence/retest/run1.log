@@ -1,0 +1,6 @@
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/03-submit-g1-g3.spec.ts:92:3 › กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน › TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์ และ PNG ถูกรับ @g2 (6.5s)
+  ✓  2 [chromium] › tests/07-results-system.spec.ts:189:3 › กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ › TC-BUILD-1 build-stamp ทุกหน้ามี 4 ส่วน @g2 (7.8s)
+
+  2 passed (17.8s)

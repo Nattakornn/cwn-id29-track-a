@@ -1,0 +1,441 @@
+{
+ "run_id": "coolercheck-d-20261220-003206",
+ "mode": "run",
+ "goal": "ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif",
+ "created": "2026-12-20T00:32:06+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "D01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D01",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D01 (1 ใน 8 บล็อก): Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli\nรายละเอียดงาน: เปิดระบบโหมดจำลองตามเป้าหมายรวม · ใช้ playwright-cli (npx -y @playwright/cli@latest หรือ npm i -g @playwright/cli แล้ว playwright-cli open/goto/snapshot/click/fill/screenshot; ถ้าติดตั้งไม่ได้ให้ใช้ npx playwright และบันทึกเหตุผล) สำรวจเว็บจริงทีละ Charter · บันทึกสิ่งที่พบรวมถึงข้อสงสัยที่อาจเป็นบั๊ก เพื่อให้ D02 เขียน Test Case · ภาพหน้าจอเก็บใน test/evidence/exploration/ · ห้ามแก้ app/\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/EXPLORATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/CHARTERS.md มี Charter ≥ 4 ใบ (รูปแบบ Explore <พื้นที่> with <เครื่องมือ/ข้อมูล> to discover <ความเสี่ยง> · ระยะเวลา · บัญชีที่ใช้) ครอบคลุมอย่างน้อย: สิทธิ์และการมองเห็นตามบทบาท · การส่งงานและค่าขอบ/ขนาดไฟล์/คิว · ผลตรวจ แก้ผล และรายงาน CSV · telemetry/การกระจายงาน/ลองซ้ำ · test/EXPLORATION.md มีบันทึกการสำรวจของทุก Charter ที่เขียน 'ผลที่คาด' ก่อน 'ผลที่พบ' ทุกข้อ พร้อมคำสั่ง playwright-cli ที่ใช้จริง และภาพหน้าจอใน test/evidence/exploration/\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-20T00:32:09+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "เขียน `test/CHARTERS.md` (Charter 4 ใบ) และ `test/EXPLORATION.md` แล้ว พร้อมภาพหน้าจอ 31 ภาพ ไฟล์ CSV และล็อกคำสั่ง playwright-cli ที่รันจริง 438 คำสั่งใน `test/evidence/exploration/` ทุกข้อเขียน \"ผลที่คาด\" ก่อน \"ผลที่พบ\" จึง**ผ่านเกณฑ์เสร็จ** ใน `BUG_MODE=0` ไม่พบจุดที่ขัดกติกา R1–R4 และ G1–G12 แต่มีข้อสงสัย S1–S8 ส่งต่อให้ D02 (ข้อหลักคือ build-stamp แสดง commit เป็น `unknown` และหน้าเว็บไม่แสดงผู้แก้ผลและเวลาที่แก้) ไม่ได้แก้ไฟล์ใน app/ ระบบยังเปิดอยู่ และ reset ข้อมูลแล้ว",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D01.md",
+   "ended": "2026-12-20T00:47:50+07:00",
+   "duration_s": 940.3,
+   "review": null
+  },
+  "D02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D02",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D02 (1 ใน 8 บล็อก): Test Plan ≥ 30 Test Case + Traceability + Exit Criteria\nรายละเอียดงาน: อ่าน test/CHARTERS.md · test/EXPLORATION.md · REQUIREMENTS.md · TEST-DATA.md · problem.md หัวข้อ 9 · README-final หัวข้อเว็บโหมดจำลองและหมวด V · เขียนให้ D05/D06 แปลงเป็น Playwright ได้ตรง ๆ (ระบุ data-testid · ชื่อไฟล์ภาพทดสอบตาม TEST-DATA.md เช่น a12_f12_s0.jpg · บัญชีที่ใช้ · API ทดสอบที่ต้องเรียก) · แบ่งกลุ่ม Test Case เป็น กลุ่ม 1 (กติกา/ค่าขอบ/MOCK = ข้อขั้นต่ำ) และ กลุ่ม 2 (ที่เหลือ) ให้ชัด\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/TEST-PLAN.md มี Test Case รหัส TC-… อย่างน้อย 34 ข้อ · มี Test Case ขั้นต่ำของ problem.md หัวข้อ 9 ครบทั้ง 20 ข้อด้วยรหัสเดิม (TC-R1-1..6 · TC-R2-1 · TC-R3-1..4 · TC-R4-1..6 · TC-PRI-1 · TC-PRI-2 · TC-MOCK-1) · Test Case ที่ครอบคลุมสิ่งที่หมวด V ของ README-final ตรวจ (สิทธิ์ · ขนาดชุด/ไฟล์ · คิว 429 · ลำดับหยิบ data-seq · ลองซ้ำ · failover · แก้ผล · รายงาน CSV · telemetry · build-stamp) · แต่ละข้อมี: รหัส · FR/BR ที่อ้าง · เงื่อนไขก่อน · ขั้นตอน · ข้อมูลทดสอบ · ผลที่คาดหวัง (ตรวจได้ด้วย data-testid) · ตาราง Traceability ที่ทุก FR และทุก BR ใน REQUIREMENTS.md มี Test Case ≥ 1 ข้อ · Exit Criteria เป็นเงื่อนไขตัวเลข ≥ 2 ข้อ (เช่น ผ่าน ≥ 95 % · ข้อขั้นต่ำผ่าน 100 % · ไม่มีบั๊กความรุนแรงสูงค้าง)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/EXPLORATION.md (ผลของ D01: Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T00:47:50+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ฉันเขียน `/workspace/plans/coolercheck/test/TEST-PLAN.md` แล้ว และผ่านเกณฑ์เสร็จทุกข้อ: มี Test Case 65 ข้อ แบ่งเป็นกลุ่ม 1 ซึ่งเป็นข้อขั้นต่ำครบ 20 รหัสเดิม และกลุ่ม 2 อีก 45 ข้อ ตาราง Traceability ครอบคลุม FR 17/17 และ BR 16/16 พร้อมตารางเทียบหมวด V1–V17 และ Exit Criteria ที่เป็นตัวเลข 9 ข้อ การนับจำนวนและความครอบคลุมตรวจด้วยสคริปต์ในไฟล์แล้ว ส่วนแผนยังไม่ได้รันกับเว็บ",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D02.md",
+   "ended": "2026-12-20T00:53:53+07:00",
+   "duration_s": 363.0,
+   "review": null
+  },
+  "D03": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D03",
+    "depends_on": [
+     "D02"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 1500,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D03 (1 ใน 8 บล็อก): ตรวจไขว้ Test Plan โดย CLI อีกค่าย\nรายละเอียดงาน: อ่าน test/TEST-PLAN.md เทียบกับ problem.md หัวข้อ 9 · REQUIREMENTS.md · TEST-DATA.md · README-final หมวด V · ห้ามแก้ TEST-PLAN.md เอง (ให้ D04 แก้) · เขียนเป็นภาษาไทย\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/PLAN-REVIEW.md บรรทัดแรก ๆ ระบุผู้ตรวจ = บัญชี cyolo1 · CLI codex (ต่างค่ายจากผู้เขียน Test Plan = claude) · ตารางข้อค้นพบ: รหัส · ความรุนแรง (สูง/กลาง/ต่ำ) · Test Case/หัวข้อที่เกี่ยว · ปัญหา · ข้อเสนอแก้ · คอลัมน์ 'ผลการแก้' เว้นว่างไว้ให้บล็อกถัดไปเติม · ตรวจอย่างน้อย: ข้อขั้นต่ำหัวข้อ 9 ครบไหม · FR/BR ใดไม่มี Test Case · ผลที่คาดหวังตรงกับ TEST-DATA.md/REQUIREMENTS.md ไหม · Exit Criteria เป็นตัวเลขไหม · Test Case ใดตรวจไม่ได้อัตโนมัติ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/TEST-PLAN.md (ผลของ D02: Test Plan ≥ 30 Test Case + Traceability + Exit Criteria)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D02"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-20T00:53:54+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/coolercheck/test/PLAN-REVIEW.md` แล้ว ผ่านเกณฑ์ D03 พบ 12 ประเด็น ระดับสูง 5 ประเด็น เว้นช่องผลการแก้ให้ D04 แล้ว",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D03.md",
+   "ended": "2026-12-20T00:55:37+07:00",
+   "duration_s": 103.3,
+   "review": null
+  },
+  "D04": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D04",
+    "depends_on": [
+     "D03"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D04 (1 ใน 8 บล็อก): แก้ Test Plan ตามข้อรุนแรงสูงของผู้ตรวจ\nรายละเอียดงาน: แก้ทั้ง test/TEST-PLAN.md และเติมคอลัมน์ผลการแก้ใน test/PLAN-REVIEW.md (ห้ามแก้ข้อค้นพบหรือชื่อผู้ตรวจของ D03)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกข้อความรุนแรง 'สูง' ใน test/PLAN-REVIEW.md มีคอลัมน์ 'ผลการแก้' ระบุสิ่งที่แก้ใน TEST-PLAN.md (หรือเหตุผลที่ไม่แก้) · ข้อกลาง/ต่ำแก้ตามเหมาะสม · TEST-PLAN.md ยังมี ≥ 34 Test Case และข้อขั้นต่ำครบ · ท้าย TEST-PLAN.md มีหัวข้อ 'ประวัติการแก้' อ้างรหัสข้อค้นพบ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/PLAN-REVIEW.md (ผลของ D03: ตรวจไขว้ Test Plan โดย CLI อีกค่าย)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D03"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T00:55:38+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "แก้เสร็จแล้ว ผ่านเกณฑ์ครบ ผมเขียนสองไฟล์:\n- `/workspace/plans/coolercheck/test/TEST-PLAN.md` ยังมี 65 Test Case (กลุ่ม 1 = 20 ข้อ ครบ) และเพิ่มหัวข้อ `## 11. ประวัติการแก้` ที่อ้าง D03-01 ถึง D03-12\n- `/workspace/plans/coolercheck/test/PLAN-REVIEW.md` เติมคอลัมน์ \"ผลการแก้\" ครบ 12 ข้อ รวมข้อระดับสูง D03-01 ถึง D03-05 โดยไม่แตะข้อค้นพบหรือชื่อผู้ตรวจ\n\nยังไม่ได้ทำ: ข้อที่ต้องแยกไปรันนอก E2E (ขอบเวลา G5/G9 และการปิด `ENABLE_TEST_API`) แผนแค่ระบุไว้ใน §8 ว่าเป็นความเสี่ยงคงเหลือ",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D04.md",
+   "ended": "2026-12-20T00:57:20+07:00",
+   "duration_s": 101.5,
+   "review": null
+  },
+  "D05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "D05",
+    "depends_on": [
+     "D04"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D05 (1 ใน 8 บล็อก): Playwright: โครงโปรเจกต์ + กลุ่ม 1 (ข้อขั้นต่ำ) รันผ่าน\nรายละเอียดงาน: ติดตั้งด้วย cd test/e2e && npm i && npx playwright install --with-deps chromium · ทำงานกับเว็บผ่าน UI (data-testid) เป็นหลัก ใช้ /api/test/* เฉพาะเตรียมสถานะ · ข้อที่ไม่ผ่านห้ามแก้ให้ผ่านโดยเปลี่ยนผลที่คาดหวัง ให้บันทึกไว้ใน test/evidence/run/notes-group1.md ว่าน่าจะเป็น เว็บผิด/แผนผิด/สคริปต์ผิด เพราะอะไร\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/e2e/playwright.config.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e/ มี package.json (@playwright/test) · playwright.config.ts (baseURL จาก env BASE_URL ค่าปริยาย http://127.0.0.1:3430 · workers 1 · video: 'on' ขนาด 960x540 · reporter list + json ไปที่ test/evidence/run/results.json) · helpers (login ตามบทบาท · reset ผ่าน /api/test/reset · สร้างภาพทดสอบตามชื่อไฟล์ใน TEST-DATA.md · รอผลจนสถานะสิ้นสุด) · spec ของ Test Case กลุ่ม 1 ทุกข้อ (ชื่อ test ขึ้นต้นด้วยรหัส TC เช่น 'TC-R1-1 …' 1 test ต่อ 1 รหัส) · รัน npx playwright test กับระบบโหมดจำลองแล้วบันทึกผลจริงใน test/evidence/run/ · เขียน test/e2e/README.md วิธีรัน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/TEST-PLAN.md (ผลของ D04: แก้ Test Plan ตามข้อรุนแรงสูงของผู้ตรวจ)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D04"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T00:57:21+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "xhigh",
+   "value": "D05 is finished and meets every done criterion. All 20 group‑1 Test Cases passed against the simulation system (BUG_MODE=0), and a second run gave the same result, so none are flaky.\n\nWhat I wrote:\n- **Project setup:** `test/e2e/package.json` (@playwright/test 1.66.1) and `test/e2e/playwright.config.ts`. The config takes the URL from `BASE_URL` (default `http://127.0.0.1:3430`), runs 1 worker, records video `'on'` at 960×540, and reports to `list` plus json at `test/evidence/run/results.json`.\n- **Helpers:** `test/e2e/lib/{env,fixtures,global-setup,helpers,test}.ts`.\n  - Login by role.\n  - Reset through `/api/test/reset`.\n  - Real test images built with ffmpeg from the filenames in `TEST-DATA.md`.\n  - Waiting until each row reaches a final status.\n  - Every other helper listed in TEST-PLAN §2.1, plus an `as(user)` fixture that opens a separate, recorded session per account.\n\n  I also ran the group‑2 helpers once in a throwaway test (deleted afterwards) and they returned what the plan expects.\n- **Specs:** `test/e2e/tests/01-group1.spec.ts` has 20 tests, one per TC code, each title starting with the code and tagged `@g1`.\n- **Run results** in `test/evidence/run/`: `results.json` (copied to `results-group1.json`), `results-group1-run2.json`, the two run logs, `notes-group1.md`, and `videos-group1.tsv` (maps each TC to its video). The videos are 6.6–6.8 seconds each, in `test/e2e/test-results/`.\n- **Run instructions:** `test/e2e/README.md`.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D05.md",
+   "ended": "2026-12-20T01:09:01+07:00",
+   "duration_s": 700.3,
+   "review": null
+  },
+  "D06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "D06",
+    "depends_on": [
+     "D05"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D06 (1 ใน 8 บล็อก): Playwright: กลุ่ม 2 (Test Case ที่เหลือทั้งหมด) + รันทั้งชุด\nรายละเอียดงาน: ใช้โครงและ helper ของ D05 (แก้ได้เฉพาะจุดเชื่อม) · Test Case ที่ต้องหยุด service (failover) ใช้ docker compose -p coolercheck stop mock-ai-1 แล้ว start คืน · บันทึกข้อสังเกตของข้อที่ไม่ผ่านใน test/evidence/run/notes-group2.md\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/evidence/run/results.json (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): มี spec ครบทุกรหัส TC ใน test/TEST-PLAN.md (นับรหัสใน TEST-PLAN.md เทียบกับชื่อ test ได้ 1:1 และเขียนผลการเทียบใน test/evidence/run/coverage.txt) · รันทั้งชุดครั้งเดียวกับระบบโหมดจำลอง BUG_MODE=0 ที่เปิดใหม่ (down -v แล้ว up) · test/evidence/run/results.json เป็นผลรันจริงของทั้งชุด · วิดีโอของทุก test อยู่ใน test/e2e/test-results/\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/e2e/playwright.config.ts (ผลของ D05: Playwright: โครงโปรเจกต์ + กลุ่ม 1 (ข้อขั้นต่ำ) รันผ่าน)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D05"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T08:00:39+07:00",
+   "value": "D06 is done and meets every done criterion. All 65 TC codes in TEST-PLAN.md match test titles 1:1, and the one full run on a freshly rebuilt `BUG_MODE=0` system passed 63 and failed 2. Both failures are web defects.\n\n**What I wrote:**\n- `test/evidence/run/results.json`: the real result of the whole-suite run. Its log is `run-full.log`.\n- `test/evidence/run/coverage.txt`: the 65/65 match, with each TC's result.\n- `test/evidence/run/notes-group2.md`: cause and evidence for each failure.\n- `test/evidence/run/videos-full.tsv`: maps each TC to its videos for D07.\n- Seven new spec files in `test/e2e/tests/` (`02-auth-perm` through `08-failover`).\n- Helpers in `test/e2e/lib/group2.ts` (D05's helpers are unchanged), plus `test/e2e/tools/{coverage,summarize}.mjs` and a new section 7 in the e2e README.\n- Videos for all 65 tests in `test/e2e/test-results/`, each 19 seconds or shorter.\n\n**The two failures:**\n- **TC-G2-1 (web bug, high):** a valid batch of 5,242,880 + 5,242,879 bytes + a PNG gets 400 \"อ่านข้อมูลที่ส่งมาไม่ได้\". The web log says `Request body exceeded 10MB for /api/submit`: the Next.js middleware cuts request bodies at 10 MB. With curl, each 5 MB file alone gets 201, but both together get 400. So this blocks the V7 part of EC-3.\n- **TC-BUILD-1 (web config, medium):** every page's `build-stamp` shows commit `unknown`, because `GIT_COMMIT` is empty (S1). Its other three parts pass.\n\n**What else changed:**\n- **TC-TEL-2 wait time:** a trial run failed because nginx skips `:8201` for 10 s after a failure, and the plan's \"health + 5 s\" was shorter than that. The script now waits until that window has passed; the expected result is the same.\n- **TC-G9-5:** the run was at 08:29 Bangkok time, so it could not prove the report uses the Bangkok timezone.\n- **TC-BUGMODE-1:** I ran it before the failover file so failover tests stay last (TEST-PLAN §8). It covers part (ก) only; part (ข) belongs to D08.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D06.md",
+   "ended": "2026-12-20T08:34:06+07:00",
+   "duration_s": 2007.2,
+   "review": null,
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "xhigh"
+  },
+  "D07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D07",
+    "depends_on": [
+     "D06"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D07 (1 ใน 8 บล็อก): GIF ทุก Test Case + TEST-REPORT.md\nรายละเอียดงาน: แปลงวิดีโอด้วย ffmpeg -i video.webm -vf \"fps=10,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none\" (ถ้าเกิน 20 วินาทีให้ตัดช่วงที่สำคัญหรือเร่งด้วย setpts และระบุใน TEST-REPORT) · ถ้าเกิน 3 MB ลด max_colors/fps\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): evidence/gif/TC-<รหัส>.gif ครบทุก Test Case (10 fps · กว้าง 960 · ≤ 3 MB · ≤ 20 วินาที ตรวจด้วย ffprobe แล้วเขียนตารางขนาด/ความยาวใน test/evidence/run/gif-check.txt) · test/TEST-REPORT.md: สรุปจำนวนผ่าน/ไม่ผ่าน · ตารางรายข้อทุก TC (รหัส · ผล · เวลา · ลิงก์ GIF) ตรงกับ results.json · ทุกข้อที่ไม่ผ่านจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมเหตุผล หรือระบุว่าผ่านทุกข้อ · เทียบกับ Exit Criteria ใน TEST-PLAN.md เป็นตัวเลข\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/evidence/run/results.json (ผลของ D06: Playwright: กลุ่ม 2 (Test Case ที่เหลือทั้งหมด) + รันทั้งชุด)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D06"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-20T08:39:07+07:00",
+   "value": "I wrote `test/TEST-REPORT.md`, `test/evidence/run/gif-check.txt` and 65 GIFs in `evidence/gif/TC-<รหัส>.gif`, and all of D07's done criteria are met. ffprobe shows every GIF passes: 65/65 at 10 fps, 960 px wide, at most 2.51 MB and at most 19.6 s. The report table matches `results.json` (63 passed / 2 failed), and both failures are \"เว็บผิด\" (TC-G2-1 high, TC-BUILD-1 medium).\n\nThe project's exit criteria are not met yet: 5 pass, EC-3 and EC-4 fail because of TC-G2-1, EC-8 is incomplete, and EC-9 is waiting for D08. EC-8 is incomplete because I didn't re-run the two failing TCs. Another Playwright test was running, and a re-run would reset the system's data.",
+   "started": "2026-12-20T08:34:06+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D07.md",
+   "duration_s": 300.2,
+   "review": null
+  },
+  "D08": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D08",
+    "depends_on": [
+     "D07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ CoolerCheck (ข้อ 10 · แทร็ก A · เลขผู้สอบ 29 · STUDENT_TAG=hw-29a-9t631h) · โฟลเดอร์ฐาน /workspace/plans/coolercheck มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/coolercheck/test/ และ /workspace/plans/coolercheck/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/coolercheck/app && (test -f .env || cp .env.example .env) && WEB_PORT=3430 docker compose -p coolercheck up -d --build แล้วรอ http://127.0.0.1:3430/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/coolercheck/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/coolercheck/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 20 ข้อ) · /workspace/coolercheck/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D08 (1 ใน 8 บล็อก): BUG-HUNT: รันทั้งชุดกับ BUG_MODE=1\nรายละเอียดงาน: ห้ามแก้ spec หรือผลรันหลังเปิด BUGS-SECRET.md · ห้ามคัดลอกเนื้อหา BUGS-SECRET.md ทั้งไฟล์ลงใน test/ (อ้างเฉพาะรหัสบั๊กและสรุปสั้น)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/test/BUG-HUNT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck)\nเกณฑ์เสร็จ (ต้องตรวจได้): เปิดระบบใหม่ด้วย BUG_MODE=1 (down -v แล้ว BUG_MODE=1 WEB_PORT=3430 docker compose -p coolercheck up -d --build) · รันชุด Playwright เดิมทั้งชุดโดยไม่แก้ spec · เก็บผลใน test/evidence/bughunt/ (results.json · รายการ TC ที่ผลต่างจากรอบ BUG_MODE=0 · log) · หลังรันเสร็จจึงเปิด /workspace/plans/coolercheck/secret/BUGS-SECRET.md เพื่อเทียบ · test/BUG-HUNT.md ระบุว่าจับได้กี่ข้อจาก 3 พร้อมรหัส Test Case ที่จับได้แต่ละข้อ (ตรงกับ test/evidence/bughunt/) · ข้อที่จับไม่ได้มีสาเหตุและ Test Case ที่ควรเพิ่ม · จบแล้วคืนระบบเป็น BUG_MODE=0\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/test/TEST-REPORT.md (ผลของ D07: GIF ทุก Test Case + TEST-REPORT.md)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/coolercheck/test และ /workspace/plans/coolercheck/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D07"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-20T08:46:53+07:00",
+   "value": "เขียน `test/BUG-HUNT.md` และเก็บหลักฐานใน `test/evidence/bughunt/` ครบตามเกณฑ์ D08 แล้ว",
+   "started": "2026-12-20T08:39:07+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-d-20261220-003206/out/D08.md",
+   "duration_s": 466.1,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 7.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-20T08:00:21+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 300,
+     "resets": "2026-12-20 13:00"
+    },
+    "secondary": {
+     "used_percent": 0.0,
+     "window_minutes": 10080,
+     "resets": "2026-12-27 08:00"
+    },
+    "session_pct": 0,
+    "week_pct": 0,
+    "plan": "plus"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 5.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T08:00:35+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "",
+    "week_pct": 17,
+    "week_resets": "Dec 25, 12pm (Asia/Bangkok)"
+   },
+   "stop_reason": null,
+   "unusable": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-20T08:00:37+07:00",
+    "source": "/usage",
+    "session_pct": 5,
+    "session_resets": "Dec 20, 1pm (Asia/Bangkok)",
+    "week_pct": 14,
+    "week_resets": "Dec 26, 8pm (Asia/Bangkok)"
+   },
+   "stop_reason": null,
+   "unusable": null
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "D05",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T00:57:20+07:00"
+  },
+  {
+   "node": "D07",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T00:57:20+07:00"
+  },
+  {
+   "node": "D06",
+   "from": "yolo2",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:09:01+07:00"
+  },
+  {
+   "node": "D07",
+   "from": "yolo2",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:09:01+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo1",
+   "reason": "โควตา 80% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T00:57:20+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "D05",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-20T00:57:20+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "D07",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 80% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-20T00:57:20+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "account": "yolo2",
+   "reason": "โควตา 89% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:09:01+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "D06",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-20T01:09:01+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "D07",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-20T01:09:01+07:00",
+   "event": "worker_switch"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

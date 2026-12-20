@@ -46,3 +46,47 @@ python3 $S report coolercheck
 ```
 
 ผลที่ได้: `plan/` (blocks · PLAN · dag · gantt-plan · whatif · REPORT · gantt-actual · compare) · `agent-team/` (board · state · ledger) · `app/` (โค้ดทั้งระบบ + `TEST.md`)
+
+## M1–M4 · C1–C5 · เทรน วัดผล และ Serving บน GPU (2026-12-19)
+
+**เครื่องมือ:** Claude Code (Claude Opus 5.5) บนเครื่องเรา คุมเครื่อง Vast.ai ผ่าน SSH · ทีม AI `yolo1` · `yolo2` · `cyolo1` เติมโค้ดใต้ `app/ai/` และ `app/dashboard/` ก่อนเช่าเครื่อง
+
+```text
+ทำต่อให้เรียบร้อย เสร็จแล้วค่อยบอกผม
+```
+
+```bash
+python3 $S plan coolercheck-ai --blocks blocks.json --accounts yolo1,yolo2,cyolo1   # บล็อก F1–F4 · plan/phase-ai/
+python3 $S export coolercheck-ai && python3 $S run coolercheck-ai --detach                  # run_id coolercheck-ai-20261219-214436
+```
+
+การเช่าเครื่องและรันบนเครื่อง (setup → train → eval → serve → load → failover → teardown) Claude Code สั่งตาม README ขั้นที่ 1–7 ทีละช่วง โดยใช้สคริปต์ใน `app/ai/` · ผลที่ได้: `results/train/` · `results/quality/` · `results/serving/` · `results/deploy/E2E.md` · `evidence/gif/gpu-*.gif` · branch `evidence-live`
+
+## D1–D5 · Verification โหมดจำลอง (2026-12-20)
+
+**เครื่องมือ:** ทีม AI 3 บัญชี (Claude `yolo1` · `yolo2` และ Codex `cyolo1` สำหรับ D03 ตรวจไขว้ต่างค่าย และ D08) · พรอมต์ของแต่ละบล็อกอยู่ใน [plan/phase-d/blocks.json](plan/phase-d/blocks.json)
+
+```text
+ทำไปเรื่อยๆ จนกว่าจะเสร็จ ไม่ต้องถามอีก
+```
+
+```bash
+python3 $S plan coolercheck-d --blocks blocks.json --accounts yolo1,yolo2,cyolo1    # บล็อก D01–D08 · plan/phase-d/
+python3 $S export coolercheck-d && python3 $S run coolercheck-d --detach                    # run_id coolercheck-d-20261220-003206
+python3 $T run --resume coolercheck-d-20261220-003206 --workers yolo1,yolo2,cyolo1  # 20 ธ.ค. 08:00 หลังโควตา yolo รีเซ็ต
+python3 $S report coolercheck-d
+```
+
+`docs/BUGS-SECRET.md` ถูกย้ายออกจากโฟลเดอร์ที่ทีมอ่านได้ตลอด D01–D07 และเปิดหลังเขียนผล D08 แล้วเท่านั้น · ผลที่ได้: `test/` · `evidence/gif/TC-*.gif` · `plan/phase-d/` · `agent-team/runs/`
+
+## E1–E3 · ปิดงาน (2026-12-20)
+
+**เครื่องมือ:** Claude Code (Claude Opus 5.5) บนเครื่องเรา
+
+```text
+ทำต่อ จนเสร็จ
+```
+
+- E1: ลบเครื่อง · `instances_empty.txt` · อัด `vast_backcheck.mp4` (เบลออีเมลและยอดเงินอื่น) · export `vast_billing.csv` · `results/cost.md`
+- รันซ้ำข้อที่ไม่ผ่านของ TEST-REPORT หลังแก้ แล้วรัน regression ทั้งชุด (TEST-REPORT หัวข้อรันซ้ำ)
+- E3: `DELIVERY.md` · tag และ Release `hw-final`

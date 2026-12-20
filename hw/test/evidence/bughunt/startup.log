@@ -1,0 +1,175 @@
+2026-12-20T08:39:39+07:00
+docker compose -p coolercheck down -v
+ Container coolercheck-web-1 Stopping 
+ Container coolercheck-web-1 Stopped 
+ Container coolercheck-web-1 Removing 
+ Container coolercheck-web-1 Removed 
+ Container coolercheck-nginx-1 Stopping 
+ Container coolercheck-db-1 Stopping 
+ Container coolercheck-db-1 Stopped 
+ Container coolercheck-db-1 Removing 
+ Container coolercheck-db-1 Removed 
+ Container coolercheck-nginx-1 Stopped 
+ Container coolercheck-nginx-1 Removing 
+ Container coolercheck-nginx-1 Removed 
+ Container coolercheck-mock-ai-0-1 Stopping 
+ Container coolercheck-mock-ai-1-1 Stopping 
+ Container coolercheck-mock-ai-0-1 Stopped 
+ Container coolercheck-mock-ai-0-1 Removing 
+ Container coolercheck-mock-ai-0-1 Removed 
+ Container coolercheck-mock-ai-1-1 Stopped 
+ Container coolercheck-mock-ai-1-1 Removing 
+ Container coolercheck-mock-ai-1-1 Removed 
+ Network coolercheck_default Removing 
+ Volume coolercheck_pgdata Removing 
+ Volume coolercheck_uploads Removing 
+ Volume coolercheck_pgdata Removed 
+ Volume coolercheck_uploads Removed 
+ Network coolercheck_default Removed 
+BUG_MODE=1 WEB_PORT=3430 docker compose -p coolercheck up -d --build
+ Image coolercheck-mock-ai-1 Building 
+ Image coolercheck-web Building 
+ Image coolercheck-mock-ai-0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.45kB done
+#1 DONE 0.0s
+
+#2 [mock-ai-0 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 151B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 542B done
+#3 DONE 0.0s
+
+#4 [mock-ai-0 internal] load metadata for docker.io/library/node:20-alpine
+#4 DONE 0.0s
+
+#5 [mock-ai-1 internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [web internal] load .dockerignore
+#6 transferring context: 93B done
+#6 DONE 0.0s
+
+#7 [mock-ai-0 internal] load build context
+#7 transferring context: 5.43kB done
+#7 DONE 0.0s
+
+#8 [mock-ai-0 1/3] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#8 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#8 DONE 0.0s
+
+#9 [mock-ai-1 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [mock-ai-1 3/3] COPY package.json server.js ./
+#10 CACHED
+
+#11 [mock-ai-1] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:e48b2777f153b0d9b130a538b9451200e89a463e978e1fbb11b737d320c43aab
+#11 exporting manifest sha256:e48b2777f153b0d9b130a538b9451200e89a463e978e1fbb11b737d320c43aab done
+#11 exporting config sha256:3ed92dcc7bcba62a1b3292b900348e6726768c8ed735e7f4287235f56a95b568 done
+#11 exporting attestation manifest sha256:21cfe64cbb09c8a075dec73d9b6a891d28a23ce2b5fd3e4d2dbbca266a5b3f1f done
+#11 exporting manifest list sha256:3abef96bb9017146e892e40eeb6b9d077a42b7ad830533dd4f6c114203cfc91b done
+#11 naming to docker.io/library/coolercheck-mock-ai-1:latest done
+#11 unpacking to docker.io/library/coolercheck-mock-ai-1:latest done
+#11 DONE 0.1s
+
+#12 [web internal] load build context
+#12 transferring context: 1.29MB 0.0s done
+#12 DONE 0.0s
+
+#13 [web 6/7] RUN npm run build
+#13 CACHED
+
+#14 [web 3/7] COPY package.json package-lock.json* ./
+#14 CACHED
+
+#15 [web 4/7] RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install; fi
+#15 CACHED
+
+#16 [web 5/7] COPY . .
+#16 CACHED
+
+#9 [web 2/3] WORKDIR /app
+#9 CACHED
+
+#17 [web 7/7] RUN mkdir -p /data/uploads
+#17 CACHED
+
+#18 [mock-ai-0] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:e4b2d0418b7194dd5f7e7b56eb00362fba58508eb8f6f6b5e7e6a70c3ac42350 done
+#18 exporting config sha256:ae9bf4d7bb6906221f23d6a869f51544edfcd230b6258ade50b5e7b22ccfac5c done
+#18 exporting attestation manifest sha256:f3fb2a5eab33e7367a4fe3848e2b1a84e19eaa52ebe133c68af7c6939be027c4 0.0s done
+#18 exporting manifest list sha256:0364985c966cdd2d780d60811befa6620e9cdac29ef5fe3c0690477dfe5cefca done
+#18 naming to docker.io/library/coolercheck-mock-ai-0:latest done
+#18 unpacking to docker.io/library/coolercheck-mock-ai-0:latest done
+#18 DONE 0.1s
+
+#19 [web] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:128d403a54844339e95378e076fcd72f7e60ac2774db0a8fc620634feaebb892 done
+#19 exporting config sha256:887812c9e3d3b1dacce0f5f8e3b1e78c61296b508f5fc8835ff2ee93b72aff2f done
+#19 exporting attestation manifest sha256:ae0ca9b25b07c8d6e04bf4351920bea78e460b72c56aae27e623a38ce3c9baff done
+#19 exporting manifest list sha256:21ae81275def2aa150289d9ea4049c226b6783ee93ce324b20bebf19da14c5d4 done
+#19 naming to docker.io/library/coolercheck-web:latest done
+#19 unpacking to docker.io/library/coolercheck-web:latest done
+#19 DONE 0.0s
+
+#20 [mock-ai-0] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [mock-ai-1] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [web] resolving provenance for metadata file
+#22 DONE 0.0s
+ Image coolercheck-web Built 
+ Image coolercheck-mock-ai-0 Built 
+ Image coolercheck-mock-ai-1 Built 
+ Volume coolercheck_pgdata Creating 
+ Volume coolercheck_pgdata Creating 
+ Network coolercheck_default Creating 
+ Network coolercheck_default Creating 
+ Volume coolercheck_uploads Creating 
+ Volume coolercheck_uploads Creating 
+ Volume coolercheck_uploads Created 
+ Volume coolercheck_uploads Created 
+ Volume coolercheck_pgdata Created 
+ Volume coolercheck_pgdata Created 
+ Network coolercheck_default Created 
+ Network coolercheck_default Created 
+ Container coolercheck-mock-ai-0-1 Creating 
+ Container coolercheck-mock-ai-1-1 Creating 
+ Container coolercheck-db-1 Creating 
+ Container coolercheck-mock-ai-1-1 Created 
+ Container coolercheck-mock-ai-0-1 Created 
+ Container coolercheck-nginx-1 Creating 
+ Container coolercheck-db-1 Created 
+ Container coolercheck-nginx-1 Created 
+ Container coolercheck-web-1 Creating 
+ Container coolercheck-web-1 Created 
+ Container coolercheck-db-1 Starting 
+ Container coolercheck-mock-ai-0-1 Starting 
+ Container coolercheck-mock-ai-1-1 Starting 
+ Container coolercheck-db-1 Started 
+ Container coolercheck-db-1 Waiting 
+ Container coolercheck-mock-ai-0-1 Started 
+ Container coolercheck-mock-ai-1-1 Started 
+ Container coolercheck-nginx-1 Starting 
+ Container coolercheck-nginx-1 Started 
+ Container coolercheck-db-1 Healthy 
+ Container coolercheck-web-1 Starting 
+ Container coolercheck-web-1 Started 
+1
+mock
+1
+hw-29a-9t631h
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+{"status":"ok"}
+2026-12-20T08:39:47+07:00

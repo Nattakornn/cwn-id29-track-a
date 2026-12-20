@@ -1,0 +1,10 @@
+  ✓  64 [chromium] › tests/08-failover.spec.ts:19:3 › กลุ่ม 2 · 4.13 Failover (หยุด mock-ai-1) › TC-FO-1 หยุด mock-ai-1 แล้ว 20 รายการไม่มี ERROR @g2 (18.5s)
+ Container coolercheck-mock-ai-1-1 Stopping 
+ Container coolercheck-mock-ai-1-1 Stopped 
+ Container coolercheck-mock-ai-1-1 Starting 
+ Container coolercheck-mock-ai-1-1 Started 
+  ✓  65 [chromium] › tests/08-failover.spec.ts:44:3 › กลุ่ม 2 · 4.13 Failover (หยุด mock-ai-1) › TC-TEL-2 upstream-row เป็น down เมื่อ upstream หยุด และกลับ up เมื่อเปิด @g2 (31.8s)
+
+  65 passed (6.4m)
+
+[exited with code 0]

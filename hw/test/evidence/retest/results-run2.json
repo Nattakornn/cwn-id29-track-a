@@ -1,0 +1,319 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/coolercheck/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "TC-G2-1|TC-BUILD-1"
+    ],
+    "configFile": "/workspace/plans/coolercheck/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/coolercheck/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/coolercheck/test/e2e/lib/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/coolercheck/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/coolercheck/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/coolercheck/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/coolercheck/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/coolercheck/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/coolercheck/test/evidence/retest/results-run2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "03-submit-g1-g3.spec.ts",
+      "file": "03-submit-g1-g3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม 2 · 4.2–4.3 ขนาดชุด ไฟล์ และชุดด่วน",
+          "file": "03-submit-g1-g3.spec.ts",
+          "line": 17,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์ และ PNG ถูกรับ",
+              "ok": true,
+              "tags": [
+                "g2"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "BR-G2 · FR-02 · V7",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/03-submit-g1-g3.spec.ts",
+                        "line": 92,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "sizes",
+                      "description": "{\"a9_f7_s5_5mb.jpg\":5242880,\"a9_f7_s5_5mbm1.jpg\":5242879,\"a9_f7_s5.png\":5378}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T01:55:02.767Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "BR-G2 · FR-02 · V7",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/03-submit-g1-g3.spec.ts",
+                            "line": 92,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "sizes",
+                          "description": "{\"a9_f7_s5_5mb.jpg\":5242880,\"a9_f7_s5_5mbm1.jpg\":5242879,\"a9_f7_s5.png\":5378}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/03-submit-g1-g3-กลุ่ม-2-·--067b6-242-880-ไบต์-และ-PNG-ถูกรับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "255582c8d4cecd50c443-8778dca96e927a9ced4b",
+              "file": "03-submit-g1-g3.spec.ts",
+              "line": 92,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "07-results-system.spec.ts",
+      "file": "07-results-system.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม 2 · 4.12–4.14 หน้าผล telemetry และระบบ",
+          "file": "07-results-system.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-BUILD-1 build-stamp ทุกหน้ามี 4 ส่วน",
+              "ok": true,
+              "tags": [
+                "g2"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "ref",
+                      "description": "FR-13",
+                      "location": {
+                        "file": "/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts",
+                        "line": 189,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "build-stamp",
+                      "description": "[{\"who\":\"(ไม่ล็อกอิน)\",\"url\":\"/login\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:07Z\"},{\"who\":\"staff1\",\"url\":\"/submit\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:08Z\"},{\"who\":\"reviewer1\",\"url\":\"/results\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:09Z\"},{\"who\":\"reviewer1\",\"url\":\"/report\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:10Z\"},{\"who\":\"admin1\",\"url\":\"/telemetry\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:11Z\"}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5414,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T01:55:07.738Z",
+                      "annotations": [
+                        {
+                          "type": "ref",
+                          "description": "FR-13",
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/test/e2e/tests/07-results-system.spec.ts",
+                            "line": 189,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "build-stamp",
+                          "description": "[{\"who\":\"(ไม่ล็อกอิน)\",\"url\":\"/login\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:07Z\"},{\"who\":\"staff1\",\"url\":\"/submit\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:08Z\"},{\"who\":\"reviewer1\",\"url\":\"/results\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:09Z\"},{\"who\":\"reviewer1\",\"url\":\"/report\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:10Z\"},{\"who\":\"admin1\",\"url\":\"/telemetry\",\"text\":\"hw-29a-9t631h · mock · 4f2eeb2 · 2026-12-20T01:55:11Z\"}]"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "video-staff1-1",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/attachments/video-staff1-1-69fed29df9dc4b36721fd2bebdb0254a1f540f1e.webm"
+                        },
+                        {
+                          "name": "video-reviewer1-2",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/attachments/video-reviewer1-2-a08bce2bff00cde3ff5ca5ca24af3336c3ee9fa6.webm"
+                        },
+                        {
+                          "name": "video-admin1-3",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/attachments/video-admin1-3-fb3ba0b5fee14962537b66be237397531b798d09.webm"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/coolercheck/test/e2e/test-results/07-results-system-กลุ่ม-2--065d7-uild-stamp-ทุกหน้ามี-4-ส่วน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72f0a552849fcd4d622f-39cd06a6632692a2b49f",
+              "file": "07-results-system.spec.ts",
+              "line": 189,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T01:55:01.010Z",
+    "duration": 12185.876,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

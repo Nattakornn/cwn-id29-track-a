@@ -1,0 +1,1375 @@
+$ playwright-cli open http://127.0.0.1:3430/login
+Daemon pid=14874: Daemon process exited with code 1
+[PlaywrightError: Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome
+Run "npx playwright install chrome"] {
+  log: []
+}
+
+$ playwright-cli open --browser=chromium http://127.0.0.1:3430/login
+### Browser `default` opened with pid 15009.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-19T17-33-40-381Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-33-40-060Z.log#L1
+
+$ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+
+$ playwright-cli fill [data-testid=login-password] wrong-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('wrong-pass');
+```
+
+$ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 2 errors, 0 warnings
+### Snapshot r2
+- [Snapshot](.playwright-cli/page-2026-12-19T17-33-48-064Z.yml)
+### Snapshot changes since r1
+```diff
+  - generic [active] [ref=e1]:
+    - main [ref=e2]:
+      - generic [ref=e3]:
+        - generic [ref=e5]:
+          - generic [ref=e6]:
+-           - textbox "ชื่อผู้ใช้" [required] [ref=e7]
++           - textbox "ชื่อผู้ใช้" [required] [ref=e7]: staff1
+          - generic [ref=e8]:
+-           - textbox "รหัสผ่าน" [required] [ref=e9]
++           - textbox "รหัสผ่าน" [required] [ref=e9]: wrong-pass
+          ...
++         - alert [ref=e13]: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-33-40-060Z.log#L2
+
+$ playwright-cli eval () => document.querySelector('[data-testid=login-error]')?.innerText + ' | ' + location.pathname
+### Result
+"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง | /login"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector(\'[data-testid=login-error]\')?.innerText + \' | \' + location.pathname');
+```
+
+$ playwright-cli eval () => document.querySelector('[data-testid=login-password]').type
+### Result
+"password"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector(\'[data-testid=login-password]\').type');
+```
+
+$ playwright-cli screenshot --filename=CH1-01-login-error.png
+### Result
+- [Screenshot of viewport](./CH1-01-login-error.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-01-login-error.png
+await page.screenshot({
+  path: './CH1-01-login-error.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff1 open --browser=chromium http://127.0.0.1:3430/login
+### Browser `staff1` opened with pid 15546.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-19T17-33-57-608Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-33-57-337Z.log#L1
+
+$ playwright-cli -s=staff1 fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+
+$ playwright-cli -s=staff1 fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+$ playwright-cli -s=staff1 click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](.playwright-cli/page-2026-12-19T17-33-59-266Z.yml)
+
+$ playwright-cli -s=staff1 eval () => location.pathname + ' | ' + document.querySelector('[data-testid=build-stamp]')?.innerText
+### Result
+"/submit | hw-29a-9t631h · mock · unknown · 2026-12-19T17:33:58Z"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | \' + document.querySelector(\'[data-testid=build-stamp]\')?.innerText');
+```
+
+$ playwright-cli -s=staff2 open --browser=chromium http://127.0.0.1:3430/login
+### Browser `staff2` opened with pid 15838.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-02-403Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-34-02-203Z.log#L1
+
+$ playwright-cli -s=staff2 fill [data-testid=login-username] staff2
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff2');
+```
+
+$ playwright-cli -s=staff2 fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+$ playwright-cli -s=staff2 click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-03-865Z.yml)
+
+$ playwright-cli -s=staff2 eval () => location.pathname + ' | ' + document.querySelector('[data-testid=build-stamp]')?.innerText
+### Result
+"/submit | hw-29a-9t631h · mock · unknown · 2026-12-19T17:34:03Z"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | \' + document.querySelector(\'[data-testid=build-stamp]\')?.innerText');
+```
+
+$ playwright-cli -s=reviewer1 open --browser=chromium http://127.0.0.1:3430/login
+### Browser `reviewer1` opened with pid 16128.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-06-628Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-34-06-459Z.log#L1
+
+$ playwright-cli -s=reviewer1 fill [data-testid=login-username] reviewer1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('reviewer1');
+```
+
+$ playwright-cli -s=reviewer1 fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+$ playwright-cli -s=reviewer1 click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-07-912Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => location.pathname + ' | ' + document.querySelector('[data-testid=build-stamp]')?.innerText
+### Result
+"/results | hw-29a-9t631h · mock · unknown · 2026-12-19T17:34:07Z"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | \' + document.querySelector(\'[data-testid=build-stamp]\')?.innerText');
+```
+
+$ playwright-cli -s=admin1 open --browser=chromium http://127.0.0.1:3430/login
+### Browser `admin1` opened with pid 16426.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-11-392Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-34-11-154Z.log#L1
+
+$ playwright-cli -s=admin1 fill [data-testid=login-username] admin1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('admin1');
+```
+
+$ playwright-cli -s=admin1 fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+$ playwright-cli -s=admin1 click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-13-361Z.yml)
+
+$ playwright-cli -s=admin1 eval () => location.pathname + ' | ' + document.querySelector('[data-testid=build-stamp]')?.innerText
+### Result
+"/telemetry | hw-29a-9t631h · mock · unknown · 2026-12-19T17:34:12Z"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | \' + document.querySelector(\'[data-testid=build-stamp]\')?.innerText');
+```
+
+$ playwright-cli -s=staff1 snapshot
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r2
+```yaml
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - strong [ref=f1e5]: CoolerCheck
+      - navigation [ref=f1e6]:
+        - link "ส่งงาน" [ref=f1e7] [cursor=pointer]:
+          - /url: ""
+        - link "ผลตรวจ" [ref=f1e8] [cursor=pointer]:
+          - /url: /results
+        - generic [ref=f1e9]: staff1 · ผู้ส่งงาน · U1
+        - link "ออกจากระบบ" [ref=f1e10] [cursor=pointer]:
+          - /url: /logout
+    - generic [ref=f1e11]:
+      - heading "ส่งภาพตู้แช่ · U1" [level=1] [ref=f1e12]
+      - generic [ref=f1e13]:
+        - generic [ref=f1e14]:
+          - text: เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ
+          - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f1e15]
+        - generic [ref=f1e16]:
+          - checkbox "ส่งด่วนทั้งชุด (สูงสุด 5 ภาพ)" [ref=f1e17]
+          - text: ส่งด่วนทั้งชุด (สูงสุด 5 ภาพ)
+        - button "ส่งภาพตรวจ" [ref=f1e18] [cursor=pointer]
+    - generic [ref=f1e19]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:33:58Z
+  - alert [ref=f1e20]
+```
+
+$ playwright-cli -s=staff1 screenshot --filename=CH1-02-landing-staff1.png
+### Result
+- [Screenshot of viewport](./CH1-02-landing-staff1.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-02-landing-staff1.png
+await page.screenshot({
+  path: './CH1-02-landing-staff1.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=reviewer1 snapshot
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r3
+```yaml
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link [ref=f1e4] [cursor=pointer]:
+        - /url: ""
+        - img "CoolerCheck" [ref=f1e5]
+        - strong [ref=f1e6]: CoolerCheck
+      - navigation [ref=f1e7]:
+        - link "ผลตรวจ" [ref=f1e8] [cursor=pointer]:
+          - /url: ""
+        - link "รายงานรายวัน" [ref=f1e9] [cursor=pointer]:
+          - /url: /report
+      - generic [ref=f1e10]:
+        - text: reviewer1 (ผู้ตรวจทาน · ทุกเขต) ·
+        - link "ออกจากระบบ" [ref=f1e11] [cursor=pointer]:
+          - /url: /logout
+    - heading "ผลการตรวจตู้แช่" [level=1] [ref=f1e12]
+    - paragraph [ref=f1e13]: ทั้งหมด 0 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 00:34:19)
+    - generic [ref=f1e14]:
+      - generic [ref=f1e15]: OK · ปกติ
+      - generic [ref=f1e16]: WARN · เฝ้าระวัง
+      - generic [ref=f1e17]: ALERT · แจ้งเตือน
+      - generic [ref=f1e18]: INVALID · ภาพใช้ไม่ได้
+      - generic [ref=f1e19]: ERROR · ประมวลผลไม่สำเร็จ
+    - table [ref=f1e21]:
+      - rowgroup [ref=f1e22]:
+        - row [ref=f1e23]:
+          - columnheader "ไฟล์ภาพ" [ref=f1e24]
+          - columnheader "เขต" [ref=f1e25]
+          - columnheader "สถานะ" [ref=f1e26]
+          - columnheader "cola" [ref=f1e27]
+          - columnheader "fanta" [ref=f1e28]
+          - columnheader "sprite" [ref=f1e29]
+          - columnheader "ลำดับหยิบ" [ref=f1e30]
+          - columnheader "ครั้งที่ส่ง" [ref=f1e31]
+          - columnheader "upstream" [ref=f1e32]
+          - columnheader "เวลารับ (ไทย)" [ref=f1e33]
+          - columnheader "แก้ผล" [ref=f1e34]
+      - rowgroup [ref=f1e35]:
+        - row [ref=f1e36]:
+          - cell "ยังไม่มีรายการ" [ref=f1e37]
+    - generic [ref=f1e38]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:34:19Z
+  - alert [ref=f1e39]
+```
+
+$ playwright-cli -s=reviewer1 screenshot --filename=CH1-02-landing-reviewer1.png
+### Result
+- [Screenshot of viewport](./CH1-02-landing-reviewer1.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-02-landing-reviewer1.png
+await page.screenshot({
+  path: './CH1-02-landing-reviewer1.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=admin1 snapshot
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r3
+```yaml
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - strong [ref=f1e5]: CoolerCheck
+      - navigation [ref=f1e6]:
+        - link "สถานะระบบ" [ref=f1e7] [cursor=pointer]:
+          - /url: ""
+        - generic [ref=f1e8]: admin1 · ผู้ดูแลระบบ
+        - link "ออกจากระบบ" [ref=f1e9] [cursor=pointer]:
+          - /url: /logout
+    - generic [ref=f1e10]:
+      - heading "สถานะระบบ" [level=1] [ref=f1e11]
+      - paragraph [ref=f1e12]:
+        - text: งานปกติที่รอหรือกำลังประมวลผล
+        - strong [ref=f1e13]: "0"
+        - text: ภาพ
+      - table [ref=f1e14]:
+        - rowgroup [ref=f1e15]:
+          - row [ref=f1e16]:
+            - columnheader "เซิร์ฟเวอร์ AI" [ref=f1e17]
+            - columnheader "สถานะ" [ref=f1e18]
+            - columnheader "คำขอที่สำเร็จ" [ref=f1e19]
+        - rowgroup
+      - paragraph [ref=f1e20]: ยังไม่มีคำขอไปยังเซิร์ฟเวอร์ AI
+    - generic [ref=f1e21]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:34:18Z
+  - alert [ref=f1e22]
+```
+
+$ playwright-cli -s=admin1 screenshot --filename=CH1-02-landing-admin1.png
+### Result
+- [Screenshot of viewport](./CH1-02-landing-admin1.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-02-landing-admin1.png
+await page.screenshot({
+  path: './CH1-02-landing-admin1.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff1 snapshot --filename=snap-CH1-landing-staff1.yml
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](./snap-CH1-landing-staff1.yml)
+
+$ playwright-cli -s=staff2 snapshot --filename=snap-CH1-landing-staff2.yml
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](./snap-CH1-landing-staff2.yml)
+
+$ playwright-cli -s=reviewer1 snapshot --filename=snap-CH1-landing-reviewer1.yml
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r4
+- [Snapshot](./snap-CH1-landing-reviewer1.yml)
+
+$ playwright-cli -s=admin1 snapshot --filename=snap-CH1-landing-admin1.yml
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r4
+- [Snapshot](./snap-CH1-landing-admin1.yml)
+
+$ playwright-cli -s=staff1 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-32-516Z.yml)
+
+$ playwright-cli -s=staff1 upload /tmp/d01data/perm/a9_f7_s5_u1only.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/perm/a9_f7_s5_u1only.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r3
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-33-239Z.yml)
+### Snapshot changes since r2
+```diff
+- - generic [active] [ref=f1e1]:
++ - generic [ref=f1e1]:
+    - main [ref=f1e2]:
+      - generic [ref=f1e11]:
+        - generic [ref=f1e13]:
+          - generic [ref=f1e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f1e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f1e15]
+```
+
+$ playwright-cli -s=staff1 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r4
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-34-057Z.yml)
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r3
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-42-547Z.yml)
+
+$ playwright-cli -s=staff2 click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-42-859Z.yml)
+
+$ playwright-cli -s=staff2 upload /tmp/d01data/perm/a12_f12_s0_u2only.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/tmp/d01data/perm/a12_f12_s0_u2only.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r4
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-43-647Z.yml)
+### Snapshot changes since r3
+```diff
+- - generic [active] [ref=f2e1]:
++ - generic [ref=f2e1]:
+    - main [ref=f2e2]:
+      - generic [ref=f2e11]:
+        - generic [ref=f2e13]:
+          - generic [ref=f2e14]:
+-           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [ref=f2e15]
++           - button "เลือกภาพ JPG หรือ PNG จำนวน 1–30 ภาพ ขนาดไม่เกิน 5 MB ต่อภาพ" [active] [ref=f2e15]
+```
+
+$ playwright-cli -s=staff2 click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r5
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-44-415Z.yml)
+
+$ playwright-cli -s=staff2 eval () => location.pathname + ' | error=' + (document.querySelector('[data-testid=submit-error]')?.innerText||'')
+### Result
+"/results | error="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | error=\' + (document.querySelector(\'[data-testid=submit-error]\')?.innerText||\'\')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r5
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-49-181Z.yml)
+
+$ playwright-cli -s=staff1 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"1 rows\na9_f7_s5_u1only.jpg U1 urg=false OK orig=OK seq=1 att=1 172.20.0.4:8101 bbfc6de6 ovr=false"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const r=[...document.querySelectorAll(\'[data-testid=result-row]\')]; return r.length+\' rows\\n\'+r.map(e=>[e.dataset.item,e.dataset.unit,\'urg=\'+e.dataset.urgent,e.dataset.status,\'orig=\'+e.dataset.originalStatus,\'seq=\'+e.dataset.seq,\'att=\'+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||\'\').slice(0,8),\'ovr=\'+!!e.querySelector(\'[data-testid=override-open]\')].join(\' \')).join(\'\\n\') }');
+```
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r6
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-52-196Z.yml)
+
+$ playwright-cli -s=staff2 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"1 rows\na12_f12_s0_u2only.jpg U2 urg=false ALERT orig=ALERT seq=2 att=1 172.20.0.3:8201 2af2bb46 ovr=false"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const r=[...document.querySelectorAll(\'[data-testid=result-row]\')]; return r.length+\' rows\\n\'+r.map(e=>[e.dataset.item,e.dataset.unit,\'urg=\'+e.dataset.urgent,e.dataset.status,\'orig=\'+e.dataset.originalStatus,\'seq=\'+e.dataset.seq,\'att=\'+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||\'\').slice(0,8),\'ovr=\'+!!e.querySelector(\'[data-testid=override-open]\')].join(\' \')).join(\'\\n\') }');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r5
+- [Snapshot](.playwright-cli/page-2026-12-19T17-34-54-358Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"2 rows\na12_f12_s0_u2only.jpg U2 urg=false ALERT orig=ALERT seq=2 att=1 172.20.0.3:8201 2af2bb46 ovr=true\na9_f7_s5_u1only.jpg U1 urg=false OK orig=OK seq=1 att=1 172.20.0.4:8101 bbfc6de6 ovr=true"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const r=[...document.querySelectorAll(\'[data-testid=result-row]\')]; return r.length+\' rows\\n\'+r.map(e=>[e.dataset.item,e.dataset.unit,\'urg=\'+e.dataset.urgent,e.dataset.status,\'orig=\'+e.dataset.originalStatus,\'seq=\'+e.dataset.seq,\'att=\'+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||\'\').slice(0,8),\'ovr=\'+!!e.querySelector(\'[data-testid=override-open]\')].join(\' \')).join(\'\\n\') }');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r6
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-00-960Z.yml)
+
+$ playwright-cli -s=staff1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"ส่งภาพตู้แช่ · U1"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r7
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-02-522Z.yml)
+
+$ playwright-cli -s=staff1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"ผลการตรวจตู้แช่"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r8
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-03-545Z.yml)
+
+$ playwright-cli -s=staff1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r9
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-04-579Z.yml)
+
+$ playwright-cli -s=staff1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r7
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-05-708Z.yml)
+
+$ playwright-cli -s=staff2 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"ส่งภาพตู้แช่ · U2"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r8
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-06-785Z.yml)
+
+$ playwright-cli -s=staff2 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"ผลการตรวจตู้แช่"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r9
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-07-808Z.yml)
+
+$ playwright-cli -s=staff2 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r10
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-08-839Z.yml)
+
+$ playwright-cli -s=staff2 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r6
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-10-018Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r7
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-11-234Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"ผลการตรวจตู้แช่"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report
+- Page Title: CoolerCheck
+### Snapshot r8
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-12-280Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"รายงานรายวัน"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r9
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-13-306Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r5
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-14-483Z.yml)
+
+$ playwright-cli -s=admin1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r6
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-15-483Z.yml)
+
+$ playwright-cli -s=admin1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r7
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-16-530Z.yml)
+
+$ playwright-cli -s=admin1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"เข้าสู่ระบบ CoolerCheck"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r8
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-17-552Z.yml)
+
+$ playwright-cli -s=admin1 eval () => (document.querySelector('h1')?.innerText||document.body.innerText.slice(0,60)).replace(/\n/g,' ')
+### Result
+"สถานะระบบ"
+### Ran Playwright code
+```js
+await page.evaluate('() => (document.querySelector(\'h1\')?.innerText||document.body.innerText.slice(0,60)).replace(/\\n/g,\' \')');
+```
+
+$ playwright-cli -s=staff1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r10
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-24-836Z.yml)
+
+$ playwright-cli -s=staff1 screenshot --filename=CH1-03-staff1-results.png
+### Result
+- [Screenshot of viewport](./CH1-03-staff1-results.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-03-staff1-results.png
+await page.screenshot({
+  path: './CH1-03-staff1-results.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff2 screenshot --filename=CH1-04-staff2-results.png
+### Result
+- [Screenshot of viewport](./CH1-04-staff2-results.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-04-staff2-results.png
+await page.screenshot({
+  path: './CH1-04-staff2-results.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r10
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-25-851Z.yml)
+
+$ playwright-cli -s=reviewer1 screenshot --filename=CH1-05-reviewer1-results-override.png
+### Result
+- [Screenshot of viewport](./CH1-05-reviewer1-results-override.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-05-reviewer1-results-override.png
+await page.screenshot({
+  path: './CH1-05-reviewer1-results-override.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r9
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-26-395Z.yml)
+
+$ playwright-cli -s=admin1 screenshot --filename=CH1-06-admin1-results-redirect.png
+### Result
+- [Screenshot of viewport](./CH1-06-admin1-results-redirect.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-06-admin1-results-redirect.png
+await page.screenshot({
+  path: './CH1-06-admin1-results-redirect.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=admin1 goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+### Snapshot r10
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-26-845Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => document.querySelector('[data-testid=result-row]').outerHTML.slice(0,900)
+### Result
+"<tr data-testid=\"result-row\" data-id=\"2\" data-item=\"a12_f12_s0_u2only.jpg\" data-unit=\"U2\" data-urgent=\"false\" data-status=\"ALERT\" data-original-status=\"ALERT\" data-seq=\"2\" data-attempts=\"1\" data-upstream=\"172.20.0.3:8201\" data-request-id=\"2af2bb466835f487bf04e11e723f4448\" data-cola=\"12\" data-fanta=\"12\" data-sprite=\"0\"><td style=\"padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle;font-family:ui-monospace, monospace;word-break:break-all\">a12_f12_s0_u2only.jpg</td><td style=\"padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle\">U2<span style=\"color:#64748b\"> <!-- -->เขตใต้</span></td><td style=\"padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle\"><span data-testid=\"result-status\" style=\"display:inline-block;padding:2px 10px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-weight:700;white-space:nowrap\">ALERT<!-- --> · <!-- --"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector(\'[data-testid=result-row]\').outerHTML.slice(0,900)');
+```
+
+$ playwright-cli -s=reviewer1 click [data-testid=result-row][data-id='2'] [data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=result-row][data-id=\'2\'] [data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r11
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-34-835Z.yml)
+### Snapshot changes since r10
+```diff
+- - generic [active] [ref=f7e1]:
++ - generic [ref=f7e1]:
+    - main [ref=f7e2]:
+-     - paragraph [ref=f7e13]: ทั้งหมด 2 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 20/12/69 00:35:25)
++     - paragraph [ref=f7e13]: ทั้งหมด 2 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 00:35:33)
+      ...
++     - dialog "แก้ผลการตรวจ" [ref=f7e68]:
++       - generic [ref=f7e69]:
++         - heading "แก้ผลการตรวจ" [level=2] [ref=f7e70]
++         - paragraph [ref=f7e71]:
++           - text: ไฟล์
++           - code [ref=f7e72]: a12_f12_s0_u2only.jpg
++           - text: · สถานะปัจจุบัน
++           - strong [ref=f7e73]: ALERT
++         - generic [ref=f7e74]: สถานะใหม่
++         - combobox "สถานะใหม่" [ref=f7e75]:
++           - option "OK · ปกติ"
++           - option "WARN · เฝ้าระวัง"
++           - option "ALERT · แจ้งเตือน" [selected]
++           - option "INVALID · ภาพใช้ไม่ได้"
++         - generic [ref=f7e76]: เหตุผล
++         - textbox "เหตุผล" [active] [ref=f7e77]:
++           - /placeholder: ระบุเหตุผลในการแก้ผล
++         - generic [ref=f7e78]:
++           - button "ยกเลิก" [ref=f7e79] [cursor=pointer]
++           - button "บันทึกการแก้ผล" [ref=f7e80] [cursor=pointer]
+-     - generic [ref=f7e66]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:35:25Z
++     - generic [ref=f7e66]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:35:33Z
+```
+
+$ playwright-cli -s=reviewer1 snapshot --filename=snap-CH1-override-dialog.yml
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r11
+- [Snapshot](./snap-CH1-override-dialog.yml)
+
+$ playwright-cli -s=reviewer1 select [data-testid=override-status] WARN
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('WARN');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r12
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-38-024Z.yml)
+### Snapshot changes since r11
+```diff
+  - generic [ref=f7e1]:
+    - main [ref=f7e2]:
+-     - paragraph [ref=f7e13]: ทั้งหมด 2 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 00:35:33)
++     - paragraph [ref=f7e13]: ทั้งหมด 2 รายการ · รายการใหม่อยู่บนสุด · อัปเดตอัตโนมัติทุก 2 วินาที (ล่าสุด 00:35:37)
+      - dialog "แก้ผลการตรวจ" [ref=f7e68]:
+        - generic [ref=f7e69]:
+          - combobox "สถานะใหม่" [ref=f7e75]:
+-           - option "WARN · เฝ้าระวัง"
+-           - option "ALERT · แจ้งเตือน" [selected]
++           - option "WARN · เฝ้าระวัง" [selected]
++           - option "ALERT · แจ้งเตือน"
+-     - generic [ref=f7e66]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:35:33Z
++     - generic [ref=f7e66]: hw-29a-9t631h · mock · unknown · 2026-12-19T17:35:37Z
+```
+
+$ playwright-cli -s=reviewer1 fill [data-testid=override-reason] 1234567890
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('1234567890');
+```
+
+$ playwright-cli -s=reviewer1 click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r13
+- [Snapshot](.playwright-cli/page-2026-12-19T17-35-39-493Z.yml)
+
+$ playwright-cli -s=reviewer1 requests
+### Result
+94. [GET] http://127.0.0.1:3430/results => [200] OK
+95. [GET] http://127.0.0.1:3430/results => [200] OK
+96. [GET] http://127.0.0.1:3430/results => [200] OK
+97. [GET] http://127.0.0.1:3430/results => [200] OK
+98. [GET] http://127.0.0.1:3430/results => [200] OK
+99. [GET] http://127.0.0.1:3430/results => [200] OK
+100. [POST] http://127.0.0.1:3430/api/items/2/override => [200] OK
+101. [GET] http://127.0.0.1:3430/results => [200] OK
+102. [GET] http://127.0.0.1:3430/results => [200] OK
+
+Note: 7 static requests not shown, run with --static option to see them.
+
+$ playwright-cli -s=reviewer1 request 100
+### Result
+#100 [POST] http://127.0.0.1:3430/api/items/2/override
+
+  General
+    status:    [200] OK
+    duration:  18ms
+    type:      fetch
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua-platform: "Linux"
+    referer: http://127.0.0.1:3430/results
+    user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36
+    sec-ch-ua: "Not)A;Brand";v="99", "Chromium";v="160"
+    content-type: application/json
+    sec-ch-ua-mobile: ?0
+
+  Response headers
+    transfer-encoding: chunked
+    cache-control: no-store
+    keep-alive: timeout=5
+    date: Sat, 19 Dec 2026 17:35:38 GMT
+    content-type: application/json; charset=utf-8
+    vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+    connection: keep-alive
+
+Run `request-body 100` to read the request body.
+Run `response-body 100` to read the response body.
+
+$ playwright-cli -s=staff1 requests
+### Result
+85. [GET] http://127.0.0.1:3430/results => [200] OK
+86. [GET] http://127.0.0.1:3430/results => [200] OK
+87. [GET] http://127.0.0.1:3430/results => [200] OK
+88. [GET] http://127.0.0.1:3430/results => [200] OK
+89. [GET] http://127.0.0.1:3430/results => [200] OK
+90. [GET] http://127.0.0.1:3430/results => [200] OK
+91. [GET] http://127.0.0.1:3430/results => [200] OK
+92. [GET] http://127.0.0.1:3430/results => [200] OK
+93. [GET] http://127.0.0.1:3430/results => [200] OK
+
+Note: 7 static requests not shown, run with --static option to see them.
+
+$ playwright-cli -s=reviewer1 request-body 100
+{"status":"WARN","reason":"1234567890"}
+
+$ playwright-cli -s=reviewer1 response-body 100
+{"id":"2","status":"WARN","original_status":"ALERT"}
+
+$ playwright-cli -s=staff1 eval async () => { const r = await fetch('/api/items/2/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'OK',reason:'hack by role test'})}); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/api/items/2/override\',{method:\'POST\',headers:{\'content-type\':\'application/json\'},body:JSON.stringify({status:\'OK\',reason:\'hack by role test\'})}); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-24-652Z.log#L1
+
+$ playwright-cli -s=admin1 eval async () => { const r = await fetch('/api/items/2/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'OK',reason:'hack by role test'})}); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/api/items/2/override\',{method:\'POST\',headers:{\'content-type\':\'application/json\'},body:JSON.stringify({status:\'OK\',reason:\'hack by role test\'})}); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-26-806Z.log#L1
+
+$ playwright-cli -s=staff2 eval async () => { const r = await fetch('/api/items/2/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'OK',reason:'hack by role test'})}); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/api/items/2/override\',{method:\'POST\',headers:{\'content-type\':\'application/json\'},body:JSON.stringify({status:\'OK\',reason:\'hack by role test\'})}); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-08-780Z.log#L1
+
+$ playwright-cli -s=admin1 eval async () => { const fd=new FormData(); const b=await (await fetch('/favicon.ico')).blob(); fd.append('files', new File([new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10])],'a9_f7_s5_admin.jpg',{type:'image/jpeg'})); const r=await fetch('/api/submit',{method:'POST',body:fd}); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); const b=await (await fetch(\'/favicon.ico\')).blob(); fd.append(\'files\', new File([new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10])],\'a9_f7_s5_admin.jpg\',{type:\'image/jpeg\'})); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd}); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+- Console: 3 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-26-806Z.log#L2-L3
+
+$ playwright-cli -s=reviewer1 eval async () => { const fd=new FormData(); fd.append('files', new File([new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10])],'a9_f7_s5_rev.jpg',{type:'image/jpeg'})); const r=await fetch('/api/submit',{method:'POST',body:fd}); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const fd=new FormData(); fd.append(\'files\', new File([new Uint8Array([0xFF,0xD8,0xFF,0xE0,0,0x10])],\'a9_f7_s5_rev.jpg\',{type:\'image/jpeg\'})); const r=await fetch(\'/api/submit\',{method:\'POST\',body:fd}); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-25-771Z.log#L1
+
+$ playwright-cli -s=reviewer1 request-body 100
+{"status":"WARN","reason":"1234567890"}
+
+$ playwright-cli -s=staff1 eval async () => { const r=await fetch('/api/report/csv'); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch(\'/api/report/csv\'); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-24-652Z.log#L2
+
+$ playwright-cli -s=staff2 eval async () => { const r=await fetch('/api/report/csv'); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch(\'/api/report/csv\'); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-08-780Z.log#L2
+
+$ playwright-cli -s=admin1 eval async () => { const r=await fetch('/api/report/csv'); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"403 {\"error\":\"forbidden\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch(\'/api/report/csv\'); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: CoolerCheck
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-35-26-806Z.log#L4
+
+$ playwright-cli -s=reviewer1 eval async () => { const r=await fetch('/api/report/csv'); return r.status+' '+(await r.text()).slice(0,200) }
+### Result
+"200 date,unit,total,ok,warn,alert,invalid,error,ok_rate\n2026-12-20,U1,1,1,0,0,0,0,100.0\n2026-12-20,U2,1,0,1,0,0,0,0.0\n"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r=await fetch(\'/api/report/csv\'); return r.status+\' \'+(await r.text()).slice(0,200) }');
+```
+
+$ playwright-cli -s=staff2 click text=ออกจากระบบ
+### Error
+"text=ออกจากระบบ" does not match any elements.
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r11
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-07-315Z.yml)
+
+$ playwright-cli -s=staff2 screenshot --filename=CH1-07-staff2-after-logout.png
+### Result
+- [Screenshot of viewport](./CH1-07-staff2-after-logout.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./CH1-07-staff2-after-logout.png
+await page.screenshot({
+  path: './CH1-07-staff2-after-logout.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+$ playwright-cli -s=staff2 click a[href='/logout']
+### Ran Playwright code
+```js
+await page.locator('a[href=\'/logout\']').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r12
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-11-452Z.yml)
+
+$ playwright-cli -s=staff2 eval () => location.pathname
+### Result
+"/login"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+$ playwright-cli -s=staff2 cookie-list
+No cookies found
+
+$ playwright-cli -s=staff2 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+### Snapshot r13
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-13-745Z.yml)
+

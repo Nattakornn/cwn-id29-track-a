@@ -1,0 +1,82 @@
+# coverage · รหัส TC ใน test/TEST-PLAN.md เทียบกับชื่อ test ของ Playwright (1:1)
+# สร้างโดย test/e2e/tools/coverage.mjs · 2026-12-20T01:32:08.962Z
+# results: evidence/run/results.json
+
+TEST-PLAN.md · รหัสในตาราง §3 = 20 · หัวข้อ §4 = 45 · รวม = 65 · รหัสไม่ซ้ำทั้งไฟล์ = 65
+Playwright · test ทั้งหมด = 65 · @g1 = 20 · @g2 = 45
+ขาด (มีในแผน ไม่มี test) = 0
+เกิน (มี test ไม่มีในแผน) = 0
+ซ้ำในแผน = 0 · ซ้ำใน test = 0 · test ไม่มีรหัส = 0
+ผลการเทียบ: ตรงกัน 1:1 ครบ 65/65
+
+ลำดับ | รหัส | กลุ่ม | ไฟล์ spec | ผลรัน | ชื่อ test
+01 | TC-R1-1 | g1 | 01-group1.spec.ts | passed 5.0s | TC-R1-1 R1 T = 10 ต่ำกว่าเส้น · a3_f3_s3.jpg (T 9 · N 3) → ALERT
+02 | TC-R1-2 | g1 | 01-group1.spec.ts | passed 5.0s | TC-R1-2 R1 T = 10 เท่ากับเส้น · a4_f3_s3.jpg (T 10 · N 3) → WARN
+03 | TC-R1-3 | g1 | 01-group1.spec.ts | passed 5.0s | TC-R1-3 R1 T = 10 สูงกว่าเส้น · a5_f3_s3.jpg (T 11 · N 3) → WARN
+04 | TC-R1-4 | g1 | 01-group1.spec.ts | passed 4.9s | TC-R1-4 R1 T = 20 ต่ำกว่าเส้น · a7_f6_s6.jpg (T 19 · N 6) → WARN
+05 | TC-R1-5 | g1 | 01-group1.spec.ts | passed 4.9s | TC-R1-5 R1 T = 20 เท่ากับเส้น · a8_f6_s6.jpg (T 20 · N 6) → OK
+06 | TC-R1-6 | g1 | 01-group1.spec.ts | passed 4.8s | TC-R1-6 R1 T = 20 สูงกว่าเส้น · a9_f6_s6.jpg (T 21 · N 6) → OK
+07 | TC-R2-1 | g1 | 01-group1.spec.ts | passed 4.8s | TC-R2-1 R2 N = 0 · a12_f12_s0.jpg (T 24 · N 0) → ALERT
+08 | TC-R3-1 | g1 | 01-group1.spec.ts | passed 4.9s | TC-R3-1 R3 N = 1 · a12_f12_s1.jpg (T 25 · N 1) → WARN
+09 | TC-R3-2 | g1 | 01-group1.spec.ts | passed 4.8s | TC-R3-2 R3 N = 2 ต่ำกว่าเส้น N = 3 · a12_f12_s2.jpg (T 26 · N 2) → WARN
+10 | TC-R3-3 | g1 | 01-group1.spec.ts | passed 4.9s | TC-R3-3 R3 N = 3 เท่ากับเส้น · a12_f12_s3.jpg (T 27 · N 3) → OK
+11 | TC-R3-4 | g1 | 01-group1.spec.ts | passed 5.0s | TC-R3-4 R3 N = 4 สูงกว่าเส้น · a12_f12_s4.jpg (T 28 · N 4) → OK
+12 | TC-R4-1 | g1 | 01-group1.spec.ts | passed 4.8s | TC-R4-1 R4 T = 0 · a0_f0_s0.jpg (T 0 · N 0) → INVALID
+13 | TC-R4-2 | g1 | 01-group1.spec.ts | passed 4.9s | TC-R4-2 R4 T = 1 · a1_f0_s0.jpg (T 1 · N 0) → ALERT
+14 | TC-R4-3 | g1 | 01-group1.spec.ts | passed 5.1s | TC-R4-3 R4 T = 2 · a1_f1_s0.jpg (T 2 · N 0) → ALERT
+15 | TC-R4-4 | g1 | 01-group1.spec.ts | passed 5.1s | TC-R4-4 R4 T = 45 ต่ำกว่าเส้น · a20_f18_s6.jpg (T 44 · N 6) → OK
+16 | TC-R4-5 | g1 | 01-group1.spec.ts | passed 4.9s | TC-R4-5 R4 T = 45 เท่ากับเส้น · a20_f19_s6.jpg (T 45 · N 6) → OK
+17 | TC-R4-6 | g1 | 01-group1.spec.ts | passed 5.0s | TC-R4-6 R4 T = 45 สูงกว่าเส้น · a20_f20_s6.jpg (T 46 · N 6) → INVALID
+18 | TC-PRI-1 | g1 | 01-group1.spec.ts | passed 4.9s | TC-PRI-1 G7 R2 + R4 → INVALID ไม่ใช่ ALERT · a0_f0_s0_p.jpg (T 0 · N 0) → INVALID
+19 | TC-PRI-2 | g1 | 01-group1.spec.ts | passed 4.8s | TC-PRI-2 G7 R3 + R4 → INVALID ไม่ใช่ WARN · a30_f15_s1.jpg (T 46 · N 1) → INVALID
+20 | TC-MOCK-1 | g1 | 01-group1.spec.ts | passed 4.9s | TC-MOCK-1 ชื่อไม่ตรงรูปแบบ → a8_f8_s8 และแสดงจำนวน 3 ยี่ห้อ · cooler.jpg (T 24 · N 8) → OK
+21 | TC-AUTH-1 | g2 | 02-auth-perm.spec.ts | passed 5.8s | TC-AUTH-1 ล็อกอินครบ 4 บัญชีและออกจากระบบ
+22 | TC-AUTH-2 | g2 | 02-auth-perm.spec.ts | passed 2.7s | TC-AUTH-2 รหัสผ่านผิดเข้าไม่ได้
+23 | TC-PERM-1 | g2 | 02-auth-perm.spec.ts | passed 3.4s | TC-PERM-1 staff2 ไม่เห็นรายการของ U1 · reviewer เห็นทุกเขต
+24 | TC-PERM-2 | g2 | 02-auth-perm.spec.ts | passed 3.5s | TC-PERM-2 admin1 ส่งงานและแก้ผลไม่ได้
+25 | TC-PERM-3 | g2 | 02-auth-perm.spec.ts | passed 3.9s | TC-PERM-3 ผู้ส่งงานเปิด /telemetry และ /report ไม่ได้ · ผู้ไม่ล็อกอินถูกพาไป /login
+26 | TC-PERM-4 | g2 | 02-auth-perm.spec.ts | passed 3.5s | TC-PERM-4 ปุ่มแก้ผลเห็นเฉพาะผู้ตรวจทาน · staff เรียก API แก้ผลไม่ได้
+27 | TC-G1-1 | g2 | 03-submit-g1-g3.spec.ts | passed 7.8s | TC-G1-1 ชุด 1 และ 30 ภาพถูกรับ
+28 | TC-G1-2 | g2 | 03-submit-g1-g3.spec.ts | passed 4.6s | TC-G1-2 ชุด 31 ภาพ และชุด 0 ภาพถูกปฏิเสธทั้งชุด
+29 | TC-G2-1 | g2 | 03-submit-g1-g3.spec.ts | failed 0.5s | TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์ และ PNG ถูกรับ
+30 | TC-G2-2 | g2 | 03-submit-g1-g3.spec.ts | passed 2.7s | TC-G2-2 ไฟล์ 5,242,881 ไบต์ทำให้ปฏิเสธทั้งชุด
+31 | TC-G2-3 | g2 | 03-submit-g1-g3.spec.ts | passed 3.6s | TC-G2-3 GIF และไฟล์ข้อความนามสกุล .jpg ถูกปฏิเสธทั้งชุด
+32 | TC-G3-1 | g2 | 03-submit-g1-g3.spec.ts | passed 5.5s | TC-G3-1 ชุดด่วน 4 และ 5 ภาพถูกรับ · data-urgent="true" ทุกแถว
+33 | TC-G3-2 | g2 | 03-submit-g1-g3.spec.ts | passed 2.6s | TC-G3-2 ชุดด่วน 6 ภาพถูกปฏิเสธทั้งชุด
+34 | TC-G4-1 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 6.6s | TC-G4-1 ปกติ 10 + ด่วน 5 + ด่วน 5 → ไม่มีด่วนติดกันเกิน 4 ขณะมีปกติรอ
+35 | TC-G4-2 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 5.8s | TC-G4-2 ไม่มีปกติรอ → ด่วนติดกันได้มากกว่า 4
+36 | TC-G5-1 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 7.1s | TC-G5-1 fail2 สำเร็จในครั้งที่ 3 · poison เป็น ERROR · รายการอื่นได้ผลครบ
+37 | TC-G5-2 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 10.3s | TC-G5-2 ผู้ส่งงานส่งรายการที่เป็น ERROR ใหม่ได้
+38 | TC-G6-1 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 2.7s | TC-G6-1 P + n = 199 และ 200 ถูกรับ · P นับทั้งระบบ
+39 | TC-G6-2 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 3.4s | TC-G6-2 P + n = 201 → HTTP 429 + Retry-After: 60 ไม่บันทึก
+40 | TC-G6-3 | g2 | 04-dispatcher-g4-g6.spec.ts | passed 4.4s | TC-G6-3 คิวเต็มแล้วชุดด่วนยังรับ · Retry-After ตามสูตร (P + n = 209 → 120)
+41 | TC-PRI-3 | g2 | 05-pri-mock.spec.ts | passed 4.6s | TC-PRI-3 R1 ALERT ชนะ R3 WARN (N = 3 ไม่เข้า R3 · N = 2 เข้า R3 แต่ยัง ALERT)
+42 | TC-MOCK-2 | g2 | 05-pri-mock.spec.ts | passed 4.6s | TC-MOCK-2 ชื่อไฟล์มีข้อความต่อท้ายยังอ่านจำนวนได้ และแสดงจำนวน 3 ยี่ห้อ
+43 | TC-G8-1 | g2 | 06-override-report.spec.ts | passed 5.2s | TC-G8-1 เหตุผล 9 ตัวอักษร (รวมกรณีช่องว่างหัวท้าย) ถูกปฏิเสธ
+44 | TC-G8-2 | g2 | 06-override-report.spec.ts | passed 5.3s | TC-G8-2 เหตุผล 10 · 11 ตัวอักษร และภาษาไทย 12 code point ถูกรับ · สถานะเดิมยังอยู่
+45 | TC-G8-3 | g2 | 06-override-report.spec.ts | passed 3.1s | TC-G8-3 ประวัติการแก้เก็บสถานะเดิม ผู้แก้ เวลา เหตุผล แบบเพิ่มอย่างเดียว
+46 | TC-G9-1 | g2 | 06-override-report.spec.ts | passed 2.9s | TC-G9-1 66.7 ไม่นับ INVALID
+47 | TC-G9-2 | g2 | 06-override-report.spec.ts | passed 3.7s | TC-G9-2 ปัดครึ่งขึ้น 1 ÷ 16 = 6.25 → 6.3
+48 | TC-G9-3 | g2 | 06-override-report.spec.ts | passed 6.4s | TC-G9-3 มีเฉพาะ INVALID/ERROR หรือไม่มีข้อมูล → NA
+49 | TC-G9-4 | g2 | 06-override-report.spec.ts | passed 4.3s | TC-G9-4 อัตราเปลี่ยนตามการแก้ผล (66.7 → 100.0)
+50 | TC-G9-5 | g2 | 06-override-report.spec.ts | passed 3.1s | TC-G9-5 วันของรายงานคือวันตามเวลา Asia/Bangkok
+51 | TC-G10-1 | g2 | 06-override-report.spec.ts | passed 10.5s | TC-G10-1 82 ÷ 137 = 59.85 → 59.9 แดง
+52 | TC-G10-2 | g2 | 06-override-report.spec.ts | passed 2.6s | TC-G10-2 3 ÷ 5 = 60.0 ไม่แดง
+53 | TC-G10-3 | g2 | 06-override-report.spec.ts | passed 10.6s | TC-G10-3 83 ÷ 138 = 60.14 → 60.1 ไม่แดง
+54 | TC-G11-1 | g2 | 06-override-report.spec.ts | passed 3.7s | TC-G11-1 CSV คอลัมน์ถูกลำดับและตัวเลขตรงกับ report-row
+55 | TC-RES-1 | g2 | 07-results-system.spec.ts | passed 19.8s | TC-RES-1 300 แถวในหน้าเดียว ไม่แบ่งหน้า ใหม่อยู่บน
+56 | TC-RES-2 | g2 | 07-results-system.spec.ts | passed 5.6s | TC-RES-2 หน้า /results อัปเดตเอง และแถวมี data-* ครบ
+57 | TC-PERF-1 | g2 | 07-results-system.spec.ts | passed 5.9s | TC-PERF-1 ชุด 30 ภาพได้สถานะสุดท้ายครบภายใน 60 วินาที
+58 | TC-TEL-1 | g2 | 07-results-system.spec.ts | passed 5.6s | TC-TEL-1 telemetry-pending = จำนวนปกติที่ค้าง (ไม่นับด่วน)
+59 | TC-LB-1 | g2 | 07-results-system.spec.ts | passed 6.6s | TC-LB-1 30 รายการกระจายไป 2 upstream
+60 | TC-FO-1 | g2 | 08-failover.spec.ts | passed 18.5s | TC-FO-1 หยุด mock-ai-1 แล้ว 20 รายการไม่มี ERROR
+61 | TC-TEL-2 | g2 | 08-failover.spec.ts | passed 31.7s | TC-TEL-2 upstream-row เป็น down เมื่อ upstream หยุด และกลับ up เมื่อเปิด
+62 | TC-BUILD-1 | g2 | 07-results-system.spec.ts | failed 5.4s | TC-BUILD-1 build-stamp ทุกหน้ามี 4 ส่วน
+63 | TC-HEALTH-1 | g2 | 07-results-system.spec.ts | passed 1.8s | TC-HEALTH-1 /api/health ตอบ 200 {"status":"ok"}
+64 | TC-API-1 | g2 | 07-results-system.spec.ts | passed 9.5s | TC-API-1 API ทดสอบต้องมี key · reset ล้างข้อมูลและตั้ง data-seq ใหม่
+65 | TC-BUGMODE-1 | g2 | 07-results-system.spec.ts | passed 5.0s | TC-BUGMODE-1 ค่าเริ่มต้น BUG_MODE=0 และโหมด BUG_MODE=1 ถูกชุดทดสอบจับได้ (ส่วน ก)
+
+# หมายเหตุ (D06)
+# - ผลรันมาจาก results.json ของรอบเดียว (ระบบ down -v → up --build · BUG_MODE=0 · 2026-12-20T01:25:39Z · 377.4 วินาที) = 63 passed · 2 failed (TC-G2-1 · TC-BUILD-1 · ดู notes-group2.md)
+# - รหัสแผน = แถว `| TC-…` ใน §3 (20) + หัวข้อ `#### TC-…` ใน §4 (45) · ตรวจซ้ำกับรหัสไม่ซ้ำทั้งไฟล์ (65)
+# - ลำดับไฟล์: 01-group1 → 02-auth-perm → 03-submit-g1-g3 → 04-dispatcher-g4-g6 → 05-pri-mock → 06-override-report → 07-results-system (มี TC-BUGMODE-1 ส่วน ก) → 08-failover (TC-FO-1 · TC-TEL-2 ท้ายสุดตาม §8)

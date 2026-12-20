@@ -1,0 +1,68 @@
+$ playwright-cli -s=staff1 eval () => [...document.querySelectorAll('[data-testid]')].map(e=>e.dataset.testid+':'+e.tagName+':'+(e.type||'')+':'+(e.multiple??'')+':'+(e.accept||'')).join(' , ')
+### Result
+"submit-files:INPUT:file:true:image/jpeg,image/png , submit-urgent:INPUT:checkbox:false: , submit-send:BUTTON:submit:: , submit-error:DIV::: , build-stamp:FOOTER:::"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'[data-testid]\')].map(e=>e.dataset.testid+\':\'+e.tagName+\':\'+(e.type||\'\')+\':\'+(e.multiple??\'\')+\':\'+(e.accept||\'\')).join(\' , \')');
+```
+
+$ playwright-cli -s=staff2 open --browser=chromium http://127.0.0.1:3430/login
+### Browser `staff2` opened with pid 23247.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-18-942Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-19T17-36-18-751Z.log#L1
+
+$ playwright-cli -s=staff2 fill [data-testid=login-username] staff2
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff2');
+```
+
+$ playwright-cli -s=staff2 fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+$ playwright-cli -s=staff2 click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: CoolerCheck
+### Snapshot r2
+- [Snapshot](.playwright-cli/page-2026-12-19T17-36-20-203Z.yml)
+
+$ playwright-cli -s=staff2 eval () => location.pathname + ' | ' + document.querySelector('[data-testid=build-stamp]')?.innerText
+### Result
+"/submit | hw-29a-9t631h · mock · unknown · 2026-12-19T17:36:19Z"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname + \' | \' + document.querySelector(\'[data-testid=build-stamp]\')?.innerText');
+```
+
+$ playwright-cli -s=reviewer1 goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: CoolerCheck
+### Snapshot r30
+- [Snapshot](.playwright-cli/page-2026-12-19T17-40-14-427Z.yml)
+
+$ playwright-cli -s=reviewer1 eval () => { const r=[...document.querySelectorAll('[data-testid=result-row]')]; return r.length+' rows\n'+r.map(e=>[e.dataset.item,e.dataset.unit,'urg='+e.dataset.urgent,e.dataset.status,'orig='+e.dataset.originalStatus,'seq='+e.dataset.seq,'att='+e.dataset.attempts,e.dataset.upstream,(e.dataset.requestId||'').slice(0,8),'ovr='+!!e.querySelector('[data-testid=override-open]')].join(' ')).join('\n') }
+### Result
+"205 rows\na9_f7_s5_u5.jpg U1 urg=true OK orig=OK seq=6 att=1 172.20.0.4:8101 dabc9c46 ovr=true\na9_f7_s5_u4.jpg U1 urg=true OK orig=OK seq=4 att=1 172.20.0.3:8201 05e38ace ovr=true\na9_f7_s5_u3.jpg U1 urg=true OK orig=OK seq=3 att=1 172.20.0.4:8101 b0719744 ovr=true\na9_f7_s5_u2.jpg U1 urg=true OK orig=OK seq=2 att=1 172.20.0.4:8101 6e9c6ac3 ovr=true\na9_f7_s5_u1.jpg U1 urg=true OK orig=OK seq=1 att=1 172.20.0.3:8201 49882209 ovr=true\na12_f12_s0_u2only.jpg U2 urg=false ALERT orig=ALERT seq=205 att=1 172.20.0.3:8201 982ec3cb ovr=true\na9_f7_s5_q2u_019.jpg U2 urg=false ERROR orig=ERROR seq=204 att=3 172.20.0.4:8101 7e1b951e ovr=true\na9_f7_s5_q2u_018.jpg U2 urg=false ERROR orig=ERROR seq=203 att=3 172.20.0.3:8201 11c6a0a3 ovr=true\na9_f7_s5_q2u_017.jpg U2 urg=false ERROR orig=ERROR seq=202 att=3 172.20.0.3:8201 de9d80b2 ovr=true\na9_f7_s5_q2u_016.jpg U2 urg=false ERROR orig=ERROR seq=201 att=3 172.20.0.4:8101 f4ace689 ovr=true\na9_f7_s5_q2u_015.jpg U2 urg=false ERROR orig=ERROR seq=200 att=3 172.20.0.3:8201 6134f35c ovr=true\na9_f7_s5_q2u_014.jpg U2 urg=false ERROR orig=ERROR seq=199 att=3 172.20.0.3:8201 dbc94227 ovr=true\na9_f7_s5_q2u_013.jpg U2 urg=false ERROR orig=ERROR seq=198 att=3 172.20.0.4:8101 ae312682 ovr=true\na9_f7_s5_q2u_012.jpg U2 urg=false ERROR orig=ERROR seq=197 att=3 172.20.0.3:8201 4114edab ovr=true\na9_f7_s5_q2u_011.jpg U2 urg=false ERROR orig=ERROR seq=196 att=3 172.20.0.3:8201 1250f03f ovr=true\na9_f7_s5_q2u_010.jpg U2 urg=false ERROR orig=ERROR seq=195 att=3 172.20.0.4:8101 74fae89b ovr=true\na9_f7_s5_q2u_009.jpg U2 urg=false ERROR orig=ERROR seq=194 att=3 172.20.0.4:8101 4ce3c632 ovr=true\na9_f7_s5_q2u_008.jpg U2 urg=false ERROR orig=ERROR seq=193 att=3 172.20.0.3:8201 fec51b28 ovr=true\na9_f7_s5_q2u_007.jpg U2 urg=false ERROR orig=ERROR seq=192 att=3 172.20.0.3:8201 179c8809 ovr=true\na9_f7_s5_q2u_006.jpg U2 urg=false ERROR orig=ERROR seq=191 att=3 172.20.0.4:8101 18c2c807 ovr=true\na9_f7_s5_q2u_005.jpg U2 urg=false ERROR orig=ERROR seq=190 att=3 172.20.0.4:8101 a6f9b8c5 ovr=true\na9_f7_s5_q2u_004.jpg U2 urg=false ERROR orig=ERROR seq=189 att=3 172.20.0.3:8201 58970d1f ovr=true\na9_f7_s5_q2u_003.jpg U2 urg=false ERROR orig=ERROR seq=188 att=3 172.20.0.3:8201 726c985b ovr=true\na9_f7_s5_q2u_002.jpg U2 urg=false ERROR orig=ERROR seq=187 att=3 172.20.0.4:8101 2e401b1b ovr=true\na9_f7_s5_q2u_001.jpg U2 urg=false ERROR orig=ERROR seq=186 att=3 172.20.0.4:8101 6b958007 ovr=true\na9_f7_s5_q6_030.jpg U1 urg=false ERROR orig=ERROR seq=185 att=3 172.20.0.3:8201 676fd20f ovr=true\na9_f7_s5_q6_029.jpg U1 urg=false ERROR orig=ERROR seq=184 att=3 172.20.0.3:8201 fb78da86 ovr=true\na9_f7_s5_q6_028.jpg U1 urg=false ERROR orig=ERROR seq=183 att=3 172.20.0.4:8101 34134f1f ovr=true\na9_f7_s5_q6_027.jpg U1 urg=false ERROR orig=ERROR seq=182 att=3 172.20.0.4:8101 ab27df77 ovr=true\na9_f7_s5_q6_026.jpg U1 urg=false ERROR orig=ERROR seq=181 att=3 172.20.0.3:8201 fba397fb ovr=true\na9_f7_s5_q6_025.jpg U1 urg=false ERROR orig=ERROR seq=180 att=3 172.20.0.3:8201 f03241d5 ovr=true\na9_f7_s5_q6_024.jpg U1 urg=false ERROR orig=ERROR seq=179 att=3 172.20.0.4:8101 5e2011e8 ovr=true\na9_f7_s5_q6_023.jpg U1 urg=false ERROR orig=ERROR seq=178 att=3 172.20.0.4:8101 a165575b ovr=true\na9_f7_s5_q6_022.jpg U1 urg=false ERROR orig=ERROR seq=177 att=3 172.20.0.3:8201 305ea063 ovr=true\na9_f7_s5_q6_021.jpg U1 urg=false ERROR orig=ERROR seq=176 att=3 172.20.0.4:8101 3573332d ovr=true\na9_f7_s5_q6_020.jpg U1 urg=false ERROR orig=ERROR seq=175 att=3 172.20.0.4:8101 9dc44929 ovr=true\na9_f7_s5_q6_019.jpg U1 urg=false ERROR orig=ERROR seq=174 att=3 172.20.0.3:8201 244973ff ovr=true\na9_f7_s5_q6_018.jpg U1 urg=false ERROR orig=ERROR seq=173 att=3 172.20.0.4:8101 acf2d38b ovr=true\na9_f7_s5_q6_017.jpg U1 urg=false ERROR orig=ERROR seq=172 att=3 172.20.0.4:8101 b8dea80a ovr=true\na9_f7_s5_q6_016.jpg U1 urg=false ERROR orig=ERROR seq=171 att=3 172.20.0.3:8201 624449aa ovr=true\na9_f7_s5_q6_015.jpg U1 urg=false ERROR orig=ERROR seq=170 att=

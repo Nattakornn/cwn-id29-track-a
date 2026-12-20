@@ -16,3 +16,8 @@ node_modules/
 .next/
 __pycache__/
 .DS_Store
+
+# ภาพทดสอบสร้างใหม่ทุกครั้งที่รัน Playwright
+hw/test/e2e/fixtures/img/
+hw/test/e2e/test-results/
+hw/test/e2e/playwright-report/
